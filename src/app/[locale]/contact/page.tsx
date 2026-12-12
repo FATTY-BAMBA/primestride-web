@@ -25,10 +25,10 @@ const LINE_URL = "https://line.me/R/ti/p/@primestride";
 const content = {
   en: {
     eyebrow: "Contact",
-    title: "Book a 15-minute demo",
+    title: "Book a demo",
     lead: "Tell us about a task you’d like to try. We’ll use the call to walk through an example for your team or school.",
     expect: [
-      "A free 15-minute call with our team",
+      "A free 15-minute walkthrough with our team",
       "A government subsidy check for interested companies",
       "We reply within one business day to set a time",
       "Straight answers from the team that builds the product",

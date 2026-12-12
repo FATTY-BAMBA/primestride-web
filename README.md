@@ -1,45 +1,48 @@
-# PrimeStride AI — Website
+# PrimeStride AI website
 
-Next.js 14 (App Router) + TypeScript + Tailwind. Bilingual (English / 繁體中文) with locale routing at `/en` and `/zh`. Content is data-driven: the six products live in `src/content/products.ts` and drive both the homepage grid and each `/products/[slug]` page.
+The Next.js App Router site serves English at `/en` and Traditional Chinese at `/zh`. Both versions include the company story, six product walkthroughs, StrideBrain and a contact form. Vercel builds branch previews from GitHub. Merging to `main` updates production.
 
 ## Run locally
 
-```bash
-npm install
-npm run dev        # http://localhost:3000  → redirects to /en
-```
-
-Build:
+Install the locked dependencies and start the development server.
 
 ```bash
-npm run build
-npm start
+npm ci
+npm run dev
 ```
 
-## Project structure
+Open [the English homepage](http://localhost:3000/en) or [the Traditional Chinese homepage](http://localhost:3000/zh).
 
+## Editing the website
+
+| Area | Files |
+| --- | --- |
+| Product names, order, links and imagery | `src/content/catalog.ts`, `public/images/work/` |
+| Homepage and directory | `src/app/[locale]/page.tsx`, `src/components/Solutions.tsx`, `WorkGallery.tsx` and `Portfolio.module.css` |
+| Walkthrough copy and FAQs | `src/content/product-stories.ts` |
+| Product details and illustrative views | Each named route in `src/app/[locale]/products/` and the shared `ProductDetail.tsx` and `ProductExperience.tsx` components |
+| About and selected work | `src/app/[locale]/about/`, `public/images/company/` |
+| Platform and footer | `src/content/pillars.ts` and `src/dictionaries/{en,zh}.ts` |
+| Booking | `src/app/[locale]/contact/page.tsx` and `src/components/ContactForm.tsx` |
+
+When adding a product, use the same slug in the catalog, product route, walkthrough, icon and contact preselection map. The six named routes take precedence over the legacy generic product route. The booking page accepts `?p=<slug>` and submits to the existing Formspree endpoint.
+
+## EduSense film
+
+The supplied v4 school demo is served as an 80-second 1080p MP4 with Mandarin audio. The browser loads it when a visitor opens the player. The homepage, directory and product page share `src/components/EduFilm.tsx`. The English page starts with English subtitles. The Chinese page starts with subtitles off. Both provide a language selector.
+
+Keep the MP4, `en.vtt` and `zh-Hant.vtt` in `public/media/edusense/` in sync with the 11 chapter starts in `src/content/edusense-chapters.ts`. When replacing the cut, check the expected duration, cue counts and chapter times in `tests/marketing.browser.mjs`.
+
+## Check the marketing pages
+
+Run `npm run build` and `npm start` on port 3000. In another terminal, run the following checks with a Playwright installation that includes Chromium and supports H.264 playback. If Playwright is installed outside this repository, set `MARKETING_PLAYWRIGHT_MODULE` to the absolute path of its `index.mjs`.
+
+```bash
+node tests/marketing.browser.mjs
+node --test tests/stridebrain-*.test.mjs
 ```
-src/
-  app/
-    layout.tsx              # fonts + <html>/<body>
-    page.tsx                # redirects / → /en
-    [locale]/
-      layout.tsx            # Nav + Footer, validates locale
-      page.tsx              # homepage (platform narrative)
-      products/
-        page.tsx            # products index
-        [slug]/page.tsx     # product detail (static per product × locale)
-  components/               # Nav, Footer, LangToggle, CoreNetwork, ProductCard, …
-  content/                  # products.ts, pillars.ts  (bilingual data)
-  dictionaries/             # en.ts, zh.ts  (UI strings)
-  i18n.ts                   # locales + getDictionary
-```
 
-## Editing content
-
-- **Products**: `src/content/products.ts` — each has `en` and `zh` copy (tagline, stats, description). Add a product here and it appears on the homepage, the index, and gets its own page automatically.
-- **Pillars**: `src/content/pillars.ts`.
-- **UI strings** (nav, section headings, CTAs): `src/dictionaries/en.ts` and `zh.ts` — keep the two in the same shape.
+The marketing checks exercise both languages, film seeking and captions, About navigation, product examples, quote comparison and product preselection. They do not submit a live enquiry.
 
 ## StrideBrain / AI 營運大腦
 
@@ -48,29 +51,3 @@ src/
 - `/stridebrain` is a short share link to the English page. Old `ai-zhanggui` page and image URLs permanently redirect to their new counterparts, retaining query parameters.
 - Product enquiries use `?p=stridebrain`; the old `?p=ai-zhanggui` alias still works. The submitted interest value remains `AI 營運大腦` so existing enquiry handling stays compatible.
 - Product social previews bundle their Latin and Traditional Chinese fonts locally to avoid runtime font downloads. Noto Sans regular comes from Next.js's bundled OG font; the bold Latin subset comes from `notofonts/noto-fonts` (`hinted/ttf/NotoSans/NotoSans-Bold.ttf`). License notices are in `public/fonts/`.
-
-## Deploy to Vercel (GitHub flow)
-
-1. Push this folder to a new GitHub repo:
-   ```bash
-   git init && git add . && git commit -m "PrimeStride site"
-   git branch -M main
-   git remote add origin git@github.com:YOUR_ORG/primestride-web.git
-   git push -u origin main
-   ```
-2. In Vercel: **New Project → Import** the repo. Framework preset **Next.js** is auto-detected. No env vars needed. Deploy.
-3. Every push to `main` redeploys automatically; open a PR for preview deployments.
-
-## Pointing the domain (later)
-
-Once you're happy with the Vercel deployment:
-- In Vercel → Project → **Settings → Domains**, add `primestrideai.com` and `www.primestrideai.com`.
-- Vercel shows the DNS records to set. Update them at Wix (or wherever the domain lives), or transfer the domain to Vercel/Cloudflare first.
-- Keep the Wix site live until DNS has propagated, then retire it.
-
-## Still to build
-
-- Contact page with a real submitting form (Formspree, Resend, or a Next route handler).
-- Blog (MDX or a CMS).
-- Per-product deeper pages / roadmap sections from the Solutions Overview.
-- Replace the `mailto:` CTAs with the contact form once it exists.

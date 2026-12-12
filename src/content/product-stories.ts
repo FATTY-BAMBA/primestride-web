@@ -98,7 +98,7 @@ export const productStories: Record<ProductSlug, Detail> = {
         { label: "Academic office", prompt: "Would a shared review help?", body: "Three classes struggled with the same concept. Staff can discuss a joint review with teachers and check the next set of results." },
       ],
       questions: [
-        ["Can we start with lecture notes or PDFs?", "Bring a handout or PDF to discuss a document-based workflow. For recorded classes, EduSense can generate chapters, notes and questions directly from the video."],
+        ["Can we start with lecture notes or PDFs?", "Yes. Start with a handout, notes or a PDF to prepare questions. If you also have a recording, students can jump to the relevant moment in class."],
         ["How can students check an answer?", "An answer can link to a timestamp in the original lecture. Students can return to the explanation and ask a follow-up in the same conversation."],
         ["How does EduSense fit our learning platform?", "Your platform manages sign-in and enrollment. EduSense can return chapters, notes, practice questions and assistant responses through an API. We’ll confirm the available reports and integrations with you."],
         ["How should schools use early alerts?", "Changes in participation can prompt a conversation. A teacher can check recent classwork and the student’s circumstances before deciding on support."],
@@ -114,7 +114,7 @@ export const productStories: Record<ProductSlug, Detail> = {
         { label: "教務處", prompt: "需要安排跨班複習嗎？", body: "三個班級都卡在同一個觀念。教務處可以和老師討論跨班複習，再一起追蹤下一次練習的結果。" },
       ],
       questions: [
-        ["可以先用講義或 PDF 嗎？", "歡迎帶一份講義或 PDF，讓我們一起確認文件處理需求。若有課程錄影，EduSense 可以直接從影片整理章節、筆記和練習題。"],
+        ["可以先用講義或 PDF 嗎？", "可以。用講義、筆記或 PDF 就能準備練習題。若有課程錄影，學生還能直接跳到老師講解的片段。"],
         ["學生如何核對答案？", "回覆可附上原始課程的時間點，讓學生直接回到老師講解的段落，也能接著在同一段對話追問。"],
         ["如何與學校現有的教學平台整合？", "學校平台管理登入和選課，EduSense 可透過 API 提供章節、筆記、練習題與助教回覆。可用報表和串接範圍會一起確認。"],
         ["收到學習預警代表什麼？", "參與情況的變化可以提醒老師多關心學生。老師可綜合近期作業、上課情形和學生個別狀況，再決定是否提供額外協助。"],
