@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -15,44 +16,35 @@ const content = {
     metaTitle: "StrideBrain | SME Operations Platform | PrimeStride AI",
     productName: "StrideBrain",
     productAlias: "AI 營運大腦",
-    metaDescription: "One company knowledge hub supporting an AI knowledge assistant, customer service, quoting, work orders and analytics. Bring your existing files; PrimeStride handles the preparation and setup.",
+    metaDescription: "Try a sample print job in StrideBrain. See how sales and production can use the same specifications to answer questions, review a quote and track a work order.",
     eyebrow: "The operations platform for SMEs",
     endorsement: "Built by PrimeStride AI",
-    promise: "Put your company’s knowledge to work.",
-    lead: "Give your team a shared foundation for answers, quotes and job tracking. StrideBrain connects five applications to the knowledge your business already has.",
-    cta: "Let’s talk about your workflow",
-    seeHow: "See an order in action",
-    prepTitle: "No data cleanup needed to get started.",
-    prep: "Send the Excel files, PDFs and SOPs you already use. We handle the review, organization and setup.",
-    live: "Knowledge hub + five applications · Live today",
-    visualLabel: "Your company’s shared knowledge",
-    visualSources: ["SOPs", "Pricing rules", "Work records"],
-    visualOutcome: "A common starting point for every team.",
-    frictionTitle: "When everyday work keeps coming back to one person.",
+    promise: "Give sales and production the same answers.",
+    lead: "A customer asks for 500 posters. Which paper, what price, and how soon? Try the demo to see how your team can use the same specifications from the first reply to the production floor.",
+    cta: "Talk to our team",
+    seeHow: "Try the order demo",
+    prepTitle: "Start with the files you have.",
+    prep: "We help organize your spreadsheets, PDFs and operating procedures and check the rules with your team.",
+    sampleLabel: "Interactive demo · One knowledge hub and five applications",
+    frictionTitle: "Does everyone turn to ",
+    frictionFocus: "the same person?",
     friction: ["Which document is current?", "Who needs to approve this quote?", "Where does this job stand?"],
-    modulesEyebrow: "The complete product",
+    modulesEyebrow: "Explore StrideBrain",
     modulesTitle: "One knowledge hub. Five ways to put it to work.",
-    modulesIntro: "Knowledge management is the foundation. The five applications use it across your daily operation. Start with the workflow that needs it most.",
+    modulesIntro: "Select an application to see what a colleague in sales, customer service or production would see on this job.",
     hubLabel: "Shared foundation · Knowledge management",
     hubTitle: "Company knowledge hub",
     hubBody: "Bring your SOPs, specifications, pricing rules and confirmed experience into one place. Give each application the same company context, with sources your team can check.",
     hubTags: ["Existing documents", "Confirmed rules", "Source records"],
-    apps: [
-      { title: "AI knowledge assistant", task: "Help your team find answers", desc: "Look up SOPs, specifications and past experience without interrupting the same senior colleague." },
-      { title: "AI customer service", task: "Answer everyday enquiries", desc: "Use company knowledge to answer questions about specifications, lead times and requirements." },
-      { title: "AI quoting", task: "Prepare a quote for review", desc: "Bring requirements and pricing rules together in a suggestion your team can check and approve." },
-      { title: "Work orders & production", task: "Keep the work moving", desc: "See each job’s stage, pending information and next action, from confirmation to production." },
-      { title: "AI analytics", task: "Make decisions with context", desc: "Review margins, efficiency and product trends using the operational data available to your business." },
-    ],
     trustEyebrow: "Why PrimeStride",
-    trustTitle: "Your knowledge behind the answer. Your judgment where it matters.",
+    trustTitle: "Which decisions stay with your team?",
     trust: [
       { title: "Specific to your company", desc: "Use your documents and confirmed business rules as the basis for day-to-day work." },
       { title: "Sources you can inspect", desc: "Check the document or record behind an answer, so your team can review its basis." },
       { title: "Exceptions stay with people", desc: "Conflicting information, missing details and special conditions go to your team for confirmation." },
     ],
     stepsEyebrow: "Implementation, handled with you",
-    stepsTitle: "Bring what you have. We help make it usable.",
+    stepsTitle: "From your files to a first trial.",
     stepsIntro: "You know the business. We handle the review, organization and setup, and bring you the questions that need your judgment.",
     steps: [
       { when: "You provide", title: "Existing files, as they are", desc: "Start with the quote sheets, Excel files, SOPs and work notes you already use. You do not need to build a new database first." },
@@ -70,7 +62,7 @@ const content = {
     faqEyebrow: "Before we start",
     faqTitle: "A few practical questions.",
     faqs: [
-      { question: "Do we need all five applications at once?", answer: "No. The knowledge hub and all five applications are live, but your rollout can start with one workflow. We agree the applications, connections and delivery scope around what your team needs." },
+      { question: "Do we need all five applications at once?", answer: "No. You can start with a single workflow, such as preparing a quote. We’ll agree with your team on which applications and connections that first trial needs." },
       { question: "Is this only for printing businesses?", answer: "No. Printing is the example in the walkthrough. The same approach can support manufacturing, interior design, trading and other SMEs. The documents, rules and workflow are specific to each business." },
       { question: "Can government grants support the rollout?", answer: "We can discuss whether a relevant programme is worth checking. Eligibility, eligible solutions, application dates and approval must be confirmed against the current programme requirements. Grants are not guaranteed or assumed in the proposed cost." },
     ],
@@ -83,44 +75,35 @@ const content = {
     metaTitle: "AI 營運大腦 StrideBrain｜中小企業智慧營運平台｜首越人工智慧",
     productName: "AI 營運大腦",
     productAlias: "StrideBrain",
-    metaDescription: "一個企業知識中樞，支援 AI 知識助理、AI 客服、AI 報價、工單／生產管理與 AI 數據分析。現有資料原樣交給我們，由 PrimeStride 首越人工智慧負責整理與建置。",
+    metaDescription: "用一筆印刷訂單體驗 StrideBrain AI 營運大腦，看看業務與生產團隊如何依據同一份規格，回覆詢問、審核報價、追蹤工單。",
     eyebrow: "為中小企業打造的智慧營運平台",
     endorsement: "由 PrimeStride AI 首越人工智慧打造",
-    promise: "讓公司的經驗，接上每天的營運。",
-    lead: "把公司知識集中起來，讓團隊查得到、回得出、接得上。AI 營運大腦以同一個知識中樞，支援從內部查詢、客戶回覆到報價與生產的日常工作。",
+    promise: "讓業務和生產團隊，依據同一份資料做事。",
+    lead: "客戶想印 500 張海報。用什麼紙？多少錢？何時能交貨？透過互動示範，看看團隊如何從回覆詢問到交付生產，一路沿用同一份規格。",
     cta: "聊聊你的工作流程",
-    seeHow: "看看一筆訂單如何運作",
-    prepTitle: "資料不用先整理，原樣交給我們。",
-    prep: "現有的 Excel、PDF、SOP 就能開始。盤點、整理與建置，由首越負責。",
-    live: "知識中樞＋五大應用，現已上線",
-    visualLabel: "全公司的共同知識依據",
-    visualSources: ["作業規範", "報價規則", "工作紀錄"],
-    visualOutcome: "讓團隊的每一步，都有共同起點。",
-    frictionTitle: "日常工作，是不是總要回頭問同一個人？",
+    seeHow: "體驗訂單流程",
+    prepTitle: "從現有的檔案開始。",
+    prep: "首越協助整理 Excel、PDF 與作業流程，再和團隊一起核對規則。",
+    sampleLabel: "互動示範 · 一個知識中樞與五大應用",
+    frictionTitle: "這些問題，是不是都得問",
+    frictionFocus: "同一個人？",
     friction: ["哪份規格才是最新的？", "這張報價，要找誰確認？", "這筆工單，現在做到哪？"],
-    modulesEyebrow: "產品全貌",
+    modulesEyebrow: "探索 AI 營運大腦",
     modulesTitle: "一個企業知識中樞，支援五大營運應用。",
-    modulesIntro: "知識管理是共同基礎，五大應用把知識帶進日常工作。先從最需要改善的流程開始，再逐步擴大。",
+    modulesIntro: "點選下方應用，看看業務、客服與生產人員如何處理這筆訂單。",
     hubLabel: "共同基礎 · 知識管理",
     hubTitle: "企業知識中樞",
     hubBody: "集中 SOP、規格、報價規則與確認過的經驗，保留可核對的來源，讓每個應用都從同一份公司知識出發。",
     hubTags: ["既有文件", "已確認的規則", "可核對的來源"],
-    apps: [
-      { title: "AI 知識助理", task: "團隊查得到", desc: "內部查詢 SOP、規格與過往經驗，減少反覆打斷資深同事。" },
-      { title: "AI 客服", task: "客戶問得到", desc: "依公司知識回答規格、交期與需求，支援日常客戶詢問。" },
-      { title: "AI 報價", task: "報價有依據", desc: "整合需求與價格規則，產出可供團隊核對、確認的報價建議。" },
-      { title: "工單／生產管理", task: "進度接得上", desc: "從確認到生產，掌握每筆工單的狀態、待補資訊與下一步。" },
-      { title: "AI 數據分析", task: "決策看得清", desc: "依可用的營運資料檢視毛利、效率與品項趨勢，讓判斷有依據。" },
-    ],
     trustEyebrow: "選擇首越的理由",
-    trustTitle: "回答依據公司的知識，關鍵判斷交給懂業務的人。",
+    trustTitle: "哪些決定，由團隊把關？",
     trust: [
       { title: "用你公司的知識", desc: "以既有文件與確認過的業務規則，作為日常回覆與作業的依據。" },
       { title: "有答案，也有出處", desc: "回到文件或紀錄核對來源，讓團隊看得懂回答的依據。" },
       { title: "遇到例外，由人確認", desc: "資料矛盾、資訊不足或特殊條件，交由團隊確認後再處理。" },
     ],
     stepsEyebrow: "整理到導入，我們一起完成",
-    stepsTitle: "資料不用先整理，照原樣交給我們。",
+    stepsTitle: "從現有資料到第一次試用。",
     stepsIntro: "你熟悉業務，我們負責盤點、整理與建置。需要專業判斷的地方，再帶著具體問題一起確認。",
     steps: [
       { when: "你提供", title: "現有資料，原樣開始", desc: "平常用的報價單、Excel、SOP 與工作筆記，就能開始。不用為了導入，先重新建一套資料庫。" },
@@ -138,7 +121,7 @@ const content = {
     faqEyebrow: "開始之前",
     faqTitle: "你可能還想知道。",
     faqs: [
-      { question: "一定要一次導入五大應用嗎？", answer: "不用。知識中樞與五大應用皆已上線，但可以先跑順一個流程。我們會依團隊需求，一起確認應用、串接方式與交付範圍。" },
+      { question: "一定要一次導入五大應用嗎？", answer: "不用。可以從報價等單一流程開始。我們會和團隊一起確認第一階段需要哪些應用，以及如何串接現有系統。" },
       { question: "這是專門給印刷業的工具嗎？", answer: "不是。印刷是互動體驗中的應用案例。製造、室內設計、貿易及其他中小企業，也能從相同方法出發；實際使用的文件、規則與工作流程，則依各公司的情況設定。" },
       { question: "可以搭配政府補助嗎？", answer: "可一起評估是否有值得查核的計畫。企業資格、適用方案、申請時程與核定結果，均須依當期計畫確認。補助不保證取得，也不預先從方案費用中扣除。" },
     ],
@@ -181,7 +164,7 @@ export default function StrideBrainPage({ params }: PageProps) {
   const contactHref = `/${locale}/contact?p=stridebrain`;
 
   return (
-    <main className="operations-product">
+    <main className="operations-product" lang={locale === "zh" ? "zh-Hant" : "en"}>
       <section className="hero ops-hero" aria-labelledby="ops-product-title">
         <div className="wrap ops-hero-grid">
           <div className="ops-hero-copy">
@@ -198,12 +181,20 @@ export default function StrideBrainPage({ params }: PageProps) {
           </div>
           <StrideBrainOrbit locale={locale} />
         </div>
-        <div className="wrap"><div className="ops-availability"><span className="ops-live-dot" aria-hidden="true" />{t.live}<Link href="#modules">{locale === "zh" ? "看完整產品" : "See the complete product"}<span aria-hidden="true"> ↓</span></Link></div></div>
+        <div className="wrap">
+          <div className="ops-overview">
+            <span>{t.sampleLabel}</span>
+            <Link href="#modules">
+              {locale === "zh" ? "探索五大應用" : "Explore the applications"} <span aria-hidden="true">↓</span>
+            </Link>
+          </div>
+        </div>
       </section>
 
       <section className="ops-friction" aria-labelledby="ops-friction-title">
+        <Image src="/images/work/factory.webp" width={1774} height={887} sizes="100vw" alt="" />
         <div className="wrap">
-          <h2 id="ops-friction-title">{t.frictionTitle}</h2>
+          <h2 id="ops-friction-title">{t.frictionTitle}<em>{t.frictionFocus}</em></h2>
           <ul>{t.friction.map((question) => <li key={question}>{question}</li>)}</ul>
         </div>
       </section>

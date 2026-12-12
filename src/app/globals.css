@@ -2,10 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face{font-family:StrideSans;src:url(/fonts/Inter-400Regular.woff) format("woff");font-weight:400 549;font-display:swap}
+@font-face{font-family:StrideSans;src:url(/fonts/Inter-700Bold.woff) format("woff");font-weight:550 900;font-display:swap}
+@font-face{font-family:StrideEditorial;src:url(/fonts/Lora.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+
 :root{
   --paper:#F3F4F6;--surface:#FFFFFF;--ink:#0E1116;--ink-soft:#171B24;
   --muted:#5B6472;--muted-2:#8A92A0;--line:#E3E6EB;--line-2:#2A3040;
-  --iris:#3D2CE0;--iris-bright:#6B5BFF;--iris-tint:#EEEBFF;
+  --iris:#3e21ed;--iris-bright:#6B5BFF;--iris-tint:#EEEBFF;
   --live:#129E74;--live-tint:#E4F5EE;--signal:#E8552B;--r:10px;--maxw:1180px;
 }
 *{box-sizing:border-box}
