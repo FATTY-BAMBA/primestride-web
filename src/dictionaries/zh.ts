@@ -5,7 +5,7 @@ const zh: Dictionary = {
     platform: "平台",
     pillars: "五大支柱",
     products: "產品",
-    compounds: "智慧如何累積",
+    compounds: "產品串聯",
     contact: "聯絡我們",
     bookConsult: "預約諮詢",
   },
@@ -60,7 +60,7 @@ const zh: Dictionary = {
     planTitle: "已設計 · 規劃中",
     live: [
       { pair: "Atlas EIP ↔ AI 知識助理", p: "Atlas 以附出處的方式回答員工手冊與政策問題，由知識層驅動，現已上線。" },
-      { pair: "EduSense AI · 內部管線", p: "一次收錄，餵養機構的多層智慧，四項管線能力化為五項洞察功能。" },
+      { pair: "EduSense AI · 課程教材", p: "同一份課程錄影或講義，可以用來回答學生提問、準備測驗，並找出需要再次講解的觀念。" },
     ],
     plan: [
       { pair: "LyraAI → Atlas EIP", p: "招募能力資料流入員工檔案，從面試到發展計畫，同一套標準。" },
@@ -80,8 +80,8 @@ const zh: Dictionary = {
     platformTitle: "平台",
     companyTitle: "公司",
     howItWorks: "運作方式",
-    fivePillars: "五大支柱",
-    compounds: "智慧如何累積",
+    fivePillars: "五大應用領域",
+    compounds: "產品串聯",
     contact: "聯絡我們",
     privacy: "隱私權政策",
     location: "台灣台北",

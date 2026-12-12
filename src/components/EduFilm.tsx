@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n";
 import { chapters } from "@/content/edusense-chapters";
@@ -22,10 +22,32 @@ export default function EduFilm({ locale, compact = false }: { locale: Locale; c
   const [opened, setOpened] = useState(false);
   const [active, setActive] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [subtitles, setSubtitles] = useState(zh ? "" : "en");
   const id = useId();
+
+  // Keep this selector in sync with the browser's own captions menu.
+  useEffect(() => {
+    const tracks = video.current?.textTracks;
+    if (!opened || !tracks) return;
+    const update = () => {
+      const visible = Array.from(tracks).find(track => track.mode === "showing");
+      setSubtitles(visible?.language ?? "");
+    };
+    tracks.addEventListener("change", update);
+    return () => tracks.removeEventListener("change", update);
+  }, [opened]);
+
+  function selectSubtitles(language: string) {
+    if (!video.current) return;
+    for (const track of Array.from(video.current.textTracks)) {
+      track.mode = track.language === language ? "showing" : "disabled";
+    }
+    setSubtitles(language);
+  }
 
   function play() {
     setFailed(false);
+    setSubtitles(zh ? "" : "en");
     setActive(0);
     setOpened(true);
     dialog.current?.showModal();
@@ -33,6 +55,7 @@ export default function EduFilm({ locale, compact = false }: { locale: Locale; c
 
   function jump(seconds: number) {
     if (!video.current) return;
+    sync(seconds);
     video.current.currentTime = seconds;
     // Keep the native Play control available when autoplay is blocked.
     void video.current.play().catch(() => {});
@@ -98,7 +121,14 @@ export default function EduFilm({ locale, compact = false }: { locale: Locale; c
             </div>
           )}
           <div className={s.foot}>
-            <p>{zh ? "華語配音 · 可選繁中、英文字幕" : "Mandarin audio · English and Traditional Chinese subtitles"}</p>
+            <label className={s.subtitles}>
+              {zh ? "華語配音 · 字幕" : "Mandarin audio · Subtitles"}
+              <select value={subtitles} onChange={event => selectSubtitles(event.target.value)}>
+                <option value="">{zh ? "關閉" : "Off"}</option>
+                <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+                <option value="en" lang="en">English</option>
+              </select>
+            </label>
             <Link href={`/${locale}/contact?p=edusense-ai`} onClick={() => dialog.current?.close()}>
               {zh ? "預約校園示範" : "Book a school demo"} <StrideIcon name="diagonal" />
             </Link>

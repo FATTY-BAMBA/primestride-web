@@ -8,7 +8,9 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = { title: "Contact · PrimeStride AI" };
+export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
+  return { title: locale === "zh" ? "預約示範 · 首越人工智慧" : "Book a demo · PrimeStride AI" };
+}
 
 /* ── SETUP ──────────────────────────────────────────────────────────────
    1. Create a free form at https://formspree.io (submissions go to your
@@ -23,11 +25,11 @@ const LINE_URL = "https://line.me/R/ti/p/@primestride";
 const content = {
   en: {
     eyebrow: "Contact",
-    title: "Book your free 15-minute consult",
-    lead: "Tell us where your team loses the most time. We'll show you which entry point pays off fastest, and run a free government-subsidy check while we're at it.",
+    title: "Book a 15-minute demo",
+    lead: "Tell us about a task you’d like to try. We’ll use the call to walk through an example for your team or school.",
     expect: [
-      "A 15-minute call, no obligation",
-      "A free government-subsidy check for your company",
+      "A free 15-minute call with our team",
+      "A government subsidy check for interested companies",
       "We reply within one business day to set a time",
       "Straight answers from the team that builds the product",
     ],
@@ -37,21 +39,21 @@ const content = {
     labels: {
       name: "Your name",
       email: "Work email",
-      company: "Company",
+      company: "Company or school",
       interest: "Which product interests you?",
       message: "What do you need help with?",
-      submit: "Request my consult",
+      submit: "Request a demo",
       sending: "Sending…",
       successTitle: "Thanks — message received.",
-      successBody: "We'll reply within one business day to set up your free 15-minute consult.",
+      successBody: "We'll reply within one business day to set up your free 15-minute demo.",
       errorMsg: "Something went wrong. Please email hello@primestrideai.com and we'll sort it out.",
     },
     interestOptions: [
       { value: "", label: "I'm not sure yet" },
-      { value: "AI 營運大腦", label: "StrideBrain — SME operations platform" },
-      { value: "Spatial Lab", label: "Spatial Lab — 3D design proposals" },
+      { value: "AI 營運大腦", label: "StrideBrain — Operations" },
+      { value: "Spatial Lab", label: "Spatial Lab — 3D proposals" },
       { value: "Atlas EIP", label: "Atlas EIP — HR" },
-      { value: "LyraAI", label: "LyraAI — Interview coaching" },
+      { value: "LyraAI", label: "LyraAI — Interviews" },
       { value: "EduSense AI", label: "EduSense AI — Education" },
       { value: "AI Customer Assistant", label: "AI Customer Assistant" },
       { value: "Pulse", label: "Pulse — Marketing" },
@@ -60,11 +62,11 @@ const content = {
   },
   zh: {
     eyebrow: "聯絡我們",
-    title: "預約 15 分鐘免費諮詢",
-    lead: "告訴我們團隊最耗時的環節，我們會告訴你哪個切入點最快見效，並順便做免費的政府補助健檢。",
+    title: "預約 15 分鐘產品示範",
+    lead: "告訴我們你想試試哪一項工作。我們會依照企業或學校的需求，帶你走過一個實際的例子。",
     expect: [
-      "15 分鐘通話，無任何義務",
-      "為貴公司做免費政府補助健檢",
+      "15 分鐘免費線上示範",
+      "有需要的企業也可洽詢政府補助健檢",
       "我們會在一個工作天內回覆並安排時間",
       "由實際打造產品的團隊，給你直接的答案",
     ],
@@ -74,18 +76,18 @@ const content = {
     labels: {
       name: "您的姓名",
       email: "公司信箱",
-      company: "公司名稱",
+      company: "公司或學校名稱",
       interest: "您對哪項產品有興趣？",
       message: "您需要什麼協助？",
-      submit: "預約諮詢",
+      submit: "預約示範",
       sending: "傳送中…",
       successTitle: "已收到，謝謝您。",
-      successBody: "我們會在一個工作天內回覆，為您安排 15 分鐘免費諮詢。",
+      successBody: "我們會在一個工作天內回覆，為您安排 15 分鐘免費示範。",
       errorMsg: "發生錯誤，請寄信至 hello@primestrideai.com，我們會協助處理。",
     },
     interestOptions: [
       { value: "", label: "還不確定" },
-      { value: "AI 營運大腦", label: "AI 營運大腦 — 中小企業營運平台" },
+      { value: "AI 營運大腦", label: "AI 營運大腦 — 企業營運" },
       { value: "Spatial Lab", label: "Spatial Lab — 3D 設計提案" },
       { value: "Atlas EIP", label: "Atlas EIP — 人資" },
       { value: "LyraAI", label: "LyraAI — 面試教練" },
@@ -103,7 +105,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
   const t = content[locale];
 
   return (
-    <main>
+    <main className="contact-page" lang={locale === "zh" ? "zh-Hant" : "en"}>
       <section className="block">
         <div className="wrap contact-grid">
           <div className="contact-info">

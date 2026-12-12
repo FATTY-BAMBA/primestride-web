@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products } from "@/content/products";
+import { catalog } from "@/content/catalog";
 import type { Locale } from "@/i18n";
 import type { Dictionary } from "@/dictionaries/en";
 
@@ -15,8 +15,8 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           </div>
           <div className="foot-col">
             <h4>{dict.footer.productsTitle}</h4>
-            {products.map((p) => (
-              <Link key={p.slug} href={`${base}/products/${p.slug}`}>{p.name}</Link>
+            {catalog(locale).map((p) => (
+              <Link key={p.slug} href={p.href}>{p.name}</Link>
             ))}
           </div>
           <div className="foot-col">

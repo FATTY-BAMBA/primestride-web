@@ -28,12 +28,13 @@
 .stage button:hover { background: #f8f7ff; }
 .stage button[aria-current] { color: var(--iris); background: #f1efff; font-weight: 700; }
 .stage li span { font-variant-numeric: tabular-nums; font-size: .85rem; padding-top: 1px; }
-.dialog .foot p { color: #5b586b; margin: 0; font-size: .93rem; line-height: 1.5; }
+.subtitles { color: #49485a; display: flex; align-items: center; gap: .7em; flex-wrap: wrap; font-size: .94rem; }
+.subtitles select { background: white; color: #171523; border: 1px solid #d9d9e3; border-radius: 7px; min-height: 40px; padding: 6px 9px; }
 .foot a,.stage a { display: inline-flex; align-items: center; gap: .35em; min-height: 42px; color: var(--iris); font-weight: 700; }
 @media(max-width:820px) {
   .stage { grid-template-columns: minmax(0,1fr); gap: 10px; margin: 16px 0; }
   .stage ol { height: clamp(118px,25dvh,235px); min-height: 0; }
   .foot { flex-direction: column; align-items: flex-start; gap: 5px; }
-  .dialog .foot p { font-size: .84rem; }
+  .subtitles { font-size: .85rem; }
   .dialog { border-radius: 12px; }
 }

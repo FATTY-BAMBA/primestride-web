@@ -3,7 +3,7 @@ const en = {
     platform: "Platform",
     pillars: "Pillars",
     products: "Products",
-    compounds: "How it compounds",
+    compounds: "Product connections",
     contact: "Contact",
     bookConsult: "Book a consult",
   },
@@ -58,7 +58,7 @@ const en = {
     planTitle: "Designed & planned",
     live: [
       { pair: "Atlas EIP ↔ AI Knowledge Assistant", p: "Atlas answers handbook and policy questions with source citations, powered by the knowledge layer, in production now." },
-      { pair: "EduSense AI · internal pipeline", p: "One ingestion feeds multiple intelligence layers per institution: four pipeline capabilities become five insight features." },
+      { pair: "EduSense AI · course materials", p: "Teachers can use the same lecture or handout to answer student questions, prepare a quiz and see which concepts need another explanation." },
     ],
     plan: [
       { pair: "LyraAI → Atlas EIP", p: "Hiring competency data flows into employee profiles, one standard from interview to development plan." },
@@ -78,8 +78,8 @@ const en = {
     platformTitle: "Platform",
     companyTitle: "Company",
     howItWorks: "How it works",
-    fivePillars: "Five pillars",
-    compounds: "How it compounds",
+    fivePillars: "Five areas of work",
+    compounds: "Product connections",
     contact: "Contact",
     privacy: "Privacy policy",
     location: "Taipei, Taiwan",
