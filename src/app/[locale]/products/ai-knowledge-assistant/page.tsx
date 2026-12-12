@@ -1,41 +1,27 @@
-import Link from "next/link";
-import ProductHero from "@/components/ProductHero";
-import ProductJourney from "@/components/ProductJourney";
+import ProductDetail, { productMetadata } from "@/components/ProductDetail";
 import "../product-detail.css";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { isLocale, locales, type Locale } from "@/i18n";
+import { isLocale, locales } from "@/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "AI Knowledge Assistant · AI 知識助理 · PrimeStride AI",
-  description:
-    "Every answer cited to the exact SOP page: natural-language Q&A over your documents, role-based access, onboarding mode, and a weekly coverage score.",
-};
+export function generateMetadata({ params }: { params: { locale: string } }) {
+  if (!isLocale(params.locale)) notFound();
+  return productMetadata("ai-knowledge-assistant", params.locale);
+}
 
 const content = {
   en: {
-    back: "← All products",
-    pillar: "跨 · Cross-pillar",
-    live: "LIVE",
-    name: "AI Knowledge Assistant",
-    zhName: "AI 知識助理 · Internal Knowledge",
-    tagline: "Every answer cited to the exact SOP page.",
-    cta: "Book a consult",
-    ovEyebrow: "Overview",
-    ov1: "The shared internal knowledge layer every product draws on. Employees ask the way they'd ask a colleague and get answers straight from your SOPs — with the exact document, section, and page cited, auditable in one click.",
-    ov2: "New hires self-serve from day one instead of interrupting seniors, and a weekly coverage score tells you how much of what your team asks the knowledge base can confidently answer.",
+    ov1: "A new colleague planning a trip may know the expense policy exists without knowing where to find it. The assistant searches the handbooks, diagrams and procedures their role can access.",
+    ov2: "The answer links back to the source. If colleagues keep asking about a missing exception, the document owner can see which information to add and check whether the next answers improve.",
     chips: ["Word & PDF, visuals indexed too", "Role-based access", "Gap alert after 3+ low-confidence hits", "Weekly coverage score"],
-    flowEyebrow: "How it works",
-    flowTitle: "Scattered knowledge in. Cited answers out.",
-    flowBody: "Handbooks, SOPs, PDFs, flowcharts — everything gets indexed into one layer with role-based access. Questions come back with answers and receipts: the exact document, section, and page.",
-    demoEyebrow: "See it in action",
-    demoTitle: "What employees ask — and what admins see.",
-    chatTitle: "知識助理",
-    chatSub: "role: 業務部 · SOPs indexed",
+    flowTitle: "Turn repeat questions into better documentation.",
+    flowBody: "The weekly coverage report shows which questions the assistant could answer confidently. Review uncertain answers against the cited passages, update the relevant document and test the original question again.",
+    demoTitle: "View an employee conversation and coverage report",
+    chatTitle: "Knowledge Assistant",
+    chatSub: "Sales · SOPs indexed",
     st1: "What's the hotel budget cap for domestic business trips?",
     ai1: "NT$2,400 per night, NT$3,000 in special municipalities.",
     ai1cite: "Source: Travel Policy §4.2 · p.3",
@@ -57,38 +43,26 @@ const content = {
     gapAlert: "“Approval authority limits” hit low confidence 3 times — the document owner has been notified.",
     gapFix: "→ Suggested: upload the 2026 approval-authority table",
     covCaption: "Admin side · you always know what the base can and can't answer",
-    featEyebrow: "Key features",
-    featTitle: "Stop interrupting the senior people.",
+    featTitle: "Make procedures easier to check.",
     feats: [
       { t: "Natural-language Q&A", d: "Employees ask the way they'd ask a colleague, answers come from your SOPs." },
-      { t: "Source-cited answers", d: "Every answer cites the exact document, section, and page, auditable in one click." },
-      { t: "Word & PDF ingestion", d: "Upload manuals and policies; diagrams and flowcharts are indexed alongside text." },
+      { t: "Source citations", d: "Open the cited document, section and page to verify a policy answer." },
+      { t: "Word and PDF documents", d: "Index manuals, policies, diagrams and flowcharts together." },
       { t: "Role-based access", d: "HR sees HR docs and the factory sees factory SOPs, so sensitive policies stay protected." },
       { t: "Onboarding mode", d: "New hires walk through real company SOPs from day one, self-service." },
       { t: "Coverage score", d: "A weekly score shows what share of employee questions the base can answer." },
     ],
-    whoEyebrow: "Who it's for",
-    whoBody: "Companies where employees keep interrupting managers, where critical knowledge lives only in senior staff's heads, and where onboarding drags on for weeks.",
+    whoBody: "Teams that answer the same onboarding, policy and procedure questions across multiple departments, especially when guidance is spread across documents and diagrams.",
   },
   zh: {
-    back: "← 全部產品",
-    pillar: "跨 · 跨域",
-    live: "LIVE",
-    name: "AI Knowledge Assistant",
-    zhName: "AI 知識助理 · Internal Knowledge",
-    tagline: "每個答案都引用到 SOP 的確切頁碼。",
-    cta: "預約諮詢",
-    ovEyebrow: "總覽",
-    ov1: "每項產品共用的內部知識層。員工像問同事一樣提問，直接從你的 SOP 得到答案——並附上確切的文件、章節與頁碼，一鍵即可稽核。",
-    ov2: "新人第一天起就能自助查詢，不必打斷資深同事；每週覆蓋率評分則告訴你，知識庫能有把握回答團隊多少提問。",
+    ov1: "準備第一次出差的同事知道公司有差旅辦法，卻未必知道檔案放在哪裡。助理會從同事有權查看的手冊、圖表和作業流程中搜尋相關規定。",
+    ov2: "回覆附上出處。如果同事反覆詢問文件中沒有說明的例外情況，負責人就能補上規定，並追蹤後續回答是否改善。",
     chips: ["Word 與 PDF，圖表一併索引", "角色權限管控", "3 次低信心即通報缺口", "每週覆蓋率評分"],
-    flowEyebrow: "怎麼運作",
-    flowTitle: "散落的知識進來，附出處的答案出去。",
-    flowBody: "手冊、SOP、PDF、流程圖，全部以角色權限索引進同一層知識。問題回來時帶著答案，也帶著收據：確切的文件、章節與頁碼。",
-    demoEyebrow: "實際看一下",
-    demoTitle: "員工問的，和管理者看到的。",
+    flowTitle: "從常見問題找出文件缺漏。",
+    flowBody: "每週涵蓋率報告顯示助理能有把握回答哪些問題。逐一核對不確定的回覆和引用段落，更新相關文件後，再用原本的問題測試一次。",
+    demoTitle: "查看員工問答與涵蓋率報告",
     chatTitle: "知識助理",
-    chatSub: "角色：業務部 · 已索引 SOP",
+    chatSub: "業務部 · 已建立 SOP 索引",
     st1: "國內出差的住宿上限是多少？",
     ai1: "每晚 NT$2,400，直轄市 NT$3,000。",
     ai1cite: "出自：差旅管理辦法 §4.2 · p.3",
@@ -110,130 +84,69 @@ const content = {
     gapAlert: "「簽核權限上限」3 次低信心回答——已通知文件管理者。",
     gapFix: "→ 建議：上傳 2026 簽核權限表",
     covCaption: "管理端 · 永遠知道知識庫答得出什麼、答不出什麼",
-    featEyebrow: "核心功能",
-    featTitle: "別再打斷資深同事。",
+    featTitle: "讓同事方便核對作業流程。",
     feats: [
       { t: "自然語言問答", d: "員工像問同事一樣提問，答案來自你的 SOP。" },
-      { t: "附出處作答", d: "每個答案引用確切文件、章節與頁碼，一鍵即可稽核。" },
-      { t: "Word 與 PDF 接入", d: "上傳手冊與規範，圖表與流程圖與文字一併索引。" },
+      { t: "文件引用", d: "打開回覆引用的文件、章節和頁碼，直接核對規定。" },
+      { t: "Word 與 PDF 文件", d: "將手冊、規定、圖表和流程圖一併建立索引。" },
       { t: "角色權限", d: "人資看人資文件、廠務看廠務 SOP，敏感政策受保護。" },
       { t: "到職模式", d: "新人第一天起透過真實公司 SOP 自助上手。" },
       { t: "覆蓋率評分", d: "每週評分顯示知識庫能回答多少比例的員工提問。" },
     ],
-    whoEyebrow: "適合誰",
-    whoBody: "員工不斷打斷主管詢問、關鍵知識只存在資深員工腦中、新人到職要花數週的企業。",
+    whoBody: "適合需要跨部門回答新人報到、公司規定和作業流程問題的團隊，尤其是資料分散在多份文件與圖表中的企業。",
   },
 };
 
 export default function KnowledgeAssistantPage({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
-  const locale = params.locale as Locale;
+  const locale = params.locale;
   const t = content[locale];
-  const base = `/${locale}`;
 
   return (
-    <main className="product-page" lang={locale === "zh" ? "zh-Hant" : "en"}>
-      <ProductHero slug="ai-knowledge-assistant" locale={locale} name={t.name} tagline={t.tagline} category={locale === "zh" ? t.zhName.split(" · ")[0] : t.zhName.split(" · ")[1]} />
-      <nav className="product-subnav wrap" aria-label={locale === "zh" ? "產品頁導覽" : "On this page"}>
-        <a href="#demo">{locale === "zh" ? "實際情境" : "In practice"}</a>
-        <a href="#overview">{locale === "zh" ? "產品總覽" : "Overview"}</a>
-        <a href="#workflow">{locale === "zh" ? "運作方式" : "How it works"}</a>
-        <a href="#features">{locale === "zh" ? "核心功能" : "Capabilities"}</a>
-      </nav>
-
-      <section className="block product-demo" id="demo">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">{t.demoEyebrow}</span>
-            <h2>{t.demoTitle}</h2>
-            <p className="product-demo-note">{locale === "zh" ? "產品畫面示例 · 以下皆為示範資料" : "Illustrative product views · Sample data"}</p>
+    <ProductDetail slug="ai-knowledge-assistant" locale={locale} content={t}>
+      <div>
+        <div className="edu-panel">
+          <div className="edu-panel-head">
+            <span className="edu-dot"></span>
+            <span className="edu-panel-title">{t.chatTitle}</span>
+            <span className="edu-panel-sub">{t.chatSub}</span>
           </div>
-          <div className="zg-demo-grid">
-            <div>
-              <div className="edu-panel">
-                <div className="edu-panel-head">
-                  <span className="edu-dot"></span>
-                  <span className="edu-panel-title">{t.chatTitle}</span>
-                  <span className="edu-panel-sub">{t.chatSub}</span>
-                </div>
-                <div className="edu-chat">
-                  <div className="edu-msg st">{t.st1}</div>
-                  <div className="edu-msg ai">{t.ai1}<span className="cite">{t.ai1cite}</span></div>
-                  <div className="edu-msg st">{t.st2}</div>
-                  <div className="edu-msg ai">{t.ai2}<span className="cite">{t.ai2cite}</span><span className="meta">{t.ai2meta}</span></div>
-                </div>
-              </div>
-              <p className="zg-demo-cap">{t.chatCaption}</p>
+          <div className="edu-chat">
+            <div className="edu-msg st">{t.st1}</div>
+            <div className="edu-msg ai">{t.ai1}<span className="cite">{t.ai1cite}</span></div>
+            <div className="edu-msg st">{t.st2}</div>
+            <div className="edu-msg ai">{t.ai2}<span className="cite">{t.ai2cite}</span><span className="meta">{t.ai2meta}</span></div>
+          </div>
+        </div>
+        <p className="zg-demo-cap">{t.chatCaption}</p>
+      </div>
+      <div>
+        <div className="edu-panel">
+          <div className="edu-panel-head">
+            <span className="edu-dot"></span>
+            <span className="edu-panel-title">{t.covTitle}</span>
+            <span className="edu-panel-sub">{t.covSub}</span>
+          </div>
+          <div className="edu-dash">
+            <div className="kn-cov">
+              <b>{t.covBig}</b>
+              <span>{t.covLabel}</span>
             </div>
-            <div>
-              <div className="edu-panel">
-                <div className="edu-panel-head">
-                  <span className="edu-dot"></span>
-                  <span className="edu-panel-title">{t.covTitle}</span>
-                  <span className="edu-panel-sub">{t.covSub}</span>
-                </div>
-                <div className="edu-dash">
-                  <div className="kn-cov">
-                    <b>{t.covBig}</b>
-                    <span>{t.covLabel}</span>
-                  </div>
-                  <div className="edu-gaphead">{t.srcHead}</div>
-                  {t.rows.map((r, i) => (
-                    <div className="pl-row" key={i}>
-                      <span className="pl-k">{r.k}</span>
-                      <b className="pl-v">{r.v}</b>
-                    </div>
-                  ))}
-                  <div className="edu-risk">
-                    <span>{t.gapAlert}</span><span className="flag">GAP</span>
-                  </div>
-                  <div className="ca-gap-fix" style={{ marginTop: 0 }}>{t.gapFix}</div>
-                </div>
+            <div className="edu-gaphead">{t.srcHead}</div>
+            {t.rows.map((r, i) => (
+              <div className="pl-row" key={i}>
+                <span className="pl-k">{r.k}</span>
+                <b className="pl-v">{r.v}</b>
               </div>
-              <p className="zg-demo-cap">{t.covCaption}</p>
+            ))}
+            <div className="edu-risk">
+              <span>{t.gapAlert}</span><span className="flag">GAP</span>
             </div>
+            <div className="ca-gap-fix" style={{ marginTop: 0 }}>{t.gapFix}</div>
           </div>
         </div>
-      </section>
-
-      <section className="block product-overview" id="overview">
-        <div className="wrap product-overview-grid">
-          <div><span className="eyebrow">{t.ovEyebrow}</span><h2>{locale === "zh" ? "從日常工作，看見實際價值。" : "A practical place in your team’s day."}</h2></div>
-          <div><p>{t.ov1}</p><p>{t.ov2}</p><div className="edu-chips">{t.chips.map(chip => <span className="edu-chip" key={chip}>{chip}</span>)}</div></div>
-        </div>
-      </section>
-
-      <section className="block product-workflow" id="workflow">
-        <div className="wrap">
-          <div className="product-workflow-panel">
-            <div className="product-workflow-heading"><div><span className="eyebrow">{t.flowEyebrow}</span><h2>{t.flowTitle}</h2></div><p>{t.flowBody}</p></div>
-            <ProductJourney slug="ai-knowledge-assistant" locale={locale} />
-          </div>
-        </div>
-      </section>
-
-      <section className="block product-features" id="features">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">{t.featEyebrow}</span>
-            <h2>{t.featTitle}</h2>
-          </div>
-          <div className="feat-grid">
-            {t.feats.map((f, i) => (<div className="feat" key={i}><span className="feature-number" aria-hidden="true">0{i + 1}</span><h3>{f.t}</h3><p>{f.d}</p></div>))}
-          </div>
-        </div>
-      </section>
-
-      <section className="block product-fit" id="fit">
-        <div className="wrap">
-          <div className="who-band">
-            <span className="eyebrow">{t.whoEyebrow}</span>
-            <h2>{locale === "zh" ? "讓 " + t.name + " 走進你的工作流程。" : "See where " + t.name + " fits."}</h2>
-            <p>{t.whoBody}</p>
-            <Link href={`${base}/contact?p=ai-knowledge-assistant`} className="btn btn-light" style={{ marginTop: 24 }}>{t.cta} <span className="chev">›</span></Link>
-          </div>
-        </div>
-      </section>
-    </main>
+        <p className="zg-demo-cap">{t.covCaption}</p>
+      </div>
+    </ProductDetail>
   );
 }

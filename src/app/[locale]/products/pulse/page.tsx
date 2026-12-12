@@ -1,39 +1,25 @@
-import Link from "next/link";
-import ProductHero from "@/components/ProductHero";
-import ProductJourney from "@/components/ProductJourney";
+import ProductDetail, { productMetadata } from "@/components/ProductDetail";
 import "../product-detail.css";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { isLocale, locales, type Locale } from "@/i18n";
+import { isLocale, locales } from "@/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "Pulse · 脈動 · AI 智慧行銷 · PrimeStride AI",
-  description:
-    "Run Meta & Google ads from LINE: commands execute in seconds, 24/7 budget protection, creative-fatigue alerts, competitor intelligence, and one consolidated report every Monday morning.",
-};
+export function generateMetadata({ params }: { params: { locale: string } }) {
+  if (!isLocale(params.locale)) notFound();
+  return productMetadata("pulse", params.locale);
+}
 
 const content = {
   en: {
-    back: "← All products",
-    pillar: "銷 · Marketing",
-    live: "LIVE",
-    name: "Pulse · 脈動",
-    zhName: "AI 智慧行銷 · Marketing Intelligence",
-    tagline: "Run Meta & Google ads from LINE.",
-    cta: "Book a consult",
-    ovEyebrow: "Overview",
-    ov1: "Pulse puts marketing control inside LINE: send a message and it executes in Meta or Google Ads within seconds.",
-    ov2: "It watches your budgets around the clock and pauses campaigns when CPC spikes, warns you about creative fatigue before ROAS drops, and consolidates every channel into one report that lands automatically every Monday morning — so you stop babysitting dashboards.",
-    chips: ["Commands execute in seconds", "24/7 budget protection", "One report, Monday 8am", "Meta + Google Ads"],
-    flowEyebrow: "How it works",
-    flowTitle: "Every channel in. One pulse out.",
-    flowBody: "Meta, Google, GA, CRM and email flow into one watchful hub. You talk to it in LINE like a colleague — it executes, guards the budget while you sleep, and tells you what matters before it costs you.",
-    demoEyebrow: "See it in action",
-    demoTitle: "What you send — and what lands Monday 8am.",
+    ov1: "A campaign can spend hours above its cost target before the next dashboard check. Set a limit in LINE and Pulse can pause a connected campaign when the cost per click exceeds that limit.",
+    ov2: "A Monday report brings spend and clicks together with conversions and leads. Your team can see which campaigns need new creative and which deserve another test.",
+    chips: ["LINE commands", "Meta and Google Ads", "Cost limits", "Monday reports"],
+    flowTitle: "Connect a spending rule to the weekly review.",
+    flowBody: "Compare this week’s ad performance with the limits you set. Read the results alongside Google Analytics, CRM and email metrics to decide whether the campaign brought in customers at a reasonable cost.",
+    demoTitle: "View a LINE command and the Monday report",
     chatTitle: "Pulse 脈動",
     chatSub: "online · watching 4 campaigns",
     cust1: "Pause anything with CPC over NT$8 yesterday.",
@@ -54,36 +40,24 @@ const content = {
     ],
     repNote: "Top insight: Remarketing-3 fatigued — budget shifted to Summer-A (+22% ROAS after change).",
     repCaption: "Your inbox · one report instead of five dashboards",
-    featEyebrow: "Key features",
-    featTitle: "Stop babysitting dashboards.",
+    featTitle: "Keep track of spend and results.",
     feats: [
-      { t: "LINE command control", d: "Send a LINE message and Pulse executes in Meta or Google Ads within seconds." },
-      { t: "24/7 budget protection", d: "CPC spikes above your threshold trigger an automatic campaign pause." },
-      { t: "Creative fatigue alerts", d: "Flags fatigue before ROAS drops and triggers variant testing automatically." },
+      { t: "LINE commands", d: "Manage connected Meta and Google Ads campaigns from a LINE chat." },
+      { t: "Automatic pauses", d: "Pause a campaign when the cost per click exceeds a threshold you set." },
+      { t: "Creative fatigue alerts", d: "Look for rising frequency and falling returns, then test a variation." },
       { t: "Competitor intelligence", d: "A weekly read on competitor spend trends and messaging shifts." },
-      { t: "Taiwan-native content", d: "Ad copy tuned for Traditional Chinese, zero Mainland slang." },
+      { t: "Traditional Chinese copy", d: "Draft ads using the language and expressions your customers use in Taiwan." },
       { t: "One Monday report", d: "GA, Meta, Google, CRM, and email in one report, auto-sent Monday 8am." },
     ],
-    whoEyebrow: "Who it's for",
     whoBody: "Taiwan marketing managers and business owners running Meta and Google campaigns who currently check dashboards manually and miss overnight anomalies.",
   },
   zh: {
-    back: "← 全部產品",
-    pillar: "銷 · 行銷",
-    live: "LIVE",
-    name: "Pulse · 脈動",
-    zhName: "AI 智慧行銷 · Marketing Intelligence",
-    tagline: "從 LINE 操控 Meta 與 Google 廣告。",
-    cta: "預約諮詢",
-    ovEyebrow: "總覽",
-    ov1: "Pulse 把行銷操控放進 LINE：發一則訊息，幾秒內就在 Meta 或 Google Ads 執行。",
-    ov2: "它全天候監看預算，CPC 飆高時暫停廣告，在 ROAS 下滑前提醒素材疲乏，並把每個通路整合成一份報告，每週一早上自動送達——讓你不再緊盯儀表板。",
-    chips: ["指令數秒內執行", "24/7 預算防護", "週一 8 點一份報告", "Meta + Google Ads"],
-    flowEyebrow: "怎麼運作",
-    flowTitle: "所有通路進來，一個脈動出去。",
-    flowBody: "Meta、Google、GA、CRM 與 Email 匯入同一個警戒中的中樞。你像跟同事一樣在 LINE 吩咐它——它執行指令、在你睡著時守住預算，並在事情花到你錢之前告訴你。",
-    demoEyebrow: "實際看一下",
-    demoTitle: "你發出的指令，和週一早上收到的報告。",
+    ov1: "從上一次到下一次打開廣告後台之間，超標的廣告可能已經投放了好幾個小時。透過 LINE 設定每次點擊成本上限，Pulse 就能在超標時暫停已串接的廣告。",
+    ov2: "週一報告整合廣告花費、點擊、轉換與潛在客戶。團隊能從中判斷哪些活動需要換素材，哪些值得繼續測試。",
+    chips: ["LINE 指令", "Meta 與 Google Ads", "成本上限", "週一報告"],
+    flowTitle: "用週報檢視廣告規則。",
+    flowBody: "把本週廣告成效與設定的上限對照，再結合 Google Analytics、CRM 與電子郵件數據，判斷取得客戶的成本是否合理。",
+    demoTitle: "查看 LINE 指令與週一報告",
     chatTitle: "Pulse 脈動",
     chatSub: "online · 監看 4 個廣告活動",
     cust1: "幫我暫停昨天 CPC 超過 8 元的廣告。",
@@ -104,124 +78,63 @@ const content = {
     ],
     repNote: "本週重點：再行銷-3 素材疲乏——預算已移至夏季促銷-A（調整後 ROAS +22%）。",
     repCaption: "你的收件匣 · 一份報告取代五個儀表板",
-    featEyebrow: "核心功能",
-    featTitle: "不用再緊盯儀表板。",
+    featTitle: "掌握廣告花費和實際成效。",
     feats: [
-      { t: "LINE 指令操控", d: "發一則 LINE 訊息，Pulse 幾秒內就在 Meta 或 Google Ads 執行。" },
-      { t: "24/7 預算防護", d: "CPC 超過門檻即自動暫停廣告。" },
-      { t: "素材疲乏預警", d: "在 ROAS 下滑前預警，並自動啟動變體測試。" },
+      { t: "LINE 指令", d: "透過 LINE 管理已串接的 Meta 與 Google Ads 廣告。" },
+      { t: "自動暫停", d: "每次點擊成本超過設定門檻，就能暫停投放。" },
+      { t: "素材疲乏提醒", d: "曝光頻率增加且報酬下滑時，提醒團隊測試其他素材。" },
       { t: "競品情報", d: "每週掌握競品的投放趨勢與訊息變化。" },
-      { t: "台灣在地內容", d: "廣告文案為繁體中文調校，零中國大陸用語。" },
+      { t: "繁體中文文案", d: "使用台灣顧客熟悉的詞彙和語氣撰寫廣告。" },
       { t: "週一整合報告", d: "GA、Meta、Google、CRM 與 Email 整合，週一 8 點自動寄送。" },
     ],
-    whoEyebrow: "適合誰",
     whoBody: "手動查看儀表板、常錯過深夜異常，經營 Meta 與 Google 廣告的台灣行銷主管與企業主。",
   },
 };
 
 export default function PulsePage({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
-  const locale = params.locale as Locale;
+  const locale = params.locale;
   const t = content[locale];
-  const base = `/${locale}`;
 
   return (
-    <main className="product-page" lang={locale === "zh" ? "zh-Hant" : "en"}>
-      <ProductHero slug="pulse" locale={locale} name={t.name} tagline={t.tagline} category={locale === "zh" ? t.zhName.split(" · ")[0] : t.zhName.split(" · ")[1]} />
-      <nav className="product-subnav wrap" aria-label={locale === "zh" ? "產品頁導覽" : "On this page"}>
-        <a href="#demo">{locale === "zh" ? "實際情境" : "In practice"}</a>
-        <a href="#overview">{locale === "zh" ? "產品總覽" : "Overview"}</a>
-        <a href="#workflow">{locale === "zh" ? "運作方式" : "How it works"}</a>
-        <a href="#features">{locale === "zh" ? "核心功能" : "Capabilities"}</a>
-      </nav>
-
-      <section className="block product-demo" id="demo">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">{t.demoEyebrow}</span>
-            <h2>{t.demoTitle}</h2>
-            <p className="product-demo-note">{locale === "zh" ? "產品畫面示例 · 以下皆為示範資料" : "Illustrative product views · Sample data"}</p>
+    <ProductDetail slug="pulse" locale={locale} content={t}>
+      <div>
+        <div className="line-phone">
+          <div className="line-head">
+            <span className="line-avatar">脈</span>
+            <span className="line-name">{t.chatTitle}<span className="line-status">{t.chatSub}</span></span>
           </div>
-          <div className="zg-demo-grid">
-            <div>
-              <div className="line-phone">
-                <div className="line-head">
-                  <span className="line-avatar">脈</span>
-                  <span className="line-name">{t.chatTitle}<span className="line-status">{t.chatSub}</span></span>
-                </div>
-                <div className="line-body">
-                  <div className="msg in">{t.cust1}</div>
-                  <div className="msg out">{t.ai1}<span className="meta">{t.ai1meta}</span></div>
-                  <div className="msg out">{t.ai2}</div>
-                  <div className="msg in">{t.cust2}</div>
-                  <div className="msg out">{t.ai3}</div>
-                </div>
+          <div className="line-body">
+            <div className="msg in">{t.cust1}</div>
+            <div className="msg out">{t.ai1}<span className="meta">{t.ai1meta}</span></div>
+            <div className="msg out">{t.ai2}</div>
+            <div className="msg in">{t.cust2}</div>
+            <div className="msg out">{t.ai3}</div>
+          </div>
+        </div>
+        <p className="zg-demo-cap">{t.chatCaption}</p>
+      </div>
+      <div>
+        <div className="edu-panel">
+          <div className="edu-panel-head">
+            <span className="edu-dot"></span>
+            <span className="edu-panel-title">{t.repTitle}</span>
+            <span className="edu-panel-sub">{t.repSub}</span>
+          </div>
+          <div className="edu-dash">
+            <div className="edu-gaphead">{t.gapHead}</div>
+            {t.rows.map((r, i) => (
+              <div className="pl-row" key={i}>
+                <span className="pl-k">{r.k}</span>
+                <b className="pl-v">{r.v}</b>
+                <span className="pl-d">{r.d}</span>
               </div>
-              <p className="zg-demo-cap">{t.chatCaption}</p>
-            </div>
-            <div>
-              <div className="edu-panel">
-                <div className="edu-panel-head">
-                  <span className="edu-dot"></span>
-                  <span className="edu-panel-title">{t.repTitle}</span>
-                  <span className="edu-panel-sub">{t.repSub}</span>
-                </div>
-                <div className="edu-dash">
-                  <div className="edu-gaphead">{t.gapHead}</div>
-                  {t.rows.map((r, i) => (
-                    <div className="pl-row" key={i}>
-                      <span className="pl-k">{r.k}</span>
-                      <b className="pl-v">{r.v}</b>
-                      <span className="pl-d">{r.d}</span>
-                    </div>
-                  ))}
-                  <div className="edu-gapnote">{t.repNote}</div>
-                </div>
-              </div>
-              <p className="zg-demo-cap">{t.repCaption}</p>
-            </div>
+            ))}
+            <div className="edu-gapnote">{t.repNote}</div>
           </div>
         </div>
-      </section>
-
-      <section className="block product-overview" id="overview">
-        <div className="wrap product-overview-grid">
-          <div><span className="eyebrow">{t.ovEyebrow}</span><h2>{locale === "zh" ? "從日常工作，看見實際價值。" : "A practical place in your team’s day."}</h2></div>
-          <div><p>{t.ov1}</p><p>{t.ov2}</p><div className="edu-chips">{t.chips.map(chip => <span className="edu-chip" key={chip}>{chip}</span>)}</div></div>
-        </div>
-      </section>
-
-      <section className="block product-workflow" id="workflow">
-        <div className="wrap">
-          <div className="product-workflow-panel">
-            <div className="product-workflow-heading"><div><span className="eyebrow">{t.flowEyebrow}</span><h2>{t.flowTitle}</h2></div><p>{t.flowBody}</p></div>
-            <ProductJourney slug="pulse" locale={locale} />
-          </div>
-        </div>
-      </section>
-
-      <section className="block product-features" id="features">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">{t.featEyebrow}</span>
-            <h2>{t.featTitle}</h2>
-          </div>
-          <div className="feat-grid">
-            {t.feats.map((f, i) => (<div className="feat" key={i}><span className="feature-number" aria-hidden="true">0{i + 1}</span><h3>{f.t}</h3><p>{f.d}</p></div>))}
-          </div>
-        </div>
-      </section>
-
-      <section className="block product-fit" id="fit">
-        <div className="wrap">
-          <div className="who-band">
-            <span className="eyebrow">{t.whoEyebrow}</span>
-            <h2>{locale === "zh" ? "讓 " + t.name + " 走進你的工作流程。" : "See where " + t.name + " fits."}</h2>
-            <p>{t.whoBody}</p>
-            <Link href={`${base}/contact?p=pulse`} className="btn btn-light" style={{ marginTop: 24 }}>{t.cta} <span className="chev">›</span></Link>
-          </div>
-        </div>
-      </section>
-    </main>
+        <p className="zg-demo-cap">{t.repCaption}</p>
+      </div>
+    </ProductDetail>
   );
 }
