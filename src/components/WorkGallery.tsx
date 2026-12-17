@@ -18,7 +18,10 @@ export default function WorkGallery({ locale, directory = false }: { locale: Loc
     <section className={s.gallery} aria-labelledby="applications-title">
       <div className={s.bar}>
         {directory ? (
-          <h1 id="applications-title">{zh ? "全部產品" : "Our products"}<span>.</span></h1>
+          <>
+            <h1 id="applications-title">{zh ? "全部產品" : "Our products"}<span>.</span></h1>
+            <Link href={`/${locale}/services`}>{zh ? "工程影像與圖資服務" : "Construction data services"} <StrideIcon name="diagonal" /></Link>
+          </>
         ) : (
           <>
             <h2 id="applications-title">{zh ? "看看 AI 怎麼幫上忙" : "See what AI can do for your team"}</h2>

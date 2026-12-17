@@ -29,6 +29,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <div className="foot-col">
             <h4>{dict.footer.companyTitle}</h4>
             <Link href={`${base}/contact`}>{dict.footer.contact}</Link>
+            <Link href={`${base}/services`}>{locale === "zh" ? "工程影像與圖資服務" : "Construction data services"}</Link>
             <Link href={`${base}/about`}>{locale === "zh" ? "關於首越" : "About PrimeStride"}</Link>
             <a href="mailto:hello@primestrideai.com">hello@primestrideai.com</a>
           </div>

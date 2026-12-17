@@ -403,3 +403,6 @@ a{color:inherit;text-decoration:none}
   .contact-info .alt-contact { order:5; }
   .contact-page .contact-grid { gap:20px; max-width:665px; }
 }
+
+/* Keep the page behind a native service or video dialog stationary. */
+html:has(dialog[open]) { overflow: hidden; }

@@ -24,6 +24,11 @@ const examples = [
     en: ["EduSense AI", "Education", "No hands went up.", "Did everyone follow?", "Explore EduSense"],
     zh: ["EduSense AI", "教育培訓", "沒有人舉手，", "大家都聽懂了嗎？", "認識 EduSense"],
   },
+  {
+    image: "aerial", href: "services#zhoumei",
+    en: ["Construction data services", "Aerial imagery", "Four courts to resurface.", "How much material?", "Explore the CAD example"],
+    zh: ["工程影像與圖資服務", "空拍影像", "四座球場要重新鋪面，", "面積怎麼算？", "查看 CAD 範例"],
+  },
 ];
 
 export default function Solutions({ locale }: { locale: Locale }) {
@@ -57,7 +62,7 @@ export default function Solutions({ locale }: { locale: Locale }) {
       }}>
       {examples.map((slide, i) => (
         <Image key={slide.image} className={s.backdrop} data-current={i === index}
-          src={`/images/work/${slide.image}.webp`} alt="" fill unoptimized />
+          src={slide.image === "aerial" ? "/construction/aerial.webp" : `/images/work/${slide.image}.webp`} alt="" fill unoptimized />
       ))}
       <div className={s.width}>
         <div className={s.scene}>
@@ -67,7 +72,7 @@ export default function Solutions({ locale }: { locale: Locale }) {
           </div>
           <div className={s.ctas}>
             {film && <EduFilm locale={locale} />}
-            <Link className={film ? s.text : s.white} href={`/${locale}/${item.href}${film ? "" : "#demo"}`}>
+            <Link className={film ? s.text : s.white} href={`/${locale}/${item.href}${film || item.href.includes("#") ? "" : "#demo"}`}>
               {action} <StrideIcon name="next" />
             </Link>
           </div>

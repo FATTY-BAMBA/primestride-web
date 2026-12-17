@@ -19,6 +19,10 @@ export default function Nav({ locale, dict }: { locale: Locale; dict: Dictionary
   const pathname = usePathname();
   const base = `/${locale}`;
   const zh = locale === "zh";
+  const services = pathname === `${base}/services`;
+  const booking = `${base}/contact` + (services ? "?p=construction" :
+    pathname.endsWith("/stridebrain") ? "?p=stridebrain" :
+    pathname.includes("/products/") ? "?p=" + pathname.split("/").pop() : "");
   const close = () => { setMenu(false); setProducts(false); };
 
   useEffect(close, [pathname]);
@@ -84,6 +88,9 @@ export default function Nav({ locale, dict }: { locale: Locale; dict: Dictionary
               </Link>
             </div>
           </div>
+          <Link href={`${base}/services`} onClick={close} aria-current={services ? "page" : undefined}>
+            {zh ? "工程服務" : "Services"}
+          </Link>
           <Link href={`${base}#solutions`} onClick={close}>{zh ? "解決方案" : "Solutions"}</Link>
           <Link href={`${base}/stridebrain`} className={s.brain} onClick={close}
             aria-current={pathname === `${base}/stridebrain` ? "page" : undefined}>
@@ -93,12 +100,11 @@ export default function Nav({ locale, dict }: { locale: Locale; dict: Dictionary
             aria-current={pathname === `${base}/about` ? "page" : undefined}>
             {zh ? "關於首越" : "About"}
           </Link>
-          <Link href={`${base}/contact`} className={s.smallContact} onClick={close}>{dict.nav.contact}</Link>
+          <Link href={booking} className={s.smallContact} onClick={close}>{dict.nav.contact}</Link>
         </nav>
         <div className={s.actions}>
           <LangToggle locale={locale} onChange={close} />
-          <Link className={s.demo} onClick={close} href={`${base}/contact${pathname.endsWith("/stridebrain")
-            ? "?p=stridebrain" : pathname.includes("/products/") ? "?p=" + pathname.split("/").pop() : ""}`}>
+          <Link className={s.demo} onClick={close} href={booking}>
             {zh ? "預約示範" : "Book a demo"} <StrideIcon name="diagonal" />
           </Link>
         </div>

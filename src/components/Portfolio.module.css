@@ -150,7 +150,7 @@
   .controls { bottom:5%; gap:10px; }
   .controls > div { gap:10px; }
   .gallery .bar { display:block; margin-bottom:24px; }
-  .gallery .bar button { margin-top:10px; }
+  .gallery .bar :is(button, a) { margin-top:10px; }
   .cards,.steps { grid-template-columns:1fr; gap:38px; }
   .domains { grid-template-columns:repeat(2,1fr); }
   .frame { aspect-ratio:1.28; }

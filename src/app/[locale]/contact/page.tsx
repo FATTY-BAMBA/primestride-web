@@ -40,7 +40,7 @@ const content = {
       name: "Your name",
       email: "Work email",
       company: "Company or school",
-      interest: "Which product interests you?",
+      interest: "Which product or service interests you?",
       message: "What do you need help with?",
       submit: "Request a demo",
       sending: "Sending…",
@@ -51,6 +51,7 @@ const content = {
     interestOptions: [
       { value: "", label: "I'm not sure yet" },
       { value: "AI 營運大腦", label: "StrideBrain — Operations" },
+      { value: "Construction data services", label: "Construction data services" },
       { value: "Spatial Lab", label: "Spatial Lab — 3D proposals" },
       { value: "Atlas EIP", label: "Atlas EIP — HR" },
       { value: "LyraAI", label: "LyraAI — Interviews" },
@@ -77,7 +78,7 @@ const content = {
       name: "您的姓名",
       email: "公司信箱",
       company: "公司或學校名稱",
-      interest: "您對哪項產品有興趣？",
+      interest: "您對哪項產品或服務有興趣？",
       message: "您需要什麼協助？",
       submit: "預約示範",
       sending: "傳送中…",
@@ -88,6 +89,7 @@ const content = {
     interestOptions: [
       { value: "", label: "還不確定" },
       { value: "AI 營運大腦", label: "AI 營運大腦 — 企業營運" },
+      { value: "Construction data services", label: "工程影像與圖資服務" },
       { value: "Spatial Lab", label: "Spatial Lab — 3D 設計提案" },
       { value: "Atlas EIP", label: "Atlas EIP — 人資" },
       { value: "LyraAI", label: "LyraAI — 面試教練" },

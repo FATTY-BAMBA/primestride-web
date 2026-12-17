@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n";
 import { catalog } from "@/content/catalog";
 import { pillars, pillarCopy } from "@/content/pillars";
+import ConstructionSpotlight from "@/components/ConstructionSpotlight";
 import Solutions from "@/components/Solutions";
 import WorkGallery from "@/components/WorkGallery";
 import ConnectionExplorer from "@/components/ConnectionExplorer";
@@ -48,8 +49,8 @@ export default function Home({ params: { locale } }: Props) {
           <div className={s.intro}>
             <h1>{zh ? <>讓 AI 走進<br />每一天的工作<span>。</span></> :
               <>AI for the work<br />you do every day<span>.</span></>}</h1>
-            <p>{zh ? "從人資、客服到教學與行銷，讓團隊用自己的知識，解決每天遇到的問題。" :
-              "Bring your team’s knowledge to hiring, support, teaching and marketing."}</p>
+            <p>{zh ? "從人資、客服、教學、行銷到營建工程，讓 AI 協助團隊處理每天的工作。" :
+              "Use AI to support hiring, customer service, teaching, marketing and construction."}</p>
             <div className={s.ctas}>
               <a className={s.primary} href="#products">{zh ? "探索產品" : "Explore products"} <StrideIcon name="next" /></a>
               <a className={s.text} href="#solutions">{zh ? "看看實際應用" : "See it in action"} <StrideIcon name="down" /></a>
@@ -79,6 +80,7 @@ export default function Home({ params: { locale } }: Props) {
 
       <Solutions locale={locale} />
       <WorkGallery locale={locale} />
+      <ConstructionSpotlight locale={locale} />
 
       <section className={s.platform} aria-label={zh ? "平台介紹" : "Platform"}>
         <details>
