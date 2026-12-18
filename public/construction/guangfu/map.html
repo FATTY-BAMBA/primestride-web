@@ -19,6 +19,26 @@ dialog{background:#0c2326;color:var(--fg);border:1px solid #526968;border-radius
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #runs{display:flex;gap:5px;font-size:13px;font-weight:700}#runs:empty{display:none}#runs button{background:#0a1a1edb;padding:8px 12px;border-radius:6px;border:1px solid #d6fcf345}#runs .on{background:var(--fg);color:#102226}
 @media(max-width:560px){#runs{font-size:12px;gap:4px}#runs button{padding:7px 8px}}
+#tabs{position:sticky;z-index:3;top:0;display:grid;grid-template-columns:1fr 1.2fr 1fr;margin:14px 13px 0;gap:2px;padding:4px;background:#061417}
+#tabs button{height:100%;line-height:1.25;white-space:normal;text-wrap:balance;font-size:13px;padding:9px 4px;min-width:0}
+#tabs button:hover:not(.on){background:#153332}
+#tabs button.on{border-radius:7px}
+#side .config label{min-width:0}
+#side .config select{width:100%}
+#side select#pick{font-variant-numeric:tabular-nums}
+#side button.use{color:#08231f;background:var(--m);border-color:var(--m);font-size:14px;gap:8px;padding:9px}
+#side button.use:hover{background:#a3ffe8}
+#side button.use svg{width:18px}
+#side .take{margin:14px 0 0}
+#side .take p{margin:9px 0;color:#bfd4d1;font-size:13px}
+#side .take b{color:var(--fg)}
+#side .intro{font-size:14px}
+.pin b,.metric{font-variant-numeric:tabular-nums}
+html[lang="zh-Hant-TW"] #tabs button{line-break:strict;text-wrap:balance}
+@media(max-width:425px){#tabs{margin-inline:8px}#tabs button{font-size:12.5px}}
+@media(max-width:367px){header{padding-inline:9px;gap:7px}#how{font-size:12px}.brand{font-size:16px;gap:5px}.lang{font-size:12px;padding:6px 8px}#side{padding-inline:13px}#layers button{font-size:11px;padding-inline:2px}#runs button{padding-inline:5px}.config{gap:8px}.config label{font-size:12px}select{font-size:13px;padding-inline:4px}}
+@media(min-width:851px) and (max-height:880px){#tabs{margin-top:10px}#tabs button{padding-block:6px}#side .take{margin-top:9px}.item{padding-block:6px}#side .pair{margin-top:8px}.detail{margin-bottom:8px}.pair canvas{max-height:104px;object-fit:contain;background:#051012}}
+.overlap{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;margin:12px 0 9px}.overlap th,.overlap td{padding:8px 6px;border-bottom:1px solid #345050}.overlap th:first-child,.overlap td:first-child{text-align:left}.overlap thead{color:var(--sub)}.overlap td:last-child{color:var(--m);font-weight:700}@media(max-width:425px){dialog{padding:16px}.overlap{font-size:12px}.overlap th,.overlap td{padding-inline:3px}}
 </style></head>
 <body>
 <header><div class="row brand"><svg viewBox="0 0 36 32" fill="#72ebce"><g transform="translate(8,3) skewX(-14)"><rect y="12" width="7" height="12" opacity=".5"/><rect x="10" y="6" width="7" height="18" opacity=".75"/><rect x="20" width="7" height="24"/></g></svg><span>PrimeStride <em>AI</em></span></div><div class="toolname dim" id="tool"></div><div class="grow"></div><button id="how"></button><button class="lang" id="lang"></button></header>
@@ -149,7 +169,9 @@ const $=id=>document.getElementById(id),bytes=s=>Uint8Array.from(atob(s),c=>c.ch
 const pics=await Promise.all(D.images.map(async src=>{let p=new Image();p.src='data:image/jpeg;base64,'+src;await p.decode();return p}));
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),cnvs=n=>Object.assign(document.createElement('canvas'),{width:n,height:n}),land=cnvs(2048),ctx=land.getContext('2d'),sq=cnvs(690),sctx=sq.getContext('2d'),loc=$('map'),stage=$('stage');
 const A='#ffb964',M='#6df6d2',wh='#f9fff5',screen=new Uint8Array(690*690),blockPix=new Uint16Array(screen.length),sl=new Float32Array(screen.length);
-let demo=false,zh=new URLSearchParams(location.search).get('lang')==='zh'||location.hash==='#zh',review=false,ref=T[13],slope=5,cov=80,active,layer=2,floor=90,all,top,labels=[],height=1.65,zoomed=false,flat=false;
+const clayDistance={"A1":0.0138093,"A2":0.0080962,"A3":0.0186206,"A4":0.0121786,"A5":0.0365962,"B1":0.0343301,"B2":0.0259848,"B3":0.0494633,"B4":0.0428503,"B5":0.0284319,"C1":0.0509339,"C2":0.0081224,"C3":0.0915656,"C4":0.1021343,"C5":0.0853293,"D1":0.0555664,"D2":0.0086433,"D3":0.0410315,"D4":0.0641014,"D5":0.1063619,"E1":0.0069685,"E2":0.0062686,"E3":0.0113089,"E4":0.082995,"E5":0.323563};
+for(const tile of T)tile.change=clayDistance[tile.id];
+let magnitude=/^#(en|zh)-rank$/.test(location.hash),demo=false,zh=new URLSearchParams(location.search).get('lang')==='zh'||location.hash==='#zh'||location.hash==='#zh-rank',review=false,ref=T[13],slope=5,cov=80,active,layer=2,floor=90,all,top,labels=[],height=1.65,zoomed=false,flat=false;
 const t=(a,b)=>zh?b:a, fmt=n=>n.toLocaleString('en-US'),haval=n=>Number(n).toFixed(2),ha=n=>haval(n)+t(' ha',' 公頃'),classon=b=>b?'on':'',dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),centre=c=>c.scores?[c.x+64,c.y+64]:[c.col*30+15,c.row*30+15];
 const icon=p=>'<svg class="icon" viewBox="0 0 24 24"><path d="'+p+'"/></svg>',button=(act,txt,title='',cls='')=>'<button data-a="'+act+'" class="'+cls+'" '+(title?' title="'+title+'" aria-label="'+title+'"':'')+'>'+txt+'</button>';
 for(let i=0;i<V.length;i++){let x=i%690,y=i/690|0;blockPix[i]=(y/30|0)*23+(x/30|0);sl[i]=S[(y/3|0)*230+(x/3|0)]}
@@ -161,7 +183,7 @@ function rank(){
  }else{
  T.forEach((a,i)=>{a.ok=a.coverage>=floor&&!a.nodata;a.sim=ref.scores[i]});
  if(!ref.ok){ref=T[13];return rank()}
- all=T.filter(a=>a.ok&&a!==ref).sort((a,b)=>b.sim-a.sim);
+ all=magnitude?T.filter(a=>a.ok).sort((a,b)=>b.change-a.change):T.filter(a=>a.ok&&a!==ref).sort((a,b)=>b.sim-a.sim);
  }
  top=all.slice(0,5);active=top[0];
 }
@@ -226,7 +248,11 @@ function pins(){
  }
  if(demo){let high={col:343.5/30-.5,row:273.5/30-.5,id:'10 m'};add(high,(layer===7?t('Inside','圈內'):t('Outside','圈外')),layer===7?M:A);return}
  if(layer!==2){add(active,t('Selected','已選取'),wh);return}
- if(!review){add(ref,t('Reference','參考區'),A);add(active,t('Match ','相似度第 ')+(all.indexOf(active)+1)+t('',' 名'),M)}
+ if(magnitude){
+  add(active,t('Rank ','第 ')+(all.indexOf(active)+1)+t('',' 名'),wh);
+  for(let a of top)if(a!==active)add(a,'',M,a.id)
+ }
+ else if(!review){add(ref,t('Reference','參考區'),A);add(active,t('Match ','相似度第 ')+(all.indexOf(active)+1)+t('',' 名'),M)}
  else {add(active,t('Review','待複核'),M,'#'+active.id);for(let a of top)if(a!==active)add(a,'',wh,''+a.id)}
 }
 function map(){
@@ -255,8 +281,8 @@ function map(){
   for(let points of D.outlines[layer-5]){ctx.beginPath();points.forEach(([a,b],i)=>{if(i)ctx.lineTo(a,b);else ctx.moveTo(a,b)});ctx.closePath();ctx.stroke()}
   
  }
- if(!review&&layer===2)box(ref,A,3,layer===2?'#ffb9642e':null);
- if(!demo)box(active,layer!==2?wh:M,review?2.15:3.2,layer===2?'#6bf8d82a':null);
+ if(!review&&!magnitude&&layer===2)box(ref,A,3,layer===2?'#ffb9642e':null);
+ if(!demo)box(active,layer!==2||magnitude?wh:M,review?2.15:3.2,layer===2?'#6bf8d82a':null);
  ctx.restore();if(texture)texture.needsUpdate=true;pins();draw();
 }
 function fly(target=active){
@@ -283,7 +309,7 @@ mapCanvas.onpointerup=e=>{
  let r=mapCanvas.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,x,y;
  if(two){x=cam.x+(dx-W/2)/flatScale;y=cam.y+(dy-L/2)/flatScale}
  else{let ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(dx/W*2-1,1-dy/L*2),camera);let pt=ray.intersectObject(mesh)[0]?.point;if(!pt)return;x=pt.x/10+486;y=pt.z/10+458}
- let a=top.find(c=>{let [u,v]=centre(c);return Math.max(Math.abs(x-u),Math.abs(y-v))<(c.scores?64:15)});
+ let a=(magnitude?all:top).find(c=>{let [u,v]=centre(c);return Math.max(Math.abs(x-u),Math.abs(y-v))<(c.scores?64:15)});
  if(a&&!demo){active=a;refresh();fly()}
 };
 mapCanvas.onpointercancel=e=>pointers.delete(e.pointerId);
@@ -293,12 +319,14 @@ function header(){
  $('tool').textContent=t('Satellite change explorer','衛星影像變遷分析');
  $('lang').textContent=zh?'English':'繁中';$('how').textContent=t('Method & data','方法與資料');
  $('place').innerHTML='<div class="kicker mint">'+t('Taiwan   /   Hualien','台灣   /   花蓮')+'</div><h1>'+t('Guangfu','光復鄉')+'</h1><div class="subplace">'+t('Typhoon Ragasa  ·  21 Sep – 1 Oct 2025','樺加沙颱風  ·  2025 年 9 月 21 日至 10 月 1 日')+'</div>';
- $('tabs').innerHTML=button('clay',t('Find similar areas','尋找相似區域'),'',classon(!review))+button('review',t('Review outlines','複核 AI 圈選範圍'),'',classon(review));
+ $('tabs').innerHTML=button('magnitude',t('Rank changes','變化排名'),'',classon(magnitude))+button('clay',t('Find similar areas','尋找相似區域'),'',classon(!review&&!magnitude))+button('review',t('Review outlines','複核 AI 圈選範圍'),'',classon(review));
+ $('tabs').setAttribute('aria-label',t('Map analysis','地圖分析'));
+ for(let b of $('tabs').children)b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false');
  $('controls').innerHTML=button('home',icon('M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M9 12h6m-3-3v6'),t('Full study area','回到全區'))+(!two?button('tilt',flat||demo?'3D':'2D',t('Switch view','切換視角')):'')+button('in',icon('M5 12h14M12 5v14'),t('Zoom in','放大'))+button('out',icon('M5 12h14'),t('Zoom out','縮小'));
  let names=[t('21 Sep','9/21'),t('1 Oct','10/1'),review?t('AI variation','AI 差異'):'Clay',t('NDVI drop','NDVI 下降'),t('Slope','坡度')];
  $('layers').innerHTML=names.map((a,i)=>button('l'+i,a,'',classon(i===layer))).join('');
  $('runs').innerHTML=review?[5,6,7,8].map(v=>button('r'+v,v===8?t('10 m example','10 公尺範例'):t('Run '+(v-4),'第 '+(v-4)+' 次'),'',classon(v===8?demo:layer===v))).join(''):'';
- let ll=layer>=5?[[wh,t('AI outline','AI 圈選範圍')],[M,t('NDVI drop inside','圈內綠度下降')],[A,t('NDVI drop outside','圈外綠度下降')]]:layer===4?[['#d8ee4d','< 2°'],['#51c3ee','2–5°'],[A,'5–15°'],['#e96244','≥ 15°']]:layer===3?[[A,t('NDVI drop ≥ 0.30','NDVI 下降 ≥ 0.30')],['#485257',t('Excluded pixels','排除像元')]]:layer===2?(review?[[M,t('Inconsistent AI results after filters','符合條件、圈選結果不一致')],[wh,t('Top 5 blocks','前五名區塊')]]:[[A,t('Reference','參考區')],[M,t('Top 5 matches','最相似的五區')],['#475354',t('Excluded','排除區')]]):[[wh,t('Selected area','選取區域')]];
+ let ll=layer>=5?[[wh,t('AI outline','AI 圈選範圍')],[M,t('NDVI drop inside','圈內綠度下降')],[A,t('NDVI drop outside','圈外綠度下降')]]:layer===4?[['#d8ee4d','< 2°'],['#51c3ee','2–5°'],[A,'5–15°'],['#e96244','≥ 15°']]:layer===3?[[A,t('NDVI drop ≥ 0.30','NDVI 下降 ≥ 0.30')],['#485257',t('Excluded pixels','排除像元')]]:layer===2?(review?[[M,t('Inconsistent AI results after filters','符合條件、圈選結果不一致')],[wh,t('Top 5 blocks','前五名區塊')]]:magnitude?[[wh,t('Selection','已選取')],[M,t('Top 5 changes','變化前五名')],['#475354',t('Excluded','排除區')]]:[[A,t('Reference','參考區')],[M,t('Top 5 matches','最相似的五區')],['#475354',t('Excluded','排除區')]]):[[wh,t('Selected area','選取區域')]];
  $('legend').innerHTML=ll.map(([c,v])=>'<div><i class="sw" style="background:'+c+'"></i>'+v+'</div>').join('');
  $('credits').innerHTML='<span>Sentinel-2C  ·  10 m   /   Copernicus GLO-30  ·  30 m</span><span>'+t(flat||demo?'Drag to pan · Scroll to zoom':'Drag to orbit · Shift-drag to pan · Scroll to zoom',flat||demo?'拖曳平移 · 滾輪縮放':'拖曳旋轉 · Shift 拖曳平移 · 滾輪縮放')+'</span>';
 }
@@ -312,16 +340,19 @@ function ndviSummary(a){
 function panel(){
  let r=review,a=active,j=all.indexOf(a)+1;
  let example=demo?'<section class="detail"><h3>'+t('One 10 m square','同一個 10 公尺網格')+'</h3><p>'+t('NDVI went from 0.67 to −0.04. The white square falls outside the first two AI outlines and inside the third. Switch between runs to see it.','NDVI 從 0.67 降到 −0.04。白色小方格前兩次都在 AI 圈外，第三次在圈內。切換三次結果就能看出差異。')+'</p>'+button('home',t('Back to all blocks','回到全區'),'','link')+'</section>':'';
- let text=r?t('We found 9,992 cells where three AI runs disagreed about the boundary. Rank 300 m blocks by how many of those cells pass your filters.','三次 AI 圈選結果有 9,992 個網格不一致。依符合條件的網格數，排序需要複核的 300 公尺方形區塊。'):t('Clay, a satellite AI model, ranks '+all.length+' other areas by how closely their changes resemble those in '+ref.id+'. Each tile is 1.28 km across.','衛星影像 AI 模型 Clay 比對前後兩期影像，依變化與 '+ref.id+' 的相似程度，將其他 '+all.length+' 區排序。每格邊長 1.28 公里。');
- let menu=r?coverage('cov',[70,80,90,95])+select('slope',t('Surface slope','地表坡度'),[2,3,5,10,91].map(k=>[k,k===91?t('All slopes','不限'):'< '+k+'°']),slope):select('ref',t('Tile · NDVI drop area','參考區 · 綠度下降面積'),T.filter(c=>c.ok).map(c=>[c.id,c.id+'  ·  '+ha(c.ha)]),ref.id)+coverage('floor',[90,95]);
+ let text=r?t('Three VLM runs disagreed on 9,992 cells with an NDVI drop. Rank 300 m blocks by how many of those cells pass your filters.','在 NDVI 下降的網格中，三次 VLM 圈選結果有 9,992 格不一致。依符合條件的網格數，排序需要複核的 300 公尺方形區塊。'):magnitude?
+ t('Clay compares each tile with itself ten days later. These are the five largest changes in image features among '+all.length+' eligible tiles.','Clay 比較每個區域相隔十天的影像特徵。下表列出符合條件的 '+all.length+' 區中，特徵變化最大的五區。'):
+ t('Clay ranks '+all.length+' other areas by how closely their changes resemble those in '+ref.id+'. Each tile is 1.28 km across.','Clay 比較前後兩期影像，依變化與 '+ref.id+' 的相似程度，將其他 '+all.length+' 區排序。每區邊長 1.28 公里。');
+ let menu=r?coverage('cov',[70,80,90,95])+select('slope',t('Surface slope','地表坡度'),[2,3,5,10,91].map(k=>[k,k===91?t('All slopes','不限'):'< '+k+'°']),slope):magnitude?select('pick',t('Tile by rank','依排名選區'),all.map((c,i)=>[c.id,'#'+(i+1)+'   '+c.id+'   ·   '+c.change.toFixed(4)]),a.id)+coverage('floor',[90,95]):select('ref',t('Tile · NDVI drop area','參考區 · 綠度下降面積'),T.filter(c=>c.ok).map(c=>[c.id,c.id+'  ·  '+ha(c.ha)]),ref.id)+coverage('floor',[90,95]);
  let expl=r?t('Of '+a.changed+' cells with an NDVI drop ≥ 0.30, '+a.switched+' fell inside the AI outline in just one or two runs. '+a.ct+' pass the slope filter ('+ha(a.ct/100)+').','有 '+a.changed+' 格綠度明顯下降，其中 '+a.switched+' 格在三次 AI 圈選中結果不一致。符合坡度條件的有 '+a.ct+' 格（'+ha(a.ct/100)+'）。'):ndviSummary(a);
- $('side').innerHTML=example+'<div class="kicker mint">'+(r?t('Three VLM runs  /  529 blocks','VLM 三次圈選  /  529 個區塊'):t('Clay v1.5  /  25 tiles','Clay v1.5  /  25 個區域'))+'</div><h2>'+(r?t('Where should we check?','先複核哪裡？'):t('Where did we see a similar change?','哪裡的變化和 '+ref.id+' 相似？'))+'</h2><p>'+text+'</p><div class="config row">'+menu+'</div>'+
- '<div class="tbl"><div class="thead"><span>#</span><span>'+(r?t('Block','區塊'):t('Tile','區域'))+'</span><span>'+t('Usable','可用率')+'</span><span>'+(r?t('Cells','網格數'):t('Similarity','相似度'))+'</span></div>'+
- top.map((c,i)=>{let n=r?c.ct:c.sim;return button('sel'+i,'<span class="num">0'+(i+1)+'</span><b>'+c.id+'<span class="bar"><i style="width:'+(100*clamp(n/(r?top[0].ct:1),0,1))+'%"></i></span></b><span>'+((r?c.valid/9:c.coverage).toFixed(r?1:2))+'%</span><span class="metric">'+(r?n:n.toFixed(3))+'</span>',t('Fly to ','移至 ')+c.id,'item '+(a===c?'sel':''))}).join('')+'</div>'+
+ $('side').innerHTML=example+'<div class="kicker mint">'+(r?t('Three VLM runs  /  529 blocks','VLM 三次圈選  /  529 個區塊'):t('Clay v1.5  /  25 tiles','Clay v1.5  /  25 個區域'))+'</div><h2>'+(r?t('Where should we check?','先複核哪裡？'):magnitude?t('Where did Clay see the most change?','哪一區的影像特徵變化最大？'):t('Where did we see a similar change?','哪裡的變化和 '+ref.id+' 相似？'))+'</h2><p class="intro">'+text+'</p><div class="config row">'+menu+'</div>'+
+ '<div class="tbl"><div class="thead"><span>#</span><span>'+(r?t('Block','區塊'):t('Tile','區域'))+'</span><span>'+t('Usable','可用率')+'</span><span>'+(r?t('Cells','網格數'):magnitude?t('Change','變化分數'):t('Similarity','相似度'))+'</span></div>'+
+ top.map((c,i)=>{let n=r?c.ct:magnitude?c.change:c.sim;return button('sel'+i,'<span class="num">0'+(i+1)+'</span><b>'+c.id+'<span class="bar"><i style="width:'+(100*clamp(n/(r?top[0].ct:magnitude?top[0].change:1),0,1))+'%"></i></span></b><span>'+((r?c.valid/9:c.coverage).toFixed(r?1:2))+'%</span><span class="metric">'+(r?n:n.toFixed(magnitude?4:3))+'</span>',t('Fly to ','移至 ')+c.id,'item '+(a===c?'sel':''))}).join('')+'</div>'+
+ (magnitude?'<div class="take">'+button('use',t('Use as reference','設為參考區')+'  ·  '+a.id+icon('M4 12h16m-6-6 6 6-6 6'),'','dl use')+'<p>'+t('We first chose <b>C4</b> around the VLM hotspot. A later check ranked it first without using the hotspot coordinates.','我們先依 VLM 找出的熱點選定 <b>C4</b>。事後另以 Clay 排名，未使用熱點座標，C4 仍居首位。')+'</p></div>':'')+
  '<section class="detail"><div class="row between"><h3>'+(r?t('Block ','區塊 '):t('Tile ','區域 '))+a.id+' <span class="dim mono">/ '+t('RANK ','排名 ')+j+'</span></h3>'+button('go',t('Zoom in ↗','放大檢視 ↗'),'','link')+'</div>'+
  '<div class="pair">'+[0,1].map(i=>'<div><canvas width="140" height="104" id="mini'+i+'"></canvas><small>'+(i?t('01 OCT','10/01'):t('21 SEP','09/21'))+'</small></div>').join('')+'</div><div class="row between"><span class="coord">'+a.lat.toFixed(5)+'° N  '+a.lon.toFixed(5)+'° E</span>'+(r?'<small>'+t('Median ','坡度中位數 ')+a.slope_med.toFixed(1)+'°</small>':'')+'</div><p>'+expl+'</p></section>'+
  button('export',icon('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4')+t('Export top 5  ·  GeoJSON','匯出前五名  ·  GeoJSON'),'','dl')+
- '<p class="note">'+(r?t('Use this list for map review. The filters do not measure hazard or damage.','本清單供圖資複核使用，無法判定危險程度或災損。'):t('Similarity is a cosine score from −1 to 1. A high score does not establish the cause of change.','相似度以 −1 至 1 的餘弦值表示。分數再高，也無法單憑影像判定變化原因。'))+'</p>';
+ '<p class="note">'+(r?t('Use this list for map review. The filters do not measure hazard or damage.','本清單供圖資複核使用，無法判定危險程度或災損。'):magnitude?t('Change is the cosine distance between the two dates. A higher score means the tile looks more different. It cannot measure damage or area.','變化分數是兩期影像特徵的餘弦距離。分數越高，差異越大。單憑分數無法判斷災損或推算面積。'):t('Similarity is a cosine score from −1 to 1. A high score does not establish the cause of change.','相似度以 −1 至 1 的餘弦值表示。分數再高，也無法單憑影像判定變化原因。'))+'</p>';
  let [x,y]=centre(a),span=r?30:128;
  for(let i=0;i<2;i++){
  let c=$('mini'+i).getContext('2d'),w=span*140/104;c.imageSmoothingEnabled=false;
@@ -330,13 +361,18 @@ function panel(){
 }
 function refresh(){header();panel();map()}
 function output(){
- let o={type:'FeatureCollection',name:review?'Guangfu_outline_review':'Guangfu_Clay_search',attribution:$('notice').innerText,features:top.map((v,i)=>({type:'Feature',properties:{rank:i+1,id:v.id,dates:'2025-09-21 / 2025-10-01',ndvi_drop_min:.3,scope:'Exploratory map review only',...(review?{score_cells:v.ct,score_ha:v.ct/100,ndvi_ha:v.changed/100,switch_cells:v.switched,valid_cells:v.valid,slope_max_exclusive_deg:slope<91?slope:null,min_valid_pct:cov,median_changed_slope_deg:v.slope_med}:{reference:ref.id,method:'Clay v1.5 delta cosine, 4 bands',similarity:v.sim,ndvi_ha:v.ha,valid_pct:v.coverage,min_valid_pct:floor})},geometry:{type:'Polygon',coordinates:[v.ring]}}))};
- let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/geo+json'}));el.download=(review?'Guangfu-Review-'+cov+'-'+(slope===91?'All':slope+'deg'):'Guangfu-Clay-'+ref.id+'-'+floor)+'.geojson';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000)
+ let o={type:'FeatureCollection',name:review?'Guangfu_outline_review':magnitude?'Guangfu_Clay_change_ranking':'Guangfu_Clay_search',attribution:$('notice').innerText,features:top.map((v,i)=>({type:'Feature',properties:{rank:i+1,id:v.id,dates:'2025-09-21 / 2025-10-01',ndvi_drop_min:.3,scope:'Exploratory map review only',...(review?{score_cells:v.ct,score_ha:v.ct/100,ndvi_ha:v.changed/100,switch_cells:v.switched,valid_cells:v.valid,slope_max_exclusive_deg:slope<91?slope:null,min_valid_pct:cov,median_changed_slope_deg:v.slope_med}:magnitude?{change_distance:v.change,method:'Clay v1.5 two-date cosine distance, 4 bands',ndvi_ha:v.ha,valid_pct:v.coverage,min_valid_pct:floor,eligible_tiles:all.length}:{reference:ref.id,method:'Clay v1.5 delta cosine, 4 bands',similarity:v.sim,ndvi_ha:v.ha,valid_pct:v.coverage,min_valid_pct:floor})},geometry:{type:'Polygon',coordinates:[v.ring]}}))};
+ let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/geo+json'}));el.download=(review?'Guangfu-Review-'+cov+'-'+(slope===91?'All':slope+'deg'):magnitude?'Guangfu-Clay-Change-'+floor:'Guangfu-Clay-'+ref.id+'-'+floor)+'.geojson';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000)
 }
 function about(){
  $('mh').textContent=t('How to read this map','如何閱讀這張地圖');
  $('methods').innerHTML=[
  [t('Two dates in Guangfu','光復鄉的兩期衛星影像'),t('Sentinel-2C captured this part of Hualien on 21 September and 1 October 2025, before and after Typhoon Ragasa. The thin border marks a 6.9 × 6.9 km study area. Clouds and shadows remain visible in the photographs. The map cannot attribute every change to the storm or measure crop losses.','這兩張 Sentinel-2C 影像分別攝於 2025 年 9 月 21 日及 10 月 1 日，涵蓋樺加沙颱風前後。細框標出 6.9 × 6.9 公里的分析範圍。原始照片中仍可見雲與陰影。無法僅憑這兩期影像認定所有變化都由颱風引起，或推算農損。')],
+ [t('How closely did the outlines match the NDVI map?','AI 圈選與 NDVI 下降區域重疊多少？'),t('In a later check, we counted cells with an NDVI drop of at least 0.30 that fell inside the VLM outlines. We averaged the shares across three runs on the same image pair.','事後複核時，我們在 NDVI 下降至少 0.30 的網格中，計算落在 VLM 圈選範圍內的比例。以下是同一組影像三次結果的平均值。')+
+ '<table class="overlap"><thead><tr><th>'+t('Area reviewed','比對範圍')+'</th><th>'+t('NDVI drop (ha)','下降面積（公頃）')+'</th><th>'+t('Inside','圈內占比')+'</th></tr></thead><tbody><tr><td>C4</td><td>86.68</td><td>93.4%</td></tr><tr><td>C4 + D4 + B4</td><td>173.49</td><td>78.4%</td></tr><tr><td>'+t('Full study area','整個研究區')+'</td><td>372.60</td><td>59.0%</td></tr></tbody></table><p>'+
+ t('The three tiles had the largest areas of NDVI decline among 19 tiles with complete bands and at least 90% usable imagery. Each row includes the previous one. These figures apply to this image pair only and cannot establish damage accuracy.','在各波段資料完整、影像可用率至少 90% 的 19 區中，這三區的 NDVI 下降面積最大。各列範圍包含上一列，面積不可相加。結果僅適用於這組影像，無法用來推算災損判讀準確率。')],
+ [t('How did we select C4?','為什麼選 C4？'),t('The vision-language model (VLM) first looked for a 500 m square of concentrated vegetation decline in two unmarked RGB images. An analyst chose the surrounding 1.28 km tile C4 for the similarity search. Later we ranked all eligible tiles separately using Clay, without feeding in the VLM locations. C4 also ranked first at the 90% cutoff. Both checks use the same two dates.','視覺語言模型（VLM）先從兩張未標記的 RGB 影像中，找出植生減少最集中的 500 公尺見方區域。分析人員將包含熱點、邊長 1.28 公里的 C4 設為參考區。事後另以 Clay 排序，沒有輸入 VLM 找出的座標。在影像可用率 90% 的門檻下，C4 也排名第一。兩項分析使用相同日期的資料。')],
+ [t('What does the change score mean?','變化分數代表什麼？'),t('We compare each tile’s two normalized Clay vectors by cosine distance (1 minus their dot product). The larger the distance, the more image features changed. No reference tile is required. Clouds and shadows can affect scores. NDVI measures changes in greenness separately. Choose a tile and select Use as reference to search for similar changes elsewhere.','同一區的兩期 Clay 特徵向量先各自正規化，再計算餘弦距離（1 減去兩者的內積）。距離越大，影像特徵差異越明顯。這項排名不需參考區，但雲層與陰影可能影響結果。綠度變化另由 NDVI 量測。選取任一區域後按「設為參考區」，即可搜尋其他變化相似的地點。')],
  [t('Which areas changed in a similar way?','哪些區域的變化模式相似？'),t('Clay v1.5 encoded 25 tiles in the central 6.4 km square on each date. The local NumPy implementation used four bands at 10 m, FP16 weights with float32 computation, and fixed zero time and location inputs. We normalized each 1,024-value vector, subtracted the earlier vector from the later one and compared the directions by cosine similarity. We did not train on local imagery. The prototype uses a third-party weight conversion and has not been benchmarked for equivalence to the official runtime.','取中央 6.4 公里見方的範圍，分成 25 區，以 Clay v1.5 分別編碼。採用本機 NumPy 實作、四個 10 公尺波段與第三方轉換的 FP16 權重，以 float32 運算。時間與位置設為零。將兩期各 1,024 維的向量正規化後相減，以餘弦相似度比較變化方向。未針對此地重新訓練，也尚未驗證是否與官方執行環境完全一致。')],
  [t('Why does the shortlist change?','為什麼排名會變動？'),t('The encoder sees entire tiles. The ranking then excludes tiles below the chosen share of comparable pixels or with missing band values. With C4 as reference, C5 scores 0.576 but only 71.7% is usable. At 90% B4 leads with 94.96% usable imagery. At 95% B4 drops out and B1 leads. Selecting a new threshold resets an ineligible reference to C4. Each tile covers 163.84 ha.','模型讀取完整影像，再依可用率及各波段有無缺值篩選。以 C4 為參考，C5 相似度為 0.576，但可用率僅 71.7%。門檻設為 90% 時 B4 排名第一，調到 95% 時則由 B1 領先。若參考區不符新門檻，會回到 C4。每區為 163.84 公頃。')],
  [t('Where did greenness fall?','綠度在哪裡下降？'),t('NDVI uses near infrared and red reflectance. We kept 413,039 cells classed as vegetation, bare land or water on both dates, with a 40 m buffer from suspect classifications. At 10 m per cell, 37,260 cells had an NDVI drop of at least 0.30, or 372.60 ha. This exploratory threshold can also capture changes in sediment, harvest and water cover.','以近紅外光和紅光反射率計算 NDVI。兩期皆為植被、非植被地表或水體，並避開可疑分類周圍 40 公尺的網格共 413,039 格。其中 37,260 格的 NDVI 下降至少 0.30，換算為 372.60 公頃。此篩選也可能反映泥沙、收割或水域變化。')],
@@ -346,10 +382,15 @@ function about(){
 }
 $('how').onclick=()=>$('info').showModal();$('close').onclick=()=>$('info').close();
 $('lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh-Hant-TW':'en';about();refresh()};
-document.onchange=e=>{let el=e.target,v=el.value;if(el.id==='cov')cov=+v;else if(el.id==='slope')slope=+v;else if(el.id==='floor')floor=+v;else if(el.id==='ref')ref=T.find(c=>c.id===v);else return;demo=false;layer=2;rank();refresh();reset()};
+document.onchange=e=>{let el=e.target,v=el.value;if(el.id==='pick'){active=all.find(c=>c.id===v);refresh();fly();return}if(el.id==='cov')cov=+v;else if(el.id==='slope')slope=+v;else if(el.id==='floor')floor=+v;else if(el.id==='ref')ref=T.find(c=>c.id===v);else return;demo=false;layer=2;rank();refresh();reset()};
 document.addEventListener('click',e=>{
  let k=e.target.closest('[data-a]')?.dataset.a;if(!k)return;
- if(k==='review'||k==='clay'){review=k==='review';demo=false;layer=2;rank();refresh();reset()}
+ if(k==='review'||k==='clay'||k==='magnitude'||k==='use'){
+  if(k==='use'&&magnitude)ref=active;
+  review=k==='review';magnitude=k==='magnitude';demo=false;layer=2;rank();refresh();reset();
+  document.querySelector('aside').scrollTop=0;
+  if(k==='use'&&window.innerWidth<=850)stage.scrollIntoView({block:'start'});
+ }
  if(k==='go')fly();if(k==='home')reset();if(k==='tilt'){flat=demo?false:!flat;header();reset()}
  if(k==='in'||k==='out')changeZoom(k==='in'?.72:1.39);
  if(/^l[0-4]$/.test(k)){let keep=demo;demo=false;layer=+k[1];refresh();if(keep)reset()}

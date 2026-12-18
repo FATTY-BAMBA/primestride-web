@@ -38,14 +38,65 @@ test("the closest eligible match is B4 and its decline is included in the total"
   assert.equal((count * 100 / cells.filter(c => c & 1).length).toFixed(1), "10.3");
 });
 
-test("both caption tracks fit the 70-second film", () => {
+test("both caption tracks fit the 86-second film", () => {
   const sec = value => value.split(":").reduce((n,v) => n * 60 + Number(v), 0);
   for (const ext of [".vtt", ".zh.vtt"]) {
     const file = readFileSync(root + ext, "utf8");
     assert.ok(file.startsWith("WEBVTT"));
     const times = [...file.matchAll(/^([0-9:.]+) --> ([0-9:.]+)/gm)];
     assert.ok(times.length > 15);
-    for (const [,a,b] of times) assert.ok(sec(a) < sec(b) && sec(b) <= 70);
-    assert.ok(sec(times.at(-1)[2]) > 68);
+    for (const [,a,b] of times) assert.ok(sec(a) < sec(b) && sec(b) <= 86);
+    assert.ok(sec(times.at(-1)[2]) > 84);
+  }
+});
+
+test("the Clay change ranking uses only eligible tiles and puts C4 first", () => {
+  const distances = JSON.parse(html.match(/const clayDistance=(\{.*?\});/)[1]);
+  const eligible = data.tiles.filter(t => t.coverage >= 90 && !t.nodata);
+  assert.equal(eligible.length,19);
+  assert(eligible.every(t => Number.isFinite(distances[t.id])));
+  assert.equal(eligible.sort((a,b) => distances[b.id]-distances[a.id])[0].id, "C4");
+  assert.deepEqual(eligible.sort((a,b) => b.ha-a.ha).slice(0,3).map(t=>t.id), ["C4","D4","B4"]);
+  const csv = readFileSync(root + "/Guangfu-Clay-Rankings.csv","utf8").trim().split(/\r?\n/).slice(1);
+  assert.equal(csv.length,19);
+  const ids = eligible.sort((a,b) => distances[b.id]-distances[a.id]).map(t=>t.id);
+  for (const [index, row] of csv.entries()) {
+    const [id, ,rank, distance] = row.split(",");
+    assert.equal(id, ids[index]);
+    assert.equal(+rank, index+1);
+    assert.equal(+distance, distances[id]);
+  }
+});
+
+test("the site and CSV agree with the original 10 m masks in all three extents", () => {
+  const csv = readFileSync(root + "/Guangfu-Spatial-Overlap.csv","utf8").trim().split(/\r?\n/).slice(1);
+  const component = readFileSync("src/components/ChangeDetection.tsx","utf8");
+  const sizes = [...component.matchAll(/x: (\d+), y: (\d+), sizeX: (\d+), sizeY: (\d+), pct: "([\d.]+)", ha: "([\d.]+)"/g)];
+  assert.equal(sizes.length, 3);
+  assert.equal(csv.length,9);
+  for(const [k, match] of sizes.entries()){
+    const [x,y,w,h] = match.slice(1,5).map(Number);
+    const [pct,ha] = match.slice(5);
+    const labels = ["C4", "C4/D4/B4", "Full study area"];
+    const sums = [0,0,0];
+    for (const [i,flag] of [4,8,16].entries()){
+      let valid=0,drop=0,inside=0,overlap=0;
+      for (let row=y; row<y+h; row++)
+        for (let col=x; col<x+w; col++) {
+          const v=cells[row*side+col];
+          if (!(v & 32)) continue;
+          valid++;
+          if (v&1) drop++;
+          if (v&flag) inside++;
+          if ((v&1)&&(v&flag)) overlap++;
+        }
+      const [label,run,...counts]=csv[k*3+i].split(",");
+      assert.equal(label,labels[k]);
+      assert.equal(+run,i+1);
+      assert.deepEqual(counts.slice(0,7).map(Number),[valid,drop,inside,overlap,drop+inside-overlap,drop-overlap,inside-overlap]);
+      assert.equal(drop/100,+ha);
+      sums[i]=100*overlap/drop;
+    }
+    assert.equal((sums.reduce((a,b)=>a+b)/3).toFixed(1),pct);
   }
 });

@@ -6,7 +6,7 @@ import type { Film } from "@/content/construction";
 import StrideIcon from "./StrideIcon";
 import s from "./ConstructionGallery.module.css";
 
-export const duration = { zhoumei: "00:15", guangfu: "01:10" } as const;
+export const duration = { zhoumei: "00:15", guangfu: "01:26" } as const;
 
 export function filmTitles(locale: Locale) {
   const zh = locale === "zh";
