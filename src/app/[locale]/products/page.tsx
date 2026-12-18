@@ -1,29 +1,25 @@
-import { getDictionary, isLocale, type Locale } from "@/i18n";
 import { notFound } from "next/navigation";
-import { products } from "@/content/products";
-import ProductCard from "@/components/ProductCard";
+import { isLocale } from "@/i18n";
+import WorkGallery from "@/components/WorkGallery";
+import styles from "@/components/Portfolio.module.css";
 
-export default function ProductsIndex({ params }: { params: { locale: string } }) {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale as Locale;
-  const dict = getDictionary(locale);
+type Props = { params: { locale: string } };
 
+export function generateMetadata({ params: { locale } }: Props) {
+  return {
+    title: locale === "zh" ? "全部產品 · 首越人工智慧" : "Products · PrimeStride AI",
+    alternates: {
+      canonical: `/${locale}/products`,
+      languages: { en: "/en/products", "zh-Hant": "/zh/products" },
+    },
+  };
+}
+
+export default function ProductsIndex({ params: { locale } }: Props) {
+  if (!isLocale(locale)) notFound();
   return (
-    <main>
-      <section className="block">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">{dict.productsSec.eyebrow}</span>
-            <h2>{dict.productsSec.title}</h2>
-            <p>{dict.productsSec.intro}</p>
-          </div>
-          <div className="prodgrid">
-            {products.map((p) => (
-              <ProductCard key={p.slug} product={p} locale={locale} dict={dict} />
-            ))}
-          </div>
-        </div>
-      </section>
+    <main className={styles.portfolio} lang={locale === "zh" ? "zh-Hant" : "en"}>
+      <WorkGallery locale={locale} directory />
     </main>
   );
 }

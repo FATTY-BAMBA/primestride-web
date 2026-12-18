@@ -1,20 +1,29 @@
 "use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { locales, type Locale } from "@/i18n";
 
-export default function LangToggle({ locale }: { locale: Locale }) {
-  const pathname = usePathname() || `/${locale}`;
-  const rest = pathname.replace(/^\/(en|zh)/, "") || "";
-  const label: Record<Locale, string> = { en: "EN", zh: "中" };
+import { usePathname, useRouter } from "next/navigation";
+import type { Locale } from "@/i18n";
+import StrideIcon from "./StrideIcon";
+import s from "./Navigation.module.css";
+
+export default function LangToggle({ locale, onChange }: { locale: Locale; onChange: () => void }) {
+  const path = usePathname();
+  const router = useRouter();
+  const zh = locale === "zh";
+  const other = zh ? "en" : "zh";
+
+  function switchLanguage() {
+    // Carry product preselection and section links across the locale boundary.
+    const target = path.replace(/^\/(en|zh)(?=\/|$)/, `/${other}`);
+    onChange();
+    router.push(target + window.location.search + window.location.hash, { scroll: false });
+  }
 
   return (
-    <div className="lang">
-      {locales.map((l) => (
-        <Link key={l} href={`/${l}${rest}`} className={l === locale ? "on" : ""}>
-          {label[l]}
-        </Link>
-      ))}
-    </div>
+    <button type="button" onClick={switchLanguage} className={s.language}
+      aria-label={zh ? "Switch to English" : "切換至繁體中文"}>
+      <StrideIcon name="world" />
+      <span className={s.both}><b className={zh ? s.chosen : ""}>繁中</b> / <b className={zh ? "" : s.chosen}>EN</b></span>
+      <span className={s.other}>{zh ? "EN" : "繁中"}</span>
+    </button>
   );
 }

@@ -1,144 +1,229 @@
+import type { ProductSlug } from "@/content/catalog";
 import type { Locale } from "@/i18n";
 
-export type ProductStep = {
-  label: string;
-  kicker: string;
-  title: string;
-  body: string;
-  source: string;
-  rows?: { label: string; value: string; progress?: number }[];
-};
+// Only pass the active locale and product to the interactive example.
+type Step = { label: string; prompt: string; body: string };
 export type ProductStory = {
+  headline: string;
   summary: string;
   context: string;
-  steps: [ProductStep, ProductStep, ProductStep];
+  steps: [Step, Step, Step];
+  questions: [question: string, answer: string][];
 };
 
-// Illustrative scenarios derived from the existing product demonstrations.
-// These are sample content, not live customer records or measured results.
-const stories: Record<string, Record<Locale, ProductStory>> = {
-  "edusense-ai": {
-    en: {
-      summary: "Turn recorded lessons into answers students can trace and learning gaps teachers can act on.",
-      context: "Biology · From a lesson to the next teaching decision",
-      steps: [
-        { label: "Class content", kicker: "Start with your teaching", title: "One recorded lesson. Ready to revisit.", body: "Chapters, notes and review questions are organized around the teacher’s own content.", source: "Recorded class · Biology, Chapter 4", rows: [{ label: "12:36", value: "Light reactions" }, { label: "18:02", value: "Calvin cycle" }] },
-        { label: "Student answer", kicker: "AI teaching assistant", title: "“Which stage makes ATP?”", body: "ATP is made in the light reactions, across the thylakoid membrane. The answer points the student back to the teacher’s explanation.", source: "Biology · Chapter 4 · 12:36" },
-        { label: "Teacher insight", kicker: "Class mastery by topic", title: "See where to teach again.", body: "Shared knowledge gaps help teachers choose what to revisit with the class.", source: "Illustrative class learning report", rows: [{ label: "Light reactions", value: "84%", progress: 84 }, { label: "Calvin cycle", value: "61%", progress: 61 }, { label: "Electron transport", value: "47%", progress: 47 }] },
-      ],
-    },
-    zh: {
-      summary: "把錄影課程變成有依據的解答，讓學生找得到重點、老師看得見學習缺口。",
-      context: "生物課 · 從一堂課，到下一個教學決定",
-      steps: [
-        { label: "課程內容", kicker: "從老師的教學出發", title: "一堂錄影課，隨時回到重點。", body: "依老師自己的內容整理章節、筆記與複習題，讓課後複習更有方向。", source: "課程錄影 · 生物第四章", rows: [{ label: "12:36", value: "光反應" }, { label: "18:02", value: "卡爾文循環" }] },
-        { label: "學生解答", kicker: "AI 助教", title: "「哪個階段在製造 ATP？」", body: "ATP 在光反應階段、類囊體膜上產生。解答附上時間點，讓學生回到老師講解的位置。", source: "生物第四章 · 12:36" },
-        { label: "教師洞察", kicker: "全班主題精熟度", title: "看見下一堂課，該補強哪裡。", body: "把共同的知識缺口整理出來，協助老師決定需要再講解的重點。", source: "班級學習報表示例", rows: [{ label: "光反應", value: "84%", progress: 84 }, { label: "卡爾文循環", value: "61%", progress: 61 }, { label: "電子傳遞鏈", value: "47%", progress: 47 }] },
-      ],
-    },
-  },
+type Detail = {
+  related: [ProductSlug | "stridebrain", ProductSlug | "stridebrain"];
+} & Record<Locale, ProductStory>;
+
+export const productStories: Record<ProductSlug, Detail> = {
   "atlas-eip": {
+    related: ["lyra-ai", "ai-knowledge-assistant"],
     en: {
-      summary: "Bring leave requests, policy knowledge and HR review into one clear workflow for your team.",
-      context: "Employee request · A clearer path to approval",
+      headline: "Catch leave and overtime issues before approval.",
+      summary: "Employees describe what they need in a sentence. Atlas checks the request, routes it to a manager and points HR to anything that needs a closer look.",
+      context: "From a message to approved leave",
       steps: [
-        { label: "Request", kicker: "Plain-language input", title: "“I need one day of annual leave.”", body: "Employees describe the request naturally. Atlas structures the information for the approval process.", source: "Illustrative employee request", rows: [{ label: "Leave type", value: "Annual leave" }, { label: "Duration", value: "1 day" }] },
-        { label: "Review", kicker: "Policy and balance checks", title: "The context HR needs, together.", body: "The request is checked against leave records and applicable rules, with issues surfaced for review.", source: "Leave balance · Company policy · Applicable rules", rows: [{ label: "Balance after request", value: "7 days" }, { label: "Next step", value: "Manager approval" }] },
-        { label: "Follow through", kicker: "A traceable workflow", title: "Keep the decision connected to the request.", body: "Approvals and policy questions stay connected to the employee’s request and supporting records.", source: "Request history · Employee handbook" },
+        { label: "Request", prompt: "Can I take next Friday off?", body: "Choose the working days you want to take off. Atlas drafts an annual leave request starting next Friday." },
+        { label: "Check balance", prompt: "How much leave will I have left?", body: "Compare your request with the eight days of leave available. You can check the remaining balance before submitting." },
+        { label: "Manager review", prompt: "Who signs off?", body: "Your manager checks the dates and leave type. After approval you can see the decision and your updated balance." },
+      ],
+      questions: [
+        ["We still use LINE and spreadsheets. Where should we start?", "Pick a request that often needs a follow-up. Bring a sample form and tell us who approves it. We’ll map the same steps in Atlas."],
+        ["What if an overtime request raises a flag?", "HR sees the relevant rule and the request history. They can ask for more information and decide what to do before approval."],
+        ["Can HR review an existing handbook?", "Atlas flags clauses that may need attention. HR can compare the wording with the cited rule and decide which revisions to adopt."],
+        ["Can we keep our HR system?", "Show us where balances, employee records and approvals live today. We’ll review how those records could move between systems and confirm what integration work is needed."],
       ],
     },
     zh: {
-      summary: "把請假申請、公司規範與人資審核串成清楚的流程，讓團隊少一點來回確認。",
-      context: "員工申請 · 更清楚的送簽流程",
+      headline: "請假、加班送簽前，先找出疑點。",
+      summary: "員工用一句話提出需求，Atlas 協助核對資料並送交主管簽核。需要釐清的情況，人資能直接查看相關規定與紀錄。",
+      context: "從一句話到一張假單",
       steps: [
-        { label: "提出申請", kicker: "自然語言輸入", title: "「我想請一天特休。」", body: "員工用平常說話的方式提出需求，Atlas 整理成可送簽的申請內容。", source: "員工申請示例", rows: [{ label: "假別", value: "特休" }, { label: "天數", value: "1 天" }] },
-        { label: "比對審核", kicker: "規範與餘額確認", title: "把人資需要的依據放在一起。", body: "比對假勤紀錄與適用規則，將需要確認的事項整理出來，供人員審核。", source: "特休餘額 · 公司規範 · 適用規則", rows: [{ label: "申請後餘額", value: "7 天" }, { label: "下一步", value: "主管簽核" }] },
-        { label: "後續追蹤", kicker: "有紀錄的工作流程", title: "每個決定，都回得去原始申請。", body: "把簽核與規範詢問連回員工申請和相關紀錄，減少重複查找。", source: "申請紀錄 · 員工手冊" },
+        { label: "提出申請", prompt: "下週五想請特休，可以嗎？", body: "選擇想請假的工作天數，Atlas 將從下週五起算的特休申請整理成草稿。" },
+        { label: "核對天數", prompt: "請完假還剩幾天？", body: "對照目前可用的 8 天特休，先看看請完這次假還剩幾天，再送出申請。" },
+        { label: "主管審核", prompt: "接下來由誰簽核？", body: "主管核對日期與假別，核准後，員工就能看到簽核結果和更新後的特休餘額。" },
+      ],
+      questions: [
+        ["公司還在用 LINE 和試算表，怎麼開始？", "挑一個常需要來回確認的申請，帶一張表單範例，說明由誰核准。我們會一起確認如何在 Atlas 裡完成相同流程。"],
+        ["加班申請出現疑點怎麼辦？", "人資會看到相關規定與申請紀錄，可以先向員工確認細節，再決定如何處理。"],
+        ["可以檢查現有的員工手冊嗎？", "可以。Atlas 會標示可能需要調整的條文，人資可對照引用的規定，再判斷要怎麼修訂。"],
+        ["能沿用原本的人資系統嗎？", "請先說明假勤餘額、員工資料與簽核紀錄目前存放在哪裡。我們會一起確認資料交換方式與需要串接的範圍。"],
       ],
     },
   },
   "lyra-ai": {
+    related: ["atlas-eip", "edusense-ai"],
     en: {
-      summary: "Practice speaking, get specific feedback, and review the evidence behind each competency score.",
-      context: "Interview practice · From an answer to useful feedback",
+      headline: "Practice the follow-up questions you can’t script.",
+      summary: "LyraAI listens to a spoken answer and asks about the details you left out. Try again, then review the recording alongside a scorecard for the role.",
+      context: "One interview question, two attempts",
       steps: [
-        { label: "Speak", kicker: "Voice interview practice", title: "“Tell me about a difficult team situation.”", body: "A voice conversation gives candidates space to practice pacing, structure and follow-up questions.", source: "Illustrative interview session · Leadership" },
-        { label: "Get feedback", kicker: "Specific coaching", title: "A clearer answer starts with your actions.", body: "You described the situation. Now explain what you personally did and the result. Use STAR to give the answer a clearer structure.", source: "Feedback linked to the candidate’s answer" },
-        { label: "Review", kicker: "Competency report", title: "Know what to practice next.", body: "Review competency feedback alongside the session recording, then focus the next practice session.", source: "Illustrative scorecard · Human review", rows: [{ label: "Communication", value: "82 / 100", progress: 82 }, { label: "Problem solving", value: "74 / 100", progress: 74 }, { label: "Leadership", value: "61 / 100", progress: 61 }] },
+        { label: "Interview", prompt: "What did you do when the project fell behind?", body: "You’re interviewing for a project manager role. The interviewer asks how you got a team back on schedule." },
+        { label: "Feedback", prompt: "Which answer makes a stronger case?", body: "The coach looks for a specific action and a result. Compare the two answers to see why the detail matters." },
+        { label: "Review", prompt: "What should I practice next?", body: "Revisit the transcript alongside your scorecard. Choose one skill to practice in your next interview." },
+      ],
+      questions: [
+        ["Can we practice for a particular job?", "Share a job description. LyraAI can generate questions and scoring criteria that reflect the responsibilities of that role."],
+        ["Which languages can candidates practice?", "Candidates can practice in Mandarin with Traditional Chinese materials or prepare for an English interview."],
+        ["What can the coach review?", "The coach can replay the conversation and compare it with competency scores, session length and filler words to agree on the next practice goal."],
+        ["How should hiring teams use scores?", "Use the criteria to choose follow-up questions. Listen to the actual answers, consider the full conversation and make your own hiring decision."],
       ],
     },
     zh: {
-      summary: "開口練習、得到具體回饋，並透過對話紀錄理解每項能力評分的依據。",
-      context: "面試練習 · 從一段回答，到具體的進步方向",
+      headline: "面試官接著怎麼問？開口練一次。",
+      summary: "LyraAI 聽完回答，會針對沒說清楚的細節繼續追問。求職者能當場再試一次，面試官也能對照職缺的評分標準，回聽整段對話。",
+      context: "同一個面試問題，試著答兩次",
       steps: [
-        { label: "開口練習", kicker: "語音面試練習", title: "「談談你帶領團隊度過困難的經驗。」", body: "透過語音對話，練習回答的節奏、結構，以及如何接住面試官的追問。", source: "面試情境示例 · 領導力" },
-        { label: "教練回饋", kicker: "具體的改善建議", title: "好的回答，讓人聽見你做了什麼。", body: "你已說明情境，接著補上自己採取的行動與結果。用 STAR 架構，讓回答更完整。", source: "回饋連結至求職者的回答內容" },
-        { label: "回顧報告", kicker: "能力評估報告", title: "知道下一次，該練習什麼。", body: "搭配錄音檢視各項能力回饋，為下一次練習找到方向。", source: "評分示例 · 供人員檢視", rows: [{ label: "溝通表達", value: "82 / 100", progress: 82 }, { label: "問題解決", value: "74 / 100", progress: 74 }, { label: "領導力", value: "61 / 100", progress: 61 }] },
+        { label: "面試提問", prompt: "專案進度落後，你當時怎麼辦？", body: "你正在應徵專案經理。面試官想知道，當進度落後時，你怎麼帶團隊趕上進度。" },
+        { label: "教練回饋", prompt: "怎麼回答更有說服力？", body: "教練會找出實際行動和成果。試著比對兩次回答，看看哪些細節能說明你的貢獻。" },
+        { label: "回顧報告", prompt: "下一次要練習什麼？", body: "回看逐字稿並對照能力評分，挑一個最想加強的項目，作為下一次面試練習的重點。" },
+      ],
+      questions: [
+        ["能針對某個職缺練習嗎？", "可以。提供職缺說明後，LyraAI 會依照工作內容設計面試問題和評分標準。"],
+        ["可以用哪些語言練習？", "可以用繁體中文教材練習華語面試，也可以準備英文面試。"],
+        ["指導老師可以回顧哪些資料？", "老師可以回聽對話，搭配各項能力分數、面試時間與贅詞紀錄，一起訂出下一次練習的目標。"],
+        ["企業如何運用面試評分？", "建議用評分標準找出值得追問的地方。面試官可以回聽實際回答，綜合整場對話再做錄用決定。"],
+      ],
+    },
+  },
+  "edusense-ai": {
+    related: ["lyra-ai", "ai-knowledge-assistant"],
+    en: {
+      headline: "See where a lesson needs a second look.",
+      summary: "Students jump to the explanation they missed. Teachers spot recurring questions. Explore how academic teams could compare classes and plan a joint review.",
+      context: "One lesson, three perspectives",
+      steps: [
+        { label: "Student", prompt: "Why didn’t the price go back to NT$100?", body: "A student asks why raising a price by 10% and then lowering it by 10% changes the total. Follow the explanation, then try a different amount." },
+        { label: "Teacher", prompt: "Where did the class get stuck?", body: "Twelve students chose the original price. The teacher checks a follow-up question based on the lesson before sharing it with the class." },
+        { label: "Academic office", prompt: "Would a shared review help?", body: "Three classes struggled with the same concept. Staff can discuss a joint review with teachers and check the next set of results." },
+      ],
+      questions: [
+        ["Can we start with lecture notes or PDFs?", "Yes. Start with a handout, notes or a PDF to prepare questions. If you also have a recording, students can jump to the relevant moment in class."],
+        ["How can students check an answer?", "An answer can link to a timestamp in the original lecture. Students can return to the explanation and ask a follow-up in the same conversation."],
+        ["How does EduSense fit our learning platform?", "Your platform manages sign-in and enrollment. EduSense can return chapters, notes, practice questions and assistant responses through an API. We’ll confirm the available reports and integrations with you."],
+        ["How should schools use early alerts?", "Changes in participation can prompt a conversation. A teacher can check recent classwork and the student’s circumstances before deciding on support."],
+      ],
+    },
+    zh: {
+      headline: "哪一段課，值得再講一次？",
+      summary: "學生能回到沒聽懂的那一段，老師從提問中看見反覆出現的問題。也來看看教務處如何比較各班情況，規劃跨班複習。",
+      context: "一堂課，三個視角",
+      steps: [
+        { label: "學生", prompt: "為什麼沒回到原價 100 元？", body: "先漲一成，再降一成，為什麼沒回到原價？看完老師的說明，再換個金額試算一次。" },
+        { label: "教師", prompt: "全班卡在哪裡？", body: "全班有 12 人選了原價。老師請 AI 根據課程再出一道類似的題目，確認後再發給全班練習。" },
+        { label: "教務處", prompt: "需要安排跨班複習嗎？", body: "三個班級都卡在同一個觀念。教務處可以和老師討論跨班複習，再一起追蹤下一次練習的結果。" },
+      ],
+      questions: [
+        ["可以先用講義或 PDF 嗎？", "可以。用講義、筆記或 PDF 就能準備練習題。若有課程錄影，學生還能直接跳到老師講解的片段。"],
+        ["學生如何核對答案？", "回覆可附上原始課程的時間點，讓學生直接回到老師講解的段落，也能接著在同一段對話追問。"],
+        ["如何與學校現有的教學平台整合？", "學校平台管理登入和選課，EduSense 可透過 API 提供章節、筆記、練習題與助教回覆。可用報表和串接範圍會一起確認。"],
+        ["收到學習預警代表什麼？", "參與情況的變化可以提醒老師多關心學生。老師可綜合近期作業、上課情形和學生個別狀況，再決定是否提供額外協助。"],
       ],
     },
   },
   "ai-customer-assistant": {
+    related: ["ai-knowledge-assistant", "pulse"],
     en: {
-      summary: "Answer customers across languages using your company’s knowledge, and bring in your team when a person is needed.",
-      context: "Customer service · Company knowledge behind every reply",
+      headline: "Let customers pick up where they left off.",
+      summary: "Answer everyday questions using your own policies. When a case needs a person, an agent gets the full conversation so the customer can skip the recap.",
+      context: "A return that needs a person",
       steps: [
-        { label: "Customer asks", kicker: "Multilingual service", title: "“How does your returns process work?”", body: "Customers ask in their language. The assistant uses the company’s service knowledge to prepare a relevant reply.", source: "Language coverage configured for your customers" },
-        { label: "Grounded reply", kicker: "Answers from your content", title: "A useful answer. A clear source.", body: "The reply explains the company’s returns process and points to the supporting policy. Follow-up questions keep the conversation’s context.", source: "Company returns policy · Service knowledge base" },
-        { label: "Human handoff", kicker: "When a person is needed", title: "“My item arrived damaged.”", body: "The assistant passes the conversation and its context to your team for review, so the customer does not have to start again.", source: "Human review · Full conversation history" },
+        { label: "Customer", prompt: "Can I return this jacket?", body: "A customer wants to return an unworn jacket. Change the delivery date to see how it affects the reply." },
+        { label: "Policy check", prompt: "What does the policy say?", body: "The assistant checks the shop’s return window and cites the policy so the customer can verify the next step." },
+        { label: "Human handoff", prompt: "What if the zipper is broken?", body: "The customer mentions a broken zipper. An agent receives the order number, damage details and conversation to review the exception." },
+      ],
+      questions: [
+        ["What should we prepare first?", "Choose frequent questions and a few exceptions. Put the current answers in a spreadsheet, then test them with the words customers actually use."],
+        ["Can we serve customers overseas?", "Language coverage can be configured for your customers. Bring the same question in different languages and check each answer against company policy."],
+        ["When does an agent take over?", "A question outside the policy can trigger a handoff if the assistant’s confidence drops below the configured threshold. The conversation follows the customer."],
+        ["How can a manager improve answers?", "Review unanswered questions in the weekly report. If shoppers repeatedly ask about island shipping, add the delivery terms and test those questions again."],
       ],
     },
     zh: {
-      summary: "用公司的知識回覆不同語言的客戶；需要人員處理時，帶著完整脈絡交給團隊。",
-      context: "客戶服務 · 每個回覆，背後都有公司知識",
+      headline: "客服換人接手，顧客不用重說一遍。",
+      summary: "AI 智慧客服助理全天候依照店家規定回答問題。遇到需要專人判斷的情況，客服人員可以直接接著原本的對話處理。",
+      context: "一件外套的退貨過程",
       steps: [
-        { label: "客戶提問", kicker: "多語言服務", title: "「請問退貨流程怎麼進行？」", body: "客戶使用熟悉的語言提問，助理依公司的服務知識準備相關回覆。", source: "依客戶需求設定支援語言" },
-        { label: "依據作答", kicker: "從公司內容取得答案", title: "回答有幫助，依據也清楚。", body: "說明公司的退貨流程，並附上對應規範；客戶繼續追問時，保留前面的對話脈絡。", source: "公司退貨規範 · 客服知識庫" },
-        { label: "真人接手", kicker: "需要人員處理時", title: "「商品收到時已經破損了。」", body: "把對話與相關資訊一起交給團隊確認，客戶不用重新說明一次。", source: "人員審核 · 完整對話紀錄" },
+        { label: "顧客提問", prompt: "這件外套還能退嗎？", body: "顧客想退一件沒穿過的外套。切換收貨天數，看看客服的回覆會怎麼改變。" },
+        { label: "查詢規定", prompt: "退貨規定怎麼寫？", body: "助理核對店家的退貨期限，並附上出處，方便顧客確認下一步。" },
+        { label: "專人接手", prompt: "如果拉鍊壞了呢？", body: "顧客提到外套的拉鍊壞了。客服人員可以看到訂單編號、損壞描述和完整對話，接手處理例外情況。" },
+      ],
+      questions: [
+        ["一開始要準備哪些資料？", "挑出常見問題和幾個例外情況，在試算表整理現行規定，再用顧客實際會問的句子測試。"],
+        ["可以服務海外顧客嗎？", "可以依照客群設定不同語言。示範時可以帶同一個問題的不同語言版本，確認各語言的回覆都符合公司規定。"],
+        ["哪些情況會由專人接手？", "問題超出規定範圍，且助理的信心分數低於設定門檻時，就會連同對話內容一起轉交真人客服。"],
+        ["主管如何改善回覆品質？", "從週報查看尚未解答的問題。若顧客反覆詢問離島配送，就可以補上配送規定，再用相同問題測試。"],
       ],
     },
   },
   pulse: {
+    related: ["ai-customer-assistant", "stridebrain"],
     en: {
-      summary: "Manage campaigns from a conversation, watch budget exceptions, and bring channel performance into one report.",
-      context: "Marketing operations · From a command to a clearer picture",
+      headline: "Set ad spending rules from LINE.",
+      summary: "Tell Pulse which Meta or Google Ads campaigns to watch. If the cost per click rises above your limit, Pulse can pause the campaign and alert your team.",
+      context: "Should the spring campaign keep running?",
       steps: [
-        { label: "Give a command", kicker: "LINE campaign control", title: "“Pause ads above my CPC threshold.”", body: "Use a message to direct supported campaign actions in Meta and Google Ads.", source: "Your campaign rules · Connected ad accounts" },
-        { label: "Watch budgets", kicker: "Budget protection", title: "Catch the exception that needs attention.", body: "Campaigns are monitored against your configured thresholds. Budget protection can pause campaigns when CPC rises above the limit.", source: "Configured CPC threshold · Campaign performance", rows: [{ label: "Meta Ads", value: "Budget monitoring" }, { label: "Google Ads", value: "Budget monitoring" }] },
-        { label: "See the report", kicker: "One Monday report", title: "Start the week with the whole picture.", body: "Bring channel results and the important changes together in the scheduled report.", source: "Illustrative weekly report", rows: [{ label: "Meta Ads", value: "ROAS 3.2" }, { label: "Google Ads", value: "CPC NT$6.4" }, { label: "Delivery", value: "Monday · 08:00" }] },
+        { label: "Set a rule", prompt: "How much should we pay per click?", body: "Choose a cost per click limit for the spring campaign. Compare the rule with the actual cost in the next step." },
+        { label: "Cost check", prompt: "Has the campaign crossed the limit?", body: "Pulse divides spend by clicks. A campaign pauses when cost per click exceeds your limit. Try setting it exactly at the current cost." },
+        { label: "Monday report", prompt: "What should the team do next?", body: "The team reviews spend, clicks and the rule before deciding whether to restart a paused ad or revise the campaign." },
+      ],
+      questions: [
+        ["Which platforms can I control in LINE?", "Pulse supports connected Meta and Google Ads accounts. Reports can also include Google Analytics, email and customer relationship management data."],
+        ["Do I have to pause every expensive ad myself?", "Once you set a rule, Pulse can pause a campaign that exceeds the limit and alert you. Your team decides when to restart it."],
+        ["When does an ad need a refresh?", "Watch how often people see an ad alongside its return on ad spend. If frequency keeps rising as returns fall, compare alternative creative."],
+        ["What can we decide on Monday?", "Compare clicks and spend with conversions and leads. If visits are high but inquiries are low, check that the page delivers on the offer in the ad."],
       ],
     },
     zh: {
-      summary: "用對話管理廣告、掌握預算異常，並把跨通路成效整理成一份看得懂的報告。",
-      context: "行銷營運 · 從一句指令，到完整的成效視野",
+      headline: "用 LINE 管廣告，成本超標就暫停。",
+      summary: "告訴 Pulse 要追蹤哪些 Meta 或 Google Ads 廣告活動。每次點擊成本超過上限時，就能暫停廣告並通知團隊。",
+      context: "春季廣告，該繼續投放嗎？",
       steps: [
-        { label: "下達指令", kicker: "LINE 廣告操控", title: "「暫停 CPC 超過門檻的廣告。」", body: "用訊息操作 Meta 與 Google Ads 支援的廣告管理動作。", source: "你設定的規則 · 已串接的廣告帳戶" },
-        { label: "監看預算", kicker: "預算防護", title: "把需要注意的異常，及早找出來。", body: "依設定門檻監看廣告，CPC 超過限制時可自動暫停，協助守住預算。", source: "CPC 門檻設定 · 廣告成效", rows: [{ label: "Meta Ads", value: "預算監看" }, { label: "Google Ads", value: "預算監看" }] },
-        { label: "掌握報告", kicker: "週一整合報告", title: "一週的開始，先看清全貌。", body: "把跨通路結果與重要變化整理在一起，依排程送出報告。", source: "每週報表示例", rows: [{ label: "Meta Ads", value: "ROAS 3.2" }, { label: "Google Ads", value: "CPC NT$6.4" }, { label: "寄送時間", value: "週一 · 08:00" }] },
+        { label: "設定規則", prompt: "每次點擊最多願意花多少？", body: "設定春季廣告的每次點擊成本上限。下一步就能比對實際成本，看看是否超過門檻。" },
+        { label: "檢查成本", prompt: "廣告超過成本上限了嗎？", body: "Pulse 將廣告花費除以點擊次數，成本超過上限時就暫停。試著把上限調整到和目前成本相同。" },
+        { label: "週一報告", prompt: "下週如何調整廣告？", body: "團隊一起檢視花費、點擊數與成本上限，再決定是否重啟廣告或調整活動。" },
+      ],
+      questions: [
+        ["可以從 LINE 操作哪些平台？", "Pulse 可操作已串接的 Meta 和 Google Ads 帳戶。週報也可以整合 Google Analytics、電子郵件和客戶管理系統的資料。"],
+        ["廣告成本太高時，要自己暫停嗎？", "設定好規則後，Pulse 可以在成本超過上限時暫停廣告並通知你。何時重啟由團隊決定。"],
+        ["怎麼知道該換廣告素材了？", "一起看曝光頻率和廣告投資報酬率。若受眾越來越常看到同則廣告，成效卻持續下滑，就值得比較其他版本。"],
+        ["週一會議能討論什麼？", "把花費、點擊數與網站轉換、潛在客戶數放在一起比較。若到站人數多卻很少人詢問，可以先確認網頁是否回應了廣告的承諾。"],
       ],
     },
   },
   "ai-knowledge-assistant": {
+    related: ["ai-customer-assistant", "stridebrain"],
     en: {
-      summary: "Give employees a clear answer from company documents, with the source close enough to check.",
-      context: "Company knowledge · From a question to its source",
+      headline: "Get the answer and the exact page.",
+      summary: "Employees ask in their own words. AI Knowledge Assistant searches company documents they can access and links to the relevant passage for verification.",
+      context: "A business trip to Taichung",
       steps: [
-        { label: "Ask naturally", kicker: "An everyday staff question", title: "“What’s our business-trip hotel budget?”", body: "Employees ask a question in ordinary language instead of searching through a folder of policies.", source: "Employee question · Travel policy" },
-        { label: "Check the source", kicker: "An answer with evidence", title: "The policy, with the exact page.", body: "The assistant finds the relevant company policy and cites the document, section and page alongside the answer.", source: "Travel Policy · §4.2 · Page 3", rows: [{ label: "Document", value: "Travel Policy" }, { label: "Access", value: "Role-based permissions" }] },
-        { label: "Close the gap", kicker: "Knowledge coverage", title: "Find what your documents are missing.", body: "Repeated low-confidence questions flag a knowledge gap, helping the document owner decide what to add next.", source: "Coverage report · Low-confidence questions", rows: [{ label: "Repeated question", value: "Approval limits" }, { label: "Suggested content", value: "Approval-authority table" }] },
+        { label: "Ask", prompt: "How much can I spend on a hotel?", body: "An employee planning a business trip needs the hotel allowance. Change the length of the stay to check the total." },
+        { label: "Check source", prompt: "Where is that written?", body: "The assistant cites the exact policy section. Open the citation to check the nightly limit and how reimbursement works." },
+        { label: "Exception", prompt: "Who can approve a higher rate?", body: "The policy doesn’t name an approver for higher rates. Repeated questions flag this gap for the document owner." },
+      ],
+      questions: [
+        ["Which documents should we start with?", "Choose a process that generates frequent questions, such as expenses. Start with the current policy, attachments and diagrams."],
+        ["Will everyone get the same answer?", "Answers depend on which documents the employee can access. Two departments with different procedures can check their respective sources."],
+        ["What if the policy leaves something out?", "Three low-confidence answers on one topic can alert the document owner to the gap. For a missing approval limit, the team might add a table of approval authorities."],
+        ["How do we interpret coverage?", "Coverage measures the share of questions the assistant could answer confidently. To check accuracy, compare a sample of answers with the cited passages."],
       ],
     },
     zh: {
-      summary: "讓員工從公司文件找到清楚的答案，並把可以核對的出處放在答案旁邊。",
-      context: "企業知識 · 從一個問題，找到原始依據",
+      headline: "問一句，就能翻到規定那一頁。",
+      summary: "同事用平常說話的方式提問，AI 知識助理會從他有權查看的公司文件找出答案，並附上章節與頁碼，方便直接核對原文。",
+      context: "台中出差，能報多少住宿費？",
       steps: [
-        { label: "自然提問", kicker: "員工每天會問的問題", title: "「出差住宿的預算上限是多少？」", body: "像問同事一樣提問，不用先在一整個資料夾裡翻找規範。", source: "員工提問 · 差旅管理辦法" },
-        { label: "核對依據", kicker: "附出處的解答", title: "找到規範，也找到確切頁碼。", body: "從公司規範找出相關內容，回答旁附上文件、章節與頁碼，方便直接核對。", source: "差旅管理辦法 · §4.2 · 第 3 頁", rows: [{ label: "引用文件", value: "差旅管理辦法" }, { label: "資料存取", value: "依角色權限" }] },
-        { label: "補齊缺口", kicker: "知識覆蓋率", title: "知道文件裡，還少了什麼。", body: "反覆出現的低信心問題會標記為知識缺口，協助文件管理者決定該補充哪些內容。", source: "覆蓋率報告 · 低信心提問", rows: [{ label: "重複提問", value: "簽核權限上限" }, { label: "建議補充", value: "簽核權限表" }] },
+        { label: "提出問題", prompt: "這次的住宿費能報多少？", body: "同事準備到台中出差，想知道住宿費能報多少。調整住宿晚數，看看可申請的總額。" },
+        { label: "核對來源", prompt: "哪一條規定有寫？", body: "助理指出規定所在的章節與頁碼。打開引用的條文，核對每晚上限和核銷方式。" },
+        { label: "確認例外", prompt: "住宿費超額，該找誰核准？", body: "差旅辦法沒有列出超額核准人。同一問題反覆出現時，系統會通知文件負責人補上說明。" },
+      ],
+      questions: [
+        ["第一批文件該怎麼選？", "挑一項同事經常詢問的流程，例如報帳，準備現行辦法、附件與流程圖。"],
+        ["不同部門會看到同一個答案嗎？", "要看雙方能查閱哪些文件。若兩個部門適用不同作業流程，可以各自開啟引用文件，核對自己應遵循的步驟。"],
+        ["如果規定沒有寫清楚呢？", "同一個主題出現三次信心不足的回答時，系統可提醒文件負責人。例如缺少超額核准人，就能優先補上核准權限表。"],
+        ["怎麼解讀每週涵蓋率？", "涵蓋率代表助理有把握回答的問題占多少比例。若要評估回答是否正確，還可以抽查幾個問題，逐一核對引用原文。"],
       ],
     },
   },
 };
-
-export function getProductStory(slug: string, locale: Locale): ProductStory {
-  return stories[slug][locale];
-}

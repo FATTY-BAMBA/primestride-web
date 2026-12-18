@@ -1,45 +1,31 @@
-import Link from "next/link";
-import ProductHero from "@/components/ProductHero";
-import ProductJourney from "@/components/ProductJourney";
+import ProductDetail, { productMetadata } from "@/components/ProductDetail";
 import "../product-detail.css";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { isLocale, locales, type Locale } from "@/i18n";
+import { isLocale, locales } from "@/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "LyraAI · 語音面試教練 · PrimeStride AI",
-  description:
-    "A real-time voice interview coach: sub-second voice conversation, a 10-competency framework, three-layer anti-inflation scoring, and full session recording — built natively for Traditional Chinese.",
-};
+export function generateMetadata({ params }: { params: { locale: string } }) {
+  if (!isLocale(params.locale)) notFound();
+  return productMetadata("lyra-ai", params.locale);
+}
 
 const content = {
   en: {
-    back: "← All products",
-    pillar: "發 · Talent",
-    live: "LIVE",
-    name: "LyraAI",
-    zhName: "語音面試教練 · Voice Interview Coach",
-    tagline: "Real voice. Honest scores. Built for Taiwan.",
-    cta: "Book a consult",
-    ovEyebrow: "Overview",
-    ov1: "LyraAI is a real-time voice interview coach. Candidates hold a genuine sub-second voice conversation, training the pacing, clarity, and structure that actually matter in a room.",
-    ov2: "Answers are scored across ten competencies by a system engineered to resist grade inflation — and it's built for Traditional Chinese from the ground up, so the phrasing and conventions reflect how interviews really run in Taiwan.",
-    chips: ["10-competency framework", "Bilingual 繁中 + English", "3-layer anti-inflation scoring", "Full audio recorded"],
-    flowEyebrow: "How it works",
-    flowTitle: "A real conversation in. An honest scorecard out.",
-    flowBody: "The candidate speaks; Lyra listens, probes, and follows up like a real interviewer. Every answer is then scored across ten competencies, with shallow or incomplete answers unable to earn inflated marks.",
-    demoEyebrow: "See it in action",
-    demoTitle: "What the candidate hears — and what HR sees.",
-    chatTitle: "面試進行中 · Live session",
+    ov1: "A written answer can look clear on a page and still be hard to explain aloud. Candidates practice pacing and structure in a spoken interview, then hear how their answers sound.",
+    ov2: "LyraAI supports interviews in Traditional Chinese and English. HR teams and career centers can use a job description to align practice questions and feedback with the role.",
+    chips: ["10 competencies", "Traditional Chinese and English", "Session recording", "Role-specific questions"],
+    flowTitle: "Listen for evidence in the answer.",
+    flowBody: "Each follow-up asks for a detail the interviewer needs. After the session, compare the recording with a ten-skill scorecard. A coach can point to the exact response that needs a clearer example.",
+    demoTitle: "Read an interview excerpt and sample scorecard",
+    chatTitle: "Live session",
     chatSub: "VOICE · 00:12:34",
     lyra1: "Tell me about a time you led a team through a difficult situation.",
     cand1: "Uh… our project was falling behind, so I just had everyone work overtime to push it through…",
-    coach1: "Good setup, but your specific actions and a measurable result are missing. Try STAR: name what you personally did, and how many days early you delivered.",
-    coach1meta: "Structure 8/10 · Specifics 4/10 · anti-inflation: no points",
+    coach1: "You described the delay. What changed on the project, and how much time did the team recover?",
+    coach1meta: "Structure 8/10 · Specifics 4/10",
     chatCaption: "Candidate side · real voice, real coaching, mid-session",
     repTitle: "Session report",
     repSub: "CANDIDATE #1042",
@@ -56,44 +42,32 @@ const content = {
       { n: "3", label: "Questions done" },
       { n: "✓", label: "Audio recorded" },
     ],
-    repNote: "Leadership answer lacked concrete examples — under layer-3 anti-inflation rules, no inflated points were given.",
-    repCaption: "HR side · comparable scores you can actually trust",
-    featEyebrow: "Key features",
-    featTitle: "Practice that transfers to the room.",
+    repNote: "Follow up on leadership. Ask how the candidate discussed the revised schedule with the team.",
+    repCaption: "Interviewer view · Scores and follow-up notes",
+    featTitle: "Prepare for a specific role.",
     feats: [
-      { t: "Real-time voice interview", d: "Sub-second voice exchange trains pacing, clarity, and structure, not just what you'd type." },
+      { t: "Voice practice", d: "Answer aloud to practice pace, clarity and structure in a live exchange." },
       { t: "10-competency framework", d: "Scores leadership, teamwork, problem-solving, communication, adaptability, and more." },
-      { t: "Anti-inflation scoring", d: "Three layers mean shallow or incomplete answers can't earn inflated scores." },
+      { t: "Scoring criteria", d: "Check whether an answer describes a specific action and includes evidence of its impact." },
       { t: "Full session recording", d: "Candidate and AI tracks are both recorded, for self-review and HR transparency." },
-      { t: "HR upload mode", d: "Upload a JD and Lyra generates role-specific questions and scoring rubrics." },
-      { t: "Emotional safety", d: "Detects frustration and alerts HR. The AI never argues, human-in-the-loop by design." },
+      { t: "Role-based practice", d: "Upload a job description to draft interview questions and a scoring rubric." },
+      { t: "Interviewer review", d: "HR can review the recording and decide which points to explore with the candidate." },
     ],
-    whoEyebrow: "Who it's for",
     whoBody: "Corporate HR teams standardizing their interviews, universities and bootcamps preparing students, and individual candidates prepping for top-tier interviews.",
   },
   zh: {
-    back: "← 全部產品",
-    pillar: "發 · 人才",
-    live: "LIVE",
-    name: "LyraAI",
-    zhName: "語音面試教練 · Voice Interview Coach",
-    tagline: "真實語音 · 誠實評分 · 為台灣打造。",
-    cta: "預約諮詢",
-    ovEyebrow: "總覽",
-    ov1: "LyraAI 是即時語音面試教練。求職者進行真正的次秒級語音對話，訓練在現場真正重要的節奏、清晰度與結構。",
-    ov2: "回答由一套刻意抗分數膨脹的系統，就十項能力給予評分。它從底層為繁體中文打造，用語與慣例反映台灣面試的真實情況。",
-    chips: ["十項能力評估框架", "雙語 繁中 + 英文", "三層防虛高評分", "全程錄音"],
-    flowEyebrow: "怎麼運作",
-    flowTitle: "真實對話進來，誠實的成績單出去。",
-    flowBody: "求職者開口，Lyra 像真正的面試官一樣傾聽、追問。每個回答接著以十項能力評分——淺薄或未完成的回答，無法取得灌水的分數。",
-    demoEyebrow: "實際看一下",
-    demoTitle: "求職者聽到的，和 HR 看到的。",
-    chatTitle: "面試進行中 · Live session",
+    ov1: "寫好的答案讀起來很清楚，開口說明卻可能卡住。求職者能在語音面試中練習節奏和表達結構，再回聽自己回答的方式。",
+    ov2: "LyraAI 支援繁體中文和英文面試。人資與職涯輔導中心可以依職缺說明準備練習題和回饋標準。",
+    chips: ["十項能力評估", "繁體中文與英文", "面試錄音", "依職缺出題"],
+    flowTitle: "從回答裡找出具體事例。",
+    flowBody: "面試官根據回答繼續追問細節。練習結束後，對照錄音和十項能力評分，教練可以指出哪一段回答還需要更具體的例子。",
+    demoTitle: "查看面試對話與評分報告",
+    chatTitle: "面試進行中",
     chatSub: "VOICE · 00:12:34",
     lyra1: "請談談你帶領團隊度過困難的一次經驗。",
     cand1: "呃…那時候專案延誤，我就叫大家加班把它趕完…",
-    coach1: "有場景，但少了你的具體行動與量化結果。試試 STAR：說明『你』做了什麼，以及最後提前幾天交付。",
-    coach1meta: "結構 8/10 · 具體性 4/10 · 防虛高：未加分",
+    coach1: "你提到專案延誤。當時調整了什麼做法？團隊最後追回多少時間？",
+    coach1meta: "結構 8/10 · 具體性 4/10",
     chatCaption: "求職者端 · 真語音、即時教練回饋",
     repTitle: "面試報告",
     repSub: "候選人 #1042",
@@ -110,131 +84,70 @@ const content = {
       { n: "3", label: "完成題數" },
       { n: "✓", label: "雙軌錄音" },
     ],
-    repNote: "領導力回答缺少具體事例——依第三層防虛高機制，未給予灌水分數。",
-    repCaption: "HR 端 · 可比較、可信賴的分數",
-    featEyebrow: "核心功能",
-    featTitle: "練習，真正帶得進面試間。",
+    repNote: "建議追問候選人如何與團隊討論新的時程，進一步了解領導方式。",
+    repCaption: "面試官端 · 評分與追問建議",
+    featTitle: "為下一個職缺準備面試。",
     feats: [
-      { t: "即時語音面試", d: "次秒級語音互動，訓練節奏、清晰度與結構，而非只是打字。" },
+      { t: "即時語音面試", d: "透過口說練習節奏、清晰度和回答結構。" },
       { t: "十項能力框架", d: "評估領導、團隊合作、問題解決、溝通、應變等能力。" },
-      { t: "防虛高評分", d: "三層機制，讓淺薄或未完成的回答無法取得灌水分數。" },
+      { t: "評分標準", d: "確認回答是否說明具體行動，並提出成果佐證。" },
       { t: "完整面試錄音", d: "求職者與 AI 雙軌錄音，供自我複習與 HR 檢視。" },
-      { t: "HR 自訂上傳", d: "上傳職缺說明，Lyra 產生該職缺專屬的題目與評分規準。" },
-      { t: "情緒安全", d: "偵測挫折並通知 HR。AI 不與人爭辯，全程有人在迴路中。" },
+      { t: "依職缺出題", d: "上傳職缺說明，產生適用的問題與評分規準。" },
+      { t: "面試官複核", d: "人資可以回聽錄音，決定哪些細節值得與求職者繼續討論。" },
     ],
-    whoEyebrow: "適合誰",
     whoBody: "統一面試標準的企業 HR、為學生做準備的大專院校與訓練機構，以及準備頂尖企業面試的個人求職者。",
   },
 };
 
 export default function LyraAiPage({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
-  const locale = params.locale as Locale;
+  const locale = params.locale;
   const t = content[locale];
-  const base = `/${locale}`;
 
   return (
-    <main className="product-page" lang={locale === "zh" ? "zh-Hant" : "en"}>
-      <ProductHero slug="lyra-ai" locale={locale} name={t.name} tagline={t.tagline} category={locale === "zh" ? t.zhName.split(" · ")[0] : t.zhName.split(" · ")[1]} />
-      <nav className="product-subnav wrap" aria-label={locale === "zh" ? "產品頁導覽" : "On this page"}>
-        <a href="#demo">{locale === "zh" ? "實際情境" : "In practice"}</a>
-        <a href="#overview">{locale === "zh" ? "產品總覽" : "Overview"}</a>
-        <a href="#workflow">{locale === "zh" ? "運作方式" : "How it works"}</a>
-        <a href="#features">{locale === "zh" ? "核心功能" : "Capabilities"}</a>
-      </nav>
-
-      <section className="block product-demo" id="demo">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">{t.demoEyebrow}</span>
-            <h2>{t.demoTitle}</h2>
-            <p className="product-demo-note">{locale === "zh" ? "產品畫面示例 · 以下皆為示範資料" : "Illustrative product views · Sample data"}</p>
+    <ProductDetail slug="lyra-ai" locale={locale} content={t}>
+      <div>
+        <div className="edu-panel">
+          <div className="edu-panel-head">
+            <span className="edu-dot"></span>
+            <span className="edu-panel-title">{t.chatTitle}</span>
+            <span className="edu-panel-sub">{t.chatSub}</span>
           </div>
-          <div className="zg-demo-grid">
-            <div>
-              <div className="edu-panel">
-                <div className="edu-panel-head">
-                  <span className="edu-dot"></span>
-                  <span className="edu-panel-title">{t.chatTitle}</span>
-                  <span className="edu-panel-sub">{t.chatSub}</span>
-                </div>
-                <div className="ly-wave" aria-hidden="true">
-                  {[38,62,45,80,55,92,70,48,88,60,74,42,66,84,52,72,46,90,58,40,68,82,50,76].map((h, i) => (<i key={i} style={{ height: `${h}%` }}></i>))}
-                </div>
-                <div className="edu-chat">
-                  <div className="edu-msg ai">{t.lyra1}</div>
-                  <div className="edu-msg st">{t.cand1}</div>
-                  <div className="edu-msg ai">{t.coach1}<span className="meta esc">{t.coach1meta}</span></div>
-                </div>
+          <div className="ly-wave" aria-hidden="true">
+            {[38,62,45,80,55,92,70,48,88,60,74,42,66,84,52,72,46,90,58,40,68,82,50,76].map((h, i) => (<i key={i} style={{ height: `${h}%` }}></i>))}
+          </div>
+          <div className="edu-chat">
+            <div className="edu-msg ai">{t.lyra1}</div>
+            <div className="edu-msg st">{t.cand1}</div>
+            <div className="edu-msg ai">{t.coach1}<span className="meta esc">{t.coach1meta}</span></div>
+          </div>
+        </div>
+        <p className="zg-demo-cap">{t.chatCaption}</p>
+      </div>
+      <div>
+        <div className="edu-panel">
+          <div className="edu-panel-head">
+            <span className="edu-dot"></span>
+            <span className="edu-panel-title">{t.repTitle}</span>
+            <span className="edu-panel-sub">{t.repSub}</span>
+          </div>
+          <div className="edu-dash">
+            <div className="edu-gaphead">{t.gapHead}</div>
+            {t.bars.map((g, i) => (
+              <div className="gap-row" key={i}>
+                <span className="gap-name">{g.name}</span>
+                <span className="gap-pct">{g.pct}</span>
+                <div className="gap-bar"><div className={`gap-fill ${g.level}`} style={{ width: `${g.pct}%` }}></div></div>
               </div>
-              <p className="zg-demo-cap">{t.chatCaption}</p>
+            ))}
+            <div className="ca-stats">
+              {t.stats.map((s, i) => (<div className="ca-stat" key={i}><b>{s.n}</b><span>{s.label}</span></div>))}
             </div>
-            <div>
-              <div className="edu-panel">
-                <div className="edu-panel-head">
-                  <span className="edu-dot"></span>
-                  <span className="edu-panel-title">{t.repTitle}</span>
-                  <span className="edu-panel-sub">{t.repSub}</span>
-                </div>
-                <div className="edu-dash">
-                  <div className="edu-gaphead">{t.gapHead}</div>
-                  {t.bars.map((g, i) => (
-                    <div className="gap-row" key={i}>
-                      <span className="gap-name">{g.name}</span>
-                      <span className="gap-pct">{g.pct}</span>
-                      <div className="gap-bar"><div className={`gap-fill ${g.level}`} style={{ width: `${g.pct}%` }}></div></div>
-                    </div>
-                  ))}
-                  <div className="ca-stats">
-                    {t.stats.map((s, i) => (<div className="ca-stat" key={i}><b>{s.n}</b><span>{s.label}</span></div>))}
-                  </div>
-                  <div className="edu-gapnote">{t.repNote}</div>
-                </div>
-              </div>
-              <p className="zg-demo-cap">{t.repCaption}</p>
-            </div>
+            <div className="edu-gapnote">{t.repNote}</div>
           </div>
         </div>
-      </section>
-
-      <section className="block product-overview" id="overview">
-        <div className="wrap product-overview-grid">
-          <div><span className="eyebrow">{t.ovEyebrow}</span><h2>{locale === "zh" ? "從日常工作，看見實際價值。" : "A practical place in your team’s day."}</h2></div>
-          <div><p>{t.ov1}</p><p>{t.ov2}</p><div className="edu-chips">{t.chips.map(chip => <span className="edu-chip" key={chip}>{chip}</span>)}</div></div>
-        </div>
-      </section>
-
-      <section className="block product-workflow" id="workflow">
-        <div className="wrap">
-          <div className="product-workflow-panel">
-            <div className="product-workflow-heading"><div><span className="eyebrow">{t.flowEyebrow}</span><h2>{t.flowTitle}</h2></div><p>{t.flowBody}</p></div>
-            <ProductJourney slug="lyra-ai" locale={locale} />
-          </div>
-        </div>
-      </section>
-
-      <section className="block product-features" id="features">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">{t.featEyebrow}</span>
-            <h2>{t.featTitle}</h2>
-          </div>
-          <div className="feat-grid">
-            {t.feats.map((f, i) => (<div className="feat" key={i}><span className="feature-number" aria-hidden="true">0{i + 1}</span><h3>{f.t}</h3><p>{f.d}</p></div>))}
-          </div>
-        </div>
-      </section>
-
-      <section className="block product-fit" id="fit">
-        <div className="wrap">
-          <div className="who-band">
-            <span className="eyebrow">{t.whoEyebrow}</span>
-            <h2>{locale === "zh" ? "讓 " + t.name + " 走進你的工作流程。" : "See where " + t.name + " fits."}</h2>
-            <p>{t.whoBody}</p>
-            <Link href={`${base}/contact?p=lyra-ai`} className="btn btn-light" style={{ marginTop: 24 }}>{t.cta} <span className="chev">›</span></Link>
-          </div>
-        </div>
-      </section>
-    </main>
+        <p className="zg-demo-cap">{t.repCaption}</p>
+      </div>
+    </ProductDetail>
   );
 }

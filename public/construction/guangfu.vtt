@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.650
+Can AI spot a typhoon’s impact
+from space?
+
+00:00:04.800 --> 00:00:06.510
+In Guangfu, Taiwan,
+
+00:00:06.520 --> 00:00:08.360
+an upstream lake overflowed.
+
+00:00:08.400 --> 00:00:10.280
+Watch the fields along the river.
+
+00:00:10.530 --> 00:00:12.890
+I gave the model two satellite images,
+
+00:00:12.930 --> 00:00:14.110
+ten days apart,
+
+00:00:14.140 --> 00:00:16.140
+with no site-specific retraining.
+
+00:00:16.400 --> 00:00:17.810
+Three times, it chose
+
+00:00:17.810 --> 00:00:19.920
+almost the same 500-meter square.
+
+00:00:20.000 --> 00:00:22.280
+I checked the satellite’s
+vegetation index.
+
+00:00:22.390 --> 00:00:25.310
+All three picks ranked in the top 0.1%.
+
+00:00:25.520 --> 00:00:27.860
+I asked AI to map every patch.
+
+00:00:28.000 --> 00:00:29.480
+Those are the white lines.
+
+00:00:29.520 --> 00:00:32.310
+Both colors show where the satellite
+measured less green.
+
+00:00:32.620 --> 00:00:34.300
+Teal is inside the lines.
+
+00:00:34.360 --> 00:00:35.840
+Orange is outside.
+
+00:00:36.170 --> 00:00:37.610
+Across three runs,
+
+00:00:37.620 --> 00:00:39.520
+59% fell inside.
+
+00:00:39.720 --> 00:00:42.100
+Nine smaller views improved precision,
+
+00:00:42.100 --> 00:00:43.400
+but covered less.
+
+00:00:46.733 --> 00:00:48.833
+The vision model drew the outlines.
+
+00:00:48.833 --> 00:00:51.033
+The vegetation index gave us the area.
+
+00:00:51.033 --> 00:00:53.233
+We chose the tile around the hotspot.
+
+00:00:53.233 --> 00:00:56.533
+Later, Clay ranked that same tile
+first for change,
+
+00:00:56.533 --> 00:00:57.933
+without seeing our box.
+
+00:00:57.933 --> 00:01:02.733
+[Mean overlap in C4 was 93.4%,
+compared with 59% across the study area.]
+
+00:01:02.733 --> 00:01:04.950
+Where else did the land change like this?
+
+00:01:04.950 --> 00:01:07.200
+Clay, a satellite AI model,
+
+00:01:07.200 --> 00:01:09.840
+compared our hotspot
+with eighteen other areas.
+
+00:01:09.840 --> 00:01:12.050
+The closest match was across the river.
+
+00:01:12.050 --> 00:01:14.250
+Our vegetation index showed a drop
+
+00:01:14.250 --> 00:01:16.800
+across 38.36 hectares there.
+
+00:01:16.800 --> 00:01:19.700
+That’s just over ten percent of the total.
+
+00:01:19.700 --> 00:01:22.240
+I’d use AI to prioritize inspections,
+
+00:01:22.240 --> 00:01:24.610
+and measure change
+across the whole valley.

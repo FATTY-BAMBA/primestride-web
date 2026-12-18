@@ -1,0 +1,276 @@
+[
+  {
+    "file": "zhoumei-1.zip",
+    "mask": 1,
+    "courts": [
+      "C-01"
+    ],
+    "area_m2": 258.25133718129933,
+    "perimeter_m": 69.59067267938164,
+    "handles": [
+      "36"
+    ],
+    "vertices": 4,
+    "sha256": "7f13659c127316ccd695dfe791f7fd202ea3f77553046ee716bed5ee96af7e47",
+    "bytes": 7967,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-2.zip",
+    "mask": 2,
+    "courts": [
+      "C-02"
+    ],
+    "area_m2": 255.9711667433637,
+    "perimeter_m": 69.51860180065923,
+    "handles": [
+      "39"
+    ],
+    "vertices": 6,
+    "sha256": "f253b9ed8dd97175d18d8943eff9d8cf9c292a94184caffdc1c15cfaf907534d",
+    "bytes": 8157,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-3.zip",
+    "mask": 3,
+    "courts": [
+      "C-01",
+      "C-02"
+    ],
+    "area_m2": 514.222503924663,
+    "perimeter_m": 139.10927448004088,
+    "handles": [
+      "36",
+      "39"
+    ],
+    "vertices": 10,
+    "sha256": "fefe5b9ce626f7aefc9ea3811254cae374e6957f081ab111535c0394c3dfc5e0",
+    "bytes": 8554,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-4.zip",
+    "mask": 4,
+    "courts": [
+      "C-03"
+    ],
+    "area_m2": 256.4563992906277,
+    "perimeter_m": 69.382763265242,
+    "handles": [
+      "3C"
+    ],
+    "vertices": 4,
+    "sha256": "1a7d285a8678cd72e4bac5a001e604abfbb1b186a08866ac65fd3891126a1940",
+    "bytes": 7980,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-5.zip",
+    "mask": 5,
+    "courts": [
+      "C-01",
+      "C-03"
+    ],
+    "area_m2": 514.7077364719271,
+    "perimeter_m": 138.97343594462365,
+    "handles": [
+      "36",
+      "3C"
+    ],
+    "vertices": 8,
+    "sha256": "a468e19fecf900993a4d79c1cafaa0195193fe976fa61503b163669a3e22dc11",
+    "bytes": 8341,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-6.zip",
+    "mask": 6,
+    "courts": [
+      "C-02",
+      "C-03"
+    ],
+    "area_m2": 512.4275660339914,
+    "perimeter_m": 138.90136506590125,
+    "handles": [
+      "39",
+      "3C"
+    ],
+    "vertices": 10,
+    "sha256": "be5906d75631ef5c4900682c354641b4b8481967757b6f92d4c818d0c43b35aa",
+    "bytes": 8566,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-7.zip",
+    "mask": 7,
+    "courts": [
+      "C-01",
+      "C-02",
+      "C-03"
+    ],
+    "area_m2": 770.6789032152908,
+    "perimeter_m": 208.49203774528286,
+    "handles": [
+      "36",
+      "39",
+      "3C"
+    ],
+    "vertices": 14,
+    "sha256": "18b0b88961868623694e870558337c4dc93deed1a49e8bd630a4dd5d42fe49c7",
+    "bytes": 8935,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-8.zip",
+    "mask": 8,
+    "courts": [
+      "C-04"
+    ],
+    "area_m2": 256.98163785029254,
+    "perimeter_m": 69.41223076123846,
+    "handles": [
+      "3F"
+    ],
+    "vertices": 4,
+    "sha256": "87ca11d12a11403f4c71295649949c88b29088b86f53081fb124563a117c2a38",
+    "bytes": 7973,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-9.zip",
+    "mask": 9,
+    "courts": [
+      "C-01",
+      "C-04"
+    ],
+    "area_m2": 515.2329750315919,
+    "perimeter_m": 139.00290344062012,
+    "handles": [
+      "36",
+      "3F"
+    ],
+    "vertices": 8,
+    "sha256": "db652e084127eb404bb9036f7ff25438bf3eadf170fdff4e7377d3eedf6a6004",
+    "bytes": 8345,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-10.zip",
+    "mask": 10,
+    "courts": [
+      "C-02",
+      "C-04"
+    ],
+    "area_m2": 512.9528045936563,
+    "perimeter_m": 138.9308325618977,
+    "handles": [
+      "39",
+      "3F"
+    ],
+    "vertices": 10,
+    "sha256": "dd3eb5d1662798b3611e8e6c8130e69d1a65268a2f8f2e938f9e1c1cafb38c79",
+    "bytes": 8566,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-11.zip",
+    "mask": 11,
+    "courts": [
+      "C-01",
+      "C-02",
+      "C-04"
+    ],
+    "area_m2": 771.2041417749556,
+    "perimeter_m": 208.52150524127933,
+    "handles": [
+      "36",
+      "39",
+      "3F"
+    ],
+    "vertices": 14,
+    "sha256": "31e22cf702e72c48ce0fa98314cf2b10ea244a89c114081f7bf58190900d8de5",
+    "bytes": 8934,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-12.zip",
+    "mask": 12,
+    "courts": [
+      "C-03",
+      "C-04"
+    ],
+    "area_m2": 513.4380371409202,
+    "perimeter_m": 138.79499402648048,
+    "handles": [
+      "3C",
+      "3F"
+    ],
+    "vertices": 8,
+    "sha256": "75a98786c2aa7b6f8d543a8ba4d2937bb226ef42ca98503eeefe11d5660eb7fc",
+    "bytes": 8357,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-13.zip",
+    "mask": 13,
+    "courts": [
+      "C-01",
+      "C-03",
+      "C-04"
+    ],
+    "area_m2": 771.6893743222196,
+    "perimeter_m": 208.3856667058621,
+    "handles": [
+      "36",
+      "3C",
+      "3F"
+    ],
+    "vertices": 12,
+    "sha256": "ffc6503d050d44d39368111addb6ddf0fde1d73d2a70bf14369d191ac9932905",
+    "bytes": 8712,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-14.zip",
+    "mask": 14,
+    "courts": [
+      "C-02",
+      "C-03",
+      "C-04"
+    ],
+    "area_m2": 769.4092038842839,
+    "perimeter_m": 208.3135958271397,
+    "handles": [
+      "39",
+      "3C",
+      "3F"
+    ],
+    "vertices": 14,
+    "sha256": "f3ac2e21d8c32088c950f44f4bf017508089afdd60aa67c019376c4a48a022ff",
+    "bytes": 8943,
+    "checks": "PASS"
+  },
+  {
+    "file": "zhoumei-15.zip",
+    "mask": 15,
+    "courts": [
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04"
+    ],
+    "area_m2": 1027.6605410655834,
+    "perimeter_m": 277.90426850652136,
+    "handles": [
+      "36",
+      "39",
+      "3C",
+      "3F"
+    ],
+    "vertices": 18,
+    "sha256": "385665a81dae840f52401cb6f87f9c8ecdc89520e4c6d93bebc4ec2ca5a43aed",
+    "bytes": 9299,
+    "checks": "PASS"
+  }
+]

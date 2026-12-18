@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00.000 --> 00:02.700
+Four tennis courts in Zhoumei, Taipei.
+
+00:02.700 --> 00:05.860
+A vision-language model marks points
+inside and outside each court.
+
+00:05.860 --> 00:09.530
+SlimSAM traces the green surfaces,
+excluding the red surround.
+
+00:09.530 --> 00:12.950
+Fitting the edges gives us four
+editable CAD outlines with 18 vertices.
+
+00:12.950 --> 00:16.050
+Double markings on C-02 need a closer look.
+
+00:16.050 --> 00:20.000
+The drawing totals 1,027.66 m².
+Verify the measurements on site.

@@ -23,7 +23,11 @@ const copy = {
     question: "Hi — 500 A3 posters. What’s the lead time, and what file do you need?",
     answer: "The standard lead time is 3 working days after artwork approval. Please send a PDF or AI file at 300 dpi, with 3 mm bleed.",
     source: "Inspect the sample source", excerpt: "Price & lead-time sheet, p.2: A3, 500 copies — standard production: 3 working days after artwork approval. Artwork checklist, p.1: PDF/AI, 300 dpi, 3 mm bleed.",
-    quoteLabel: "Suggested range", quote: "NT$ 6,800–7,400", quoteBasis: "Sample price for 500 A3 posters on 150gsm coated paper. Your quotes use your company’s pricing rules and require team approval.",
+    quoteLabel: "PS-0500 · Suggested range",
+    quoteBasis: "Sample price for 500 A3 posters on 150gsm coated paper. Your team checks the price against company rules before approval.",
+    compare: "What if the customer changes the quantity?",
+    compareNote: "These hypothetical prices are for comparison only. Order PS-0500 stays at 500 copies.",
+    unit: "copies", perUnit: "per poster",
     review: "Human review", checks: ["Confirm material and quantity", "Check margin and delivery date", "Approve before sharing with the customer"],
     order: "Sample order · PS-0500", states: ["Artwork review", "Production", "Ready"], current: "Awaiting artwork approval", nextAction: "Next action: confirm the customer’s print-ready file.",
     next: "Next step", restart: "Start again", footer: "This walkthrough uses sample data and does not send messages or create orders.",
@@ -47,13 +51,60 @@ const copy = {
     question: "你好，500 張 A3 海報，交期多久？需要什麼檔案？",
     answer: "稿件確認後，標準交期為 3 個工作天。請提供 PDF 或 AI 檔，解析度 300 dpi，並保留 3 mm 出血。",
     source: "查看示範出處", excerpt: "報價與交期表，第 2 頁：A3、500 張，稿件確認後標準製作時間為 3 個工作天。收檔規範，第 1 頁：PDF／AI、300 dpi、3 mm 出血。",
-    quoteLabel: "建議價格區間", quote: "NT$ 6,800–7,400", quoteBasis: "此為 500 張 A3、150g 銅版紙的示範價格。實際報價依貴公司的價格規則計算，經團隊確認後再提供給客戶。",
+    quoteLabel: "PS-0500 · 建議價格區間",
+    quoteBasis: "此為 500 張 A3、150g 銅版紙的示範價格。實際報價依貴公司的價格規則計算，經團隊確認後再提供給客戶。",
+    compare: "如果客戶想改印量呢？",
+    compareNote: "以下為假設價格，僅供比較。原工單 PS-0500 仍為 500 張。",
+    unit: "張", perUnit: "／張",
     review: "由人員確認", checks: ["確認材質與數量", "檢查毛利與交期", "核准後再提供給客戶"],
     order: "示範工單 · PS-0500", states: ["確認稿件", "製作中", "可出貨"], current: "等待稿件確認", nextAction: "下一步：確認客戶提供的完稿檔案。",
     next: "看下一步", restart: "重新體驗", footer: "此體驗使用示範資料，不會傳送訊息或建立實際訂單。",
     cta: "聊聊你的工作流程",
   },
 };
+
+// Fictional price tiers for the walkthrough. Comparing a tier never edits the sample job.
+const sampleJob = { quantity: 500, low: 6800, high: 7400 };
+const printRuns = [
+  { quantity: 250, low: 4000, high: 4300 },
+  sampleJob,
+  { quantity: 1000, low: 11800, high: 12800 },
+];
+
+function totalRange({ low, high }: typeof sampleJob) {
+  return `NT$ ${low.toLocaleString("en-US")}–${high.toLocaleString("en-US")}`;
+}
+
+function QuoteComparison({ locale }: { locale: Locale }) {
+  const [run, setRun] = useState(sampleJob);
+  const t = copy[locale];
+  const resultId = useId();
+  const unitRange = `${(run.low / run.quantity).toFixed(2)}–${(run.high / run.quantity).toFixed(2)}`;
+
+  return (
+    <fieldset className="demo-comparison">
+      <legend>{t.compare}</legend>
+      <p>{t.compareNote}</p>
+      <div className="demo-quantities">
+        {printRuns.map((tier) => (
+          <button
+            key={tier.quantity}
+            type="button"
+            aria-controls={resultId}
+            aria-pressed={run.quantity === tier.quantity}
+            onClick={() => setRun(tier)}
+          >
+            {tier.quantity.toLocaleString("en-US")} <span>{t.unit}</span>
+          </button>
+        ))}
+      </div>
+      <output className="demo-comparison-result" id={resultId} aria-atomic="true">
+        <strong>{totalRange(run)}</strong>
+        <span>NT$ {unitRange} {t.perUnit}</span>
+      </output>
+    </fieldset>
+  );
+}
 
 export default function OperationsDemo({ locale }: { locale: Locale }) {
   const [step, setStep] = useState(0);
@@ -76,12 +127,25 @@ export default function OperationsDemo({ locale }: { locale: Locale }) {
             <div className="demo-step-context"><span>{t.statusLabel}</span><strong>{t.statuses[step]}</strong></div>
             <Link href={`/${locale}/contact?p=stridebrain`} className="demo-contact">{t.cta} <span aria-hidden="true">↗</span></Link>
           </aside>
-          <div className="demo-main" id={panelId} aria-live="polite" aria-atomic="true">
+          <div className="demo-main" id={panelId} aria-live="polite">
             <div className="demo-panel" key={step}>
               <h3>{t.headings[step]}</h3><p className="demo-description">{t.descriptions[step]}</p>
               {step === 0 && <div className="demo-documents">{t.docs.map((doc, index) => <div className="demo-document" key={doc}><span className="document-icon" aria-hidden="true">{index === 2 ? "XLS" : "PDF"}</span><div><strong>{doc}</strong><span>{t.docMeta[index]}</span></div></div>)}</div>}
               {step === 1 && <div className="demo-conversation"><div className="demo-question">{t.question}</div><div className="demo-answer"><strong>{productName}</strong><p>{t.answer}</p><details><summary>{t.source}</summary><p>{t.excerpt}</p></details></div></div>}
-              {step === 2 && <div className="demo-quote"><span className="demo-kicker">{t.quoteLabel}</span><strong className="demo-price">{t.quote}</strong><p>{t.quoteBasis}</p><div className="demo-review"><strong>{t.review}</strong><ul>{t.checks.map((check) => <li key={check}>{check}</li>)}</ul></div></div>}
+              {step === 2 && (
+                <div className="demo-pricing">
+                  <div className="demo-quote">
+                    <span className="demo-kicker">{t.quoteLabel}</span>
+                    <strong className="demo-price">{totalRange(sampleJob)}</strong>
+                    <p>{t.quoteBasis}</p>
+                    <div className="demo-review">
+                      <strong>{t.review}</strong>
+                      <ul>{t.checks.map((check) => <li key={check}>{check}</li>)}</ul>
+                    </div>
+                  </div>
+                  <QuoteComparison locale={locale} />
+                </div>
+              )}
               {step === 3 && <div className="demo-order"><span className="demo-kicker">{t.order}</span><strong>{t.current}</strong><ol>{t.states.map((state, index) => <li key={state} className={index === 0 ? "is-selected" : ""}><span aria-hidden="true">0{index + 1}</span>{state}</li>)}</ol><p>{t.nextAction}</p></div>}
             </div>
           </div>
