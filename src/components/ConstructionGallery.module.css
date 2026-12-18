@@ -1,7 +1,7 @@
 .heading { text-wrap:balance; }
 .heading:lang(zh) { letter-spacing:-.03em; line-height:1.24; }
-.jump { text-decoration:underline; text-underline-offset:.28em; text-decoration-thickness:1px; }
-.card { min-width:0; }
+.jump { text-decoration:none; }
+.card { min-width:0; scroll-margin-top:105px; }
 .card:has(h3 button:hover) img { transform:scale(1.04); }
 .card h3 button { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; width:100%; text-align:left; font:inherit; letter-spacing:inherit; }
 .card h3 button::after { content:""; position:absolute; inset:0; z-index:1; border-radius:12px; }
@@ -98,3 +98,14 @@
 @media(max-height:520px) {
   .movie[data-film="guangfu"] { width:min(460px,94vw); }
 }
+
+.movie[data-film="zhoumei"] { width:min(1080px,94vw,calc(165dvh - 230px)); }
+.movie[data-film="zhoumei"] video { aspect-ratio:16/9; object-fit:contain; max-height:calc(96dvh - 140px); }
+@media(max-height:520px) {
+  .movie[data-film="zhoumei"] { width:min(94vw,calc(162dvh - 95px)); }
+  .movie[data-film="zhoumei"] video { max-height:calc(96dvh - 64px); }
+}
+
+.sample { display:block; width:100%; height:100%; transition:transform .65s; }
+.card:has(h3 a:hover) .sample { transform:scale(1.04); }
+@media(prefers-reduced-motion:reduce) { .sample {transition:none;} }

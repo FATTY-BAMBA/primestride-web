@@ -25,17 +25,17 @@ export default function ConstructionSpotlight({ locale }: { locale: Locale }) {
         </p>
         <div className={p.ctas}>
           <Link className={p.primary} href={href}>{zh ? "探索工程服務" : "Explore services"}</Link>
-          <Link className={s.caseLink} href={href + "#zhoumei"}>{zh ? "查看 CAD 範例" : "View CAD example"}</Link>
+          <Link className={s.caseLink} href={href + "/aerial-imagery-to-cad"}>{zh ? "查看 CAD 範例" : "View CAD example"}</Link>
         </div>
       </div>
       <figure>
         <div className={s.compare} style={{"--split": split + "%"} as CSSProperties}>
-          <svg viewBox="0 0 1080 810" aria-hidden="true">
-            <image href="/construction/reference.jpg" y="-490" width="1080" height="1920" />
+          <svg viewBox="0 32 1024 768" aria-hidden="true">
+            <image href="/construction/zhoumei/courts.png" width="1024" height="832" />
           </svg>
-          <svg className={s.overlay} viewBox="0 0 1080 810" aria-hidden="true">
-            <rect width="1080" height="810" fill="#060b1b" opacity=".48"/>
-            <g transform="translate(0 -20)">
+          <svg className={s.overlay} viewBox="0 32 1024 768" aria-hidden="true">
+            <rect width="1024" height="832" fill="#060b1b" opacity=".48"/>
+            <g>
               {courts.map(({id,outline,centre}) => (
                 <g key={id}>
                   <polygon points={outline} fill="#30ffbf" fillOpacity=".28" stroke="#80ffcf" strokeWidth="6" />
@@ -59,7 +59,7 @@ export default function ConstructionSpotlight({ locale }: { locale: Locale }) {
             aria-valuetext={zh ? `原圖 ${split}%，輪廓 ${100 - split}%` : `${split}% photo, ${100 - split}% outlines`}
             onChange={event => setSplit(Number(event.currentTarget.value))} />
         </div>
-        <figcaption>{zh ? "臺北市洲美里" : "Zhoumei, Taipei"} · 農業部農村發展及水土保持署 · BigGIS</figcaption>
+        <figcaption>{zh ? "臺北市洲美里" : "Zhoumei, Taipei"} · 2021-04-22 · 農業部農村發展及水土保持署 · BigGIS</figcaption>
       </figure>
     </section>
   );

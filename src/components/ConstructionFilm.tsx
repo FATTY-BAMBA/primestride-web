@@ -6,7 +6,7 @@ import type { Film } from "@/content/construction";
 import StrideIcon from "./StrideIcon";
 import s from "./ConstructionGallery.module.css";
 
-export const duration = { zhoumei: "00:15", guangfu: "01:26" } as const;
+export const duration = { zhoumei: "00:20", guangfu: "01:26" } as const;
 
 export function filmTitles(locale: Locale) {
   const zh = locale === "zh";
@@ -49,11 +49,11 @@ export default function ConstructionFilm({ film, locale, onClose }: {
         </div>
         <video controls autoPlay playsInline preload="metadata" poster={`/construction/${film}.jpg`}
           src={`/construction/${film}.mp4`} aria-labelledby="construction-film">
-          <track kind="subtitles" src={`/construction/${film}.vtt`} srcLang="en" label="English" default={film === "zhoumei" && !zh} />
-          <track kind="subtitles" src={`/construction/${film}.zh.vtt`} srcLang="zh-Hant" label="繁體中文" default={film === "zhoumei" && zh} />
+          <track kind="subtitles" src={`/construction/${film}.vtt`} srcLang="en" label="English" />
+          <track kind="subtitles" src={`/construction/${film}.zh.vtt`} srcLang="zh-Hant" label="繁體中文" />
         </video>
-        <p>{film === "zhoumei" ? (zh ? "影片估算四座球場的綠色鋪面面積，不含紅色外圍。" :
-          "The estimate covers the green playing surfaces and excludes the red surrounds.") :
+        <p>{film === "zhoumei" ? (zh ? "本片無聲。僅估算四座球場的綠色鋪面，不含紅色外圍。" :
+          "Silent walkthrough. The estimate includes the green playing surfaces and excludes the red surrounds.") :
           (zh ? "英文旁白，繁體中文字幕。片中標示的是植被綠度下降的範圍，實際災損仍需現勘確認。":
             "The map shows a drop in greenness. Confirming damage requires a site inspection.")}</p>
       </div>

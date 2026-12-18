@@ -25,8 +25,8 @@ const examples = [
     zh: ["EduSense AI", "教育培訓", "沒有人舉手，", "大家都聽懂了嗎？", "認識 EduSense"],
   },
   {
-    image: "aerial", href: "services#zhoumei",
-    en: ["Construction data services", "Aerial imagery", "Four courts to resurface.", "How much material?", "Explore the CAD example"],
+    image: "aerial", href: "services/aerial-imagery-to-cad#demo",
+    en: ["Construction data services", "Aerial imagery", "Four courts to resurface.", "How many square metres?", "Explore the CAD example"],
     zh: ["工程影像與圖資服務", "空拍影像", "四座球場要重新鋪面，", "面積怎麼算？", "查看 CAD 範例"],
   },
 ];

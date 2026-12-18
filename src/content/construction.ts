@@ -11,17 +11,17 @@ export const services: ConstructionService[] = [
   {
     id:'aerial', video:'zhoumei',
     en:{
-      name:'Aerial imagery to CAD', title:'Trace surfaces from above', meta:'Editable DXF and area tables',
+      name:'Aerial imagery to CAD', title:'Measure the area to resurface', meta:'Explore four courts and download the DXF',
       about:'Planning a resurfacing job? Mark one example of the pavement you want counted. We trace matching surfaces across the site and give each outline an ID that links it to the quantity table.',
       input:'A georeferenced aerial image, site boundary and a sample drawing showing your layer names and units.',
-      output:'A layered DXF with closed outlines, a CSV area table and a PDF marking unclear edges.',
+      output:'A georeferenced DXF with closed outlines, CSV tables of areas and vertices, and a PDF highlighting edges to review. GIS layers are available too.',
       review:'We check scale, gaps and overlaps. Where trees or shadows hide an edge, we flag it for your team.',
       example:'Explore the four courts'
     },zh:{
-      name:'空拍影像轉 CAD',title:'從空拍圖描出鋪面範圍',meta:'可編輯的 DXF 圖檔與面積表',
+      name:'空拍影像轉 CAD',title:'估算鋪面更新面積',meta:'圈選洲美球場，下載 DXF 圖檔與面積表',
       about:'準備估算鋪面更新數量？先圈出要計算的範圍，我們會依照範例描繪全區同類鋪面，每個輪廓都有對應的編號，可直接核對數量表。',
       input:'有坐標的正射影像、基地範圍，以及標明圖層名稱與單位的圖檔範例。',
-      output:'分層的 DXF 封閉輪廓、CSV 面積表，以及標示待確認邊界的 PDF。',
+      output:'含坐標及封閉輪廓的分層 DXF 圖檔、CSV 面積表與頂點坐標表，以及標示待確認邊界的 PDF。也可提供 GIS 圖層。',
       review:'我們會檢查比例、遺漏與重疊處。遇到樹木或陰影遮蔽的邊界，會標示出來供現場確認。',
       example:'查看洲美球場範例'
     }

@@ -6,7 +6,7 @@ import { useState } from "react";
 import type { Locale } from "@/i18n";
 import { services, type ConstructionService, type Film } from "@/content/construction";
 import ConstructionFilm, { Modal, duration, filmTitles } from "./ConstructionFilm";
-import CourtViewer from "./CourtViewer";
+import { courts } from "@/content/zhoumei";
 import StrideIcon from "./StrideIcon";
 import p from "./Portfolio.module.css";
 import s from "./ConstructionGallery.module.css";
@@ -18,6 +18,7 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
   const current = selected?.[locale];
   const contact = `/${locale}/contact?p=construction`;
   const names = filmTitles(locale);
+  const cadPage = `/${locale}/services/aerial-imagery-to-cad`;
   const changePage = `/${locale}/services/change-detection`;
 
   function playButton(key: Film) {
@@ -29,37 +30,42 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
     );
   }
 
-  function explore() {
-    setSelected(null);
-    requestAnimationFrame(() => {
-      const viewer = document.getElementById("zhoumei");
-      viewer?.focus({ preventScroll: true });
-      viewer?.scrollIntoView({ block: "start" });
-    });
-  }
-
   return (
     <section className={p.gallery} aria-labelledby="services-title">
       <div className={p.bar}>
         <h1 id="services-title" className={s.heading}>{zh ? "工程影像與圖資服務" : "Construction data services"}<span>{zh ? "。" : "."}</span></h1>
         <div className={s.examples}>
           <Link href={changePage} className={s.jump}>{zh ? "光復 3D 互動地圖" : "Guangfu in 3D"}<StrideIcon name="next" /></Link>
-          <a href="#zhoumei" className={s.jump}>{zh ? "查看 CAD 範例" : "View CAD example"}</a>
+          <Link href={cadPage} className={s.jump}>{zh ? "洲美 CAD 互動範例" : "Zhoumei CAD demo"}<StrideIcon name="next" /></Link>
         </div>
       </div>
       <div className={p.cards}>
         {services.map((service, index) => {
           const text = service[locale];
           return (
-            <article key={service.id} className={s.card}>
+            <article key={service.id} className={s.card} id={service.id === "aerial" ? "zhoumei" : undefined}>
               <div className={p.frame}>
-                <Image src={`/construction/${service.id}.webp`} alt="" unoptimized fill priority={index === 0} />
+                {service.id === "aerial" ? (
+                  <svg viewBox="0 0 1024 832" preserveAspectRatio="xMidYMid slice" className={s.sample} aria-hidden="true">
+                    <image href="/construction/zhoumei/courts.png" width="1024" height="832" />
+                    <rect width="1024" height="832" fill="#071833" opacity=".14" />
+                    {courts.map(({id, outline}) => (
+                      <g key={id} color={id === "C-02" ? "#ffdb86" : "#91ffcf"}>
+                        <polygon points={outline} fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="4.2" />
+                        {outline.split(" ").map(coord => {
+                          const [x,y] = coord.split(",").map(Number);
+                          return <rect key={coord} x={x-6} y={y-6} width="12" height="12" fill="currentColor" stroke="#11192e" strokeWidth="2" />;
+                        })}
+                      </g>
+                    ))}
+                  </svg>
+                ) : <Image src={`/construction/${service.id}.webp`} alt="" unoptimized fill priority={index === 0} />}
               </div>
               <div className={p.cardTitle}>
                 <span>{text.name}</span>
                 <h3>
-                  {service.id === "site" ? (
-                    <Link href={changePage}><span>{text.title}</span><StrideIcon name="next" /></Link>
+                  {service.id === "site" || service.id === "aerial" ? (
+                    <Link href={service.id === "aerial" ? cadPage : changePage}><span>{text.title}</span><StrideIcon name="next" /></Link>
                   ) : (
                     <button type="button" aria-haspopup="dialog" onClick={() => setSelected(service)}>
                       <span>{text.title}</span>
@@ -76,7 +82,6 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
           );
         })}
       </div>
-      <CourtViewer locale={locale} onPlay={() => setFilm("zhoumei")} />
       <div className={s.start}>
         <div>
           <h2>{zh ? "你需要哪種交付格式？" : "What do you need to deliver?"}</h2>
@@ -107,10 +112,9 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
                 <div><dt>{zh ? "我們交付" : "We deliver"}</dt><dd>{current.output}</dd></div>
                 <div><dt>{zh ? "品質檢查" : "Quality checks"}</dt><dd>{current.review}</dd></div>
               </dl>
-              {selected.id !== "aerial" && <div className={s.example}>{current.example}</div>}
+              <div className={s.example}>{current.example}</div>
               <div className={s.actions}>
-                {selected.id === "aerial" && <button type="button" className={p.primary} onClick={explore}>{current.example}</button>}
-                <Link className={selected.id === "aerial" ? s.secondary : p.primary}
+                <Link className={p.primary}
                   href={contact} onClick={() => setSelected(null)}>{zh ? "預約示範" : "Book a demo"}</Link>
               </div>
             </div>
