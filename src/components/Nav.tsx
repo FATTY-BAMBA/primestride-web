@@ -19,7 +19,7 @@ export default function Nav({ locale, dict }: { locale: Locale; dict: Dictionary
   const pathname = usePathname();
   const base = `/${locale}`;
   const zh = locale === "zh";
-  const services = pathname === `${base}/services`;
+  const services = pathname === `${base}/services` || pathname.startsWith(`${base}/services/`);
   const booking = `${base}/contact` + (services ? "?p=construction" :
     pathname.endsWith("/stridebrain") ? "?p=stridebrain" :
     pathname.includes("/products/") ? "?p=" + pathname.split("/").pop() : "");

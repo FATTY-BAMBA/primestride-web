@@ -80,3 +80,21 @@
 @media(prefers-reduced-motion:reduce) {
   .detail[open],.movie[open] { animation:none; }
 }
+
+.examples { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.35rem; flex:none; }
+.examples .jump { display:inline-flex; align-items:center; gap:.4em; font-weight:600; font-size:clamp(.95rem,1.11vw,1.2rem); min-height:44px; color:var(--iris); }
+.examples .jump:hover { color:#2a148f; }
+.examples .jump:first-child { text-decoration:none; }
+.examples .jump:hover svg { transform:translateX(3px); }
+.movie[data-film="guangfu"] { width:min(640px,94vw,calc(76dvh - 118px)); }
+.movie[data-film="guangfu"] video { aspect-ratio:4/5; object-fit:contain; }
+@media(max-width:1080px) and (min-width:761px) {
+  .examples { flex-direction:column; align-items:flex-end; }
+}
+@media(max-width:760px) {
+  .examples { gap:0 1rem; }
+  .examples .jump { font-size:.9rem; }
+}
+@media(max-height:520px) {
+  .movie[data-film="guangfu"] { width:min(460px,94vw); }
+}

@@ -1,26 +1,93 @@
 WEBVTT
 
-00:00.000 --> 00:03.100
-After the typhoon, where did
-the fields change the most?
+00:00:00.700 --> 00:00:03.650
+Can AI spot a typhoon’s impact
+from space?
 
-00:03.100 --> 00:05.700
-AI picked one area.
-My 500 m square was inside it.
+00:00:04.800 --> 00:00:06.510
+In Guangfu, Taiwan,
 
-00:05.700 --> 00:09.000
-I compared the same fields ten days apart.
+00:00:06.520 --> 00:00:08.360
+an upstream lake overflowed.
 
-00:09.000 --> 00:12.600
-Then I checked the entire 6.9 km square.
+00:00:08.400 --> 00:00:10.280
+Watch the fields along the river.
 
-00:12.600 --> 00:15.800
-373 hectares showed a drop in greenness
-above the selected threshold.
+00:00:10.530 --> 00:00:12.890
+I gave the model two satellite images,
 
-00:15.800 --> 00:18.100
-57% of that area was outside
-the AI-selected box.
+00:00:12.930 --> 00:00:14.110
+ten days apart,
 
-00:18.100 --> 00:20.000
-AI picked a spot. I checked the full map.
+00:00:14.140 --> 00:00:16.140
+with no site-specific retraining.
+
+00:00:16.400 --> 00:00:17.810
+Three times, it chose
+
+00:00:17.810 --> 00:00:19.920
+almost the same 500-meter square.
+
+00:00:20.000 --> 00:00:22.280
+I checked the satellite’s
+vegetation index.
+
+00:00:22.390 --> 00:00:25.310
+All three picks ranked in the top 0.1%.
+
+00:00:25.520 --> 00:00:27.860
+I asked AI to map every patch.
+
+00:00:28.000 --> 00:00:29.480
+Those are the white lines.
+
+00:00:29.520 --> 00:00:32.310
+Both colors show where the satellite
+measured less green.
+
+00:00:32.620 --> 00:00:34.300
+Teal is inside the lines.
+
+00:00:34.360 --> 00:00:35.840
+Orange is outside.
+
+00:00:36.170 --> 00:00:37.610
+Across three runs,
+
+00:00:37.620 --> 00:00:39.520
+59% fell inside.
+
+00:00:39.720 --> 00:00:42.100
+Nine smaller views improved precision,
+
+00:00:42.100 --> 00:00:43.400
+but covered less.
+
+00:00:46.700 --> 00:00:48.950
+Where else did the land change like this?
+
+00:00:48.950 --> 00:00:51.200
+Clay, a satellite AI model,
+
+00:00:51.200 --> 00:00:53.840
+compared our hotspot
+with eighteen other areas.
+
+00:00:53.840 --> 00:00:56.050
+The closest match was across the river.
+
+00:00:56.050 --> 00:00:58.250
+Our vegetation index showed a drop
+
+00:00:58.250 --> 00:01:00.800
+across 38.36 hectares there.
+
+00:01:00.800 --> 00:01:03.700
+That’s just over ten percent of the total.
+
+00:01:03.700 --> 00:01:06.240
+I’d use AI to prioritize inspections,
+
+00:01:06.240 --> 00:01:08.610
+and measure change
+across the whole valley.

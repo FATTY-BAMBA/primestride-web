@@ -2,30 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useRef, useEffect, type ReactNode } from "react";
+import { useState } from "react";
 import type { Locale } from "@/i18n";
 import { services, type ConstructionService, type Film } from "@/content/construction";
+import ConstructionFilm, { Modal, duration, filmTitles } from "./ConstructionFilm";
 import CourtViewer from "./CourtViewer";
 import StrideIcon from "./StrideIcon";
 import p from "./Portfolio.module.css";
 import s from "./ConstructionGallery.module.css";
-
-function Modal({ titleId, onClose, video = false, children }: {
-  titleId: string; onClose: () => void; video?: boolean; children: ReactNode;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const el = dialog.current!;
-    el.showModal();
-    return () => el.close();
-  }, []);
-  return (
-    <dialog ref={dialog} className={video ? s.movie : s.detail} aria-labelledby={titleId}
-      onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      {children}
-    </dialog>
-  );
-}
 
 export default function ConstructionGallery({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
@@ -33,16 +17,14 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
   const [film, setFilm] = useState<Film | null>(null);
   const current = selected?.[locale];
   const contact = `/${locale}/contact?p=construction`;
-  const names = {
-    zhoumei: zh ? "洲美里・空拍影像轉 CAD" : "Zhoumei · Aerial imagery to CAD",
-    guangfu: zh ? "光復鄉・衛星影像變遷" : "Guangfu · Mapping vegetation change",
-  };
+  const names = filmTitles(locale);
+  const changePage = `/${locale}/services/change-detection`;
 
   function playButton(key: Film) {
     return (
       <button type="button" className={s.play} aria-haspopup="dialog"
         aria-label={`${zh ? "播放影片" : "Play video"} — ${names[key]}`} onClick={() => setFilm(key)}>
-        <StrideIcon name="play" />{key === "zhoumei" ? "00:15" : "00:20"}
+        <StrideIcon name="play" />{duration[key]}
       </button>
     );
   }
@@ -60,7 +42,10 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
     <section className={p.gallery} aria-labelledby="services-title">
       <div className={p.bar}>
         <h1 id="services-title" className={s.heading}>{zh ? "工程影像與圖資服務" : "Construction data services"}<span>{zh ? "。" : "."}</span></h1>
-        <a href="#zhoumei" className={s.jump}>{zh ? "查看 CAD 範例" : "View CAD example"}</a>
+        <div className={s.examples}>
+          <Link href={changePage} className={s.jump}>{zh ? "光復 3D 互動地圖" : "Guangfu in 3D"}<StrideIcon name="next" /></Link>
+          <a href="#zhoumei" className={s.jump}>{zh ? "查看 CAD 範例" : "View CAD example"}</a>
+        </div>
       </div>
       <div className={p.cards}>
         {services.map((service, index) => {
@@ -73,12 +58,16 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
               <div className={p.cardTitle}>
                 <span>{text.name}</span>
                 <h3>
-                  <button type="button" aria-haspopup="dialog" onClick={() => setSelected(service)}>
-                    <span>{text.title}</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                      <path d="M2 12h20M12 2v20"/>
-                    </svg>
-                  </button>
+                  {service.id === "site" ? (
+                    <Link href={changePage}><span>{text.title}</span><StrideIcon name="next" /></Link>
+                  ) : (
+                    <button type="button" aria-haspopup="dialog" onClick={() => setSelected(service)}>
+                      <span>{text.title}</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                        <path d="M2 12h20M12 2v20"/>
+                      </svg>
+                    </button>
+                  )}
                 </h3>
                 <p>{text.meta}</p>
               </div>
@@ -129,27 +118,7 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
         </Modal>
       )}
 
-      {film && (
-        <Modal titleId="construction-film" video onClose={() => setFilm(null)}>
-          <div className={s.cinema}>
-            <div className={s.top}>
-              <span id="construction-film">{names[film]}</span>
-              <button className={s.close} type="button" aria-label={zh ? "關閉影片" : "Close video"} onClick={() => setFilm(null)}>
-                <StrideIcon name="close" />
-              </button>
-            </div>
-            <video controls autoPlay playsInline preload="metadata" poster={`/construction/${film}.jpg`}
-              src={`/construction/${film}.mp4`} aria-labelledby="construction-film">
-              <track kind="subtitles" src={`/construction/${film}.vtt`} srcLang="en" label="English" default={!zh} />
-              <track kind="subtitles" src={`/construction/${film}.zh.vtt`} srcLang="zh-Hant" label="繁體中文" default={zh} />
-            </video>
-            <p>{film === "zhoumei" ? (zh ? "影片估算四座球場的綠色鋪面面積，不含紅色外圍。" :
-              "The estimate covers the green playing surfaces and excludes the red surrounds.") :
-              (zh ? "比較颱風前後花蓮光復鄉的植被影像，示範如何發現變化。":
-                "This example compares vegetation in Guangfu, Taiwan, before and after a typhoon.")}</p>
-          </div>
-        </Modal>
-      )}
+      {film && <ConstructionFilm film={film} locale={locale} onClose={() => setFilm(null)} />}
     </section>
   );
 }

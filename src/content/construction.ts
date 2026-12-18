@@ -65,19 +65,19 @@ export const services: ConstructionService[] = [
   {
     id:'site',video:'guangfu',
     en:{
-      name:'Construction monitoring',title:'See what changed on site',meta:'Change maps and progress reports',
-      about:'Compare two visits to the same site. We highlight visible changes by work area and link them to dated images so the project team can check progress and plan the next site walk.',
-      input:'Two or more dated captures with overlapping coverage, a site boundary and, if available, the current work plan.',
-      output:'A change map, a dated PDF progress summary and a CSV list of discrepancies to check on site.',
-      review:'We flag differences in lighting, coverage and image alignment. The team confirms completed quantities and the reason for each change.',
-      example:'The Guangfu film illustrates change detection with satellite imagery after a typhoon. Construction progress still requires verification on site.'
+      name:'Change detection',title:'See what changed between visits',meta:'Site comparisons and a 3D map of Guangfu',
+      about:'We compare site photos, drone surveys or satellite images and flag visible changes for your team to check.',
+      input:'Images of the same place on two dates and the area or feature you want us to check.',
+      output:'A dated comparison and a list of locations to review. For georeferenced imagery, we can also provide map layers and area estimates.',
+      review:'We check alignment, shadows and missing coverage. Your team confirms the cause of each change on site.',
+      example:'Compare satellite images of Guangfu before and after Typhoon Ragasa.'
     },zh:{
-      name:'施工進度追蹤',title:'比對不同時期的工地影像',meta:'變遷圖、進度報告與差異清單',
-      about:'同一處工地，兩次拍攝之間有什麼變化？我們依施工區域標示影像差異，連結不同日期的原圖，方便核對進度與安排現場巡查。',
-      input:'至少兩期涵蓋相同區域且附日期的影像、工區範圍，若有施工排程可一併提供。',
-      output:'變遷圖、附日期的 PDF 進度摘要，以及待現場核對的 CSV 差異清單。',
-      review:'我們會標示光照、涵蓋範圍與套合位置造成的差異，再由工程團隊確認變化原因及完成數量。',
-      example:'花蓮光復影片以颱風前後的衛星影像示範如何比對植被變化。實際施工進度需搭配現場資料判讀。'
+      name:'影像變遷偵測',title:'兩次拍攝之間，哪裡變了？',meta:'現場影像比對與花蓮光復 3D 地圖',
+      about:'我們比對現場照片、空拍或衛星影像，標出有變化的位置，協助團隊安排現場查核。',
+      input:'同一地點不同日期的影像，以及想比對的範圍或項目。',
+      output:'附日期的影像對照與待查核清單。若影像有地理座標，也可提供 GIS 圖層與面積估算。',
+      review:'我們檢查影像套合、陰影與缺漏範圍，再由現場團隊確認變化原因。',
+      example:'比對樺加沙颱風前後的花蓮光復衛星影像。'
     }
   },
   {
