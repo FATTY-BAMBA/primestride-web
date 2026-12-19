@@ -81,8 +81,9 @@
   .detail[open],.movie[open] { animation:none; }
 }
 
-.examples { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.35rem; flex:none; }
-.examples .jump { display:inline-flex; align-items:center; gap:.4em; font-weight:600; font-size:clamp(.95rem,1.11vw,1.2rem); min-height:44px; color:var(--iris); }
+.examples { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.2rem; flex:0 0 auto; justify-content:flex-end; }
+.shortLabel { display:none; }
+.examples .jump { white-space:nowrap; display:inline-flex; align-items:center; gap:.4em; font-weight:600; font-size:clamp(.95rem,1.11vw,1.2rem); min-height:44px; color:var(--iris); }
 .examples .jump:hover { color:#2a148f; }
 .examples .jump:first-child { text-decoration:none; }
 .examples .jump:hover svg { transform:translateX(3px); }
@@ -92,7 +93,7 @@
   .examples { flex-direction:column; align-items:flex-end; }
 }
 @media(max-width:760px) {
-  .examples { gap:0 1rem; }
+  .examples { gap:0 1rem; justify-content:flex-start; }
   .examples .jump { font-size:.9rem; }
 }
 @media(max-height:520px) {
@@ -109,3 +110,10 @@
 .sample { display:block; width:100%; height:100%; transition:transform .65s; }
 .card:has(h3 a:hover) .sample { transform:scale(1.04); }
 @media(prefers-reduced-motion:reduce) { .sample {transition:none;} }
+
+@media(max-width:600px) {
+  .examples { justify-content:space-between; gap:0 .5rem; }
+  .examples .jump { font-size:clamp(.75rem,3.47vw,1rem); }
+  .examples .jump .longLabel,.examples .jump svg { display:none; }
+  .shortLabel { display:inline; }
+}

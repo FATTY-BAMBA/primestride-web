@@ -20,6 +20,8 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
   const names = filmTitles(locale);
   const cadPage = `/${locale}/services/aerial-imagery-to-cad`;
   const changePage = `/${locale}/services/change-detection`;
+  const inspectionPage = `/${locale}/services/infrastructure-inspection`;
+  const detailPages: Record<string, string> = { aerial: cadPage, site: changePage, bridge: inspectionPage };
 
   function playButton(key: Film) {
     return (
@@ -35,8 +37,9 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
       <div className={p.bar}>
         <h1 id="services-title" className={s.heading}>{zh ? "工程影像與圖資服務" : "Construction data services"}<span>{zh ? "。" : "."}</span></h1>
         <div className={s.examples}>
-          <Link href={changePage} className={s.jump}>{zh ? "光復 3D 互動地圖" : "Guangfu in 3D"}<StrideIcon name="next" /></Link>
-          <Link href={cadPage} className={s.jump}>{zh ? "洲美 CAD 互動範例" : "Zhoumei CAD demo"}<StrideIcon name="next" /></Link>
+          <Link href={changePage} className={s.jump}><span className={s.longLabel}>{zh ? "光復 3D 互動地圖" : "Guangfu in 3D"}</span><span className={s.shortLabel}>{zh ? "光復 3D" : "Guangfu 3D"}</span><StrideIcon name="next" /></Link>
+          <Link href={inspectionPage} className={s.jump}><span className={s.longLabel}>{zh ? "橋梁照片複核" : "Bridge photo review"}</span><span className={s.shortLabel}>{zh ? "橋梁複核" : "Bridge review"}</span><StrideIcon name="next" /></Link>
+          <Link href={cadPage} className={s.jump}><span className={s.longLabel}>{zh ? "洲美 CAD 互動範例" : "Zhoumei CAD demo"}</span><span className={s.shortLabel}>{zh ? "洲美 CAD" : "Zhoumei CAD"}</span><StrideIcon name="next" /></Link>
         </div>
       </div>
       <div className={p.cards}>
@@ -64,8 +67,8 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
               <div className={p.cardTitle}>
                 <span>{text.name}</span>
                 <h3>
-                  {service.id === "site" || service.id === "aerial" ? (
-                    <Link href={service.id === "aerial" ? cadPage : changePage}><span>{text.title}</span><StrideIcon name="next" /></Link>
+                  {detailPages[service.id] ? (
+                    <Link href={detailPages[service.id]}><span>{text.title}</span><StrideIcon name="next" /></Link>
                   ) : (
                     <button type="button" aria-haspopup="dialog" onClick={() => setSelected(service)}>
                       <span>{text.title}</span>

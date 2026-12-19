@@ -29,17 +29,17 @@ export const services: ConstructionService[] = [
   {
     id:'bridge',
     en:{
-      name:'AI-assisted bridge inspection',title:'Map damage by component',meta:'Annotated photos, DXF and CSV',
+      name:'AI-assisted infrastructure inspection',title:'Turn inspection photos into actionable records',meta:'Review bridge photos and export a CSV register',
       about:'A single patch of exposed steel can appear in several photos. We group the views by bridge component, outline visible damage and link each observation to the original images.',
-      input:'Inspection photos, a component list and reference drawings. Include camera positions or known reference points for a mapped overlay.',
-      output:'Marked photographs, a CSV inspection register and a DXF overlay where photo locations can be verified.',
+      input:'Inspection photos, component IDs and a sample of your inspection form. Include reference drawings if available.',
+      output:'Annotated photos and a CSV register linking each observation to its photo, component, review decision and notes.',
       review:'We flag suspected cracks, spalling and corrosion for review. Your inspector confirms the location, measurements and condition rating.',
       example:'A useful record links a pier ID, the suspected defect and all supporting photo numbers. Repeated views stay together.'
     },zh:{
-      name:'AI 橋梁檢測輔助',title:'依構件標示劣化位置',meta:'標註照片、DXF 圖層與 CSV 清冊',
+      name:'AI 輔助基礎設施檢測',title:'將檢測照片整理成可追蹤的紀錄',meta:'逐張檢視橋梁照片，匯出 CSV 檢測清冊',
       about:'同一處鋼筋外露，可能出現在好幾張照片裡。我們依橋梁構件整理不同角度的照片，標示可見異狀，讓每筆紀錄都能回查原圖。',
-      input:'現場照片、構件清單與參考圖說。如需套繪，請一併提供相機位置或已知控制點。',
-      output:'異狀標註照片與 CSV 檢測清冊。位置可核對的項目，另提供 DXF 套繪圖層。',
+      input:'現場照片、構件編號和常用的檢測表範例。若有參考圖說，也請一併提供。',
+      output:'標註照片與 CSV 檢測清冊，每筆紀錄都能對照原圖、構件、複核結果與備註。',
       review:'我們標出疑似裂縫、剝落與鏽蝕處，由檢測人員確認位置、尺寸與劣化評等。',
       example:'以橋墩編號串起疑似異狀和多張佐證照片，讓覆核人員一次查看所有角度。'
     }
