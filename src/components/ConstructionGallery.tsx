@@ -21,7 +21,7 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
   const cadPage = `/${locale}/services/aerial-imagery-to-cad`;
   const changePage = `/${locale}/services/change-detection`;
   const inspectionPage = `/${locale}/services/infrastructure-inspection`;
-  const detailPages: Record<string, string> = { aerial: cadPage, site: changePage, bridge: inspectionPage };
+  const detailPages: Record<string, string> = { aerial: cadPage, site: changePage, bridge: inspectionPage, lidar: `/${locale}/services/lidar-processing` };
 
   function playButton(key: Film) {
     return (

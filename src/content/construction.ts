@@ -47,14 +47,14 @@ export const services: ConstructionService[] = [
   {
     id:'lidar',
     en:{
-      name:'LiDAR processing',title:'Draw sections from scans',meta:'Classified points and terrain models',
+      name:'LiDAR processing',title:'Draw sections from scans',meta:'Explore a 3D hillside and download a CAD section',
       about:'Separate the ground from buildings and vegetation, then cut sections at the locations your design team needs. We keep gaps in coverage visible so you know where another scan may be needed.',
       input:'Registered LAS, LAZ or E57 scans, coordinate and elevation references, and section lines or station intervals.',
       output:'Classified point clouds, CAD cross-sections and terrain surfaces. We can agree on a LandXML or raster terrain file before the trial.',
       review:'We check alignment against supplied control points and report coverage gaps. A surveyor should confirm accuracy for the intended use.',
       example:'For a road corridor, request a section at each agreed station with the ground profile and obstructions on separate layers.'
     },zh:{
-      name:'LiDAR 光達點雲處理',title:'從點雲擷取工程斷面',meta:'分類點雲、斷面圖與地形模型',
+      name:'LiDAR 光達點雲處理',title:'從點雲擷取工程斷面',meta:'旋轉 3D 地形，選取斷面並下載 CAD 圖檔',
       about:'先區分地面、建物與植被，再依設計團隊指定的位置擷取斷面。缺少掃描資料的區域會清楚標示，方便安排補測。',
       input:'已完成套合的 LAS、LAZ 或 E57 點雲、坐標與高程基準，以及斷面位置或里程間距。',
       output:'分類點雲、CAD 橫斷面圖與地形模型。試作前可約定 LandXML 或網格地形檔格式。',
