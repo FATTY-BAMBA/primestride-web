@@ -101,19 +101,19 @@ export const services: ConstructionService[] = [
   {
     id:'annotation',
     en:{
-      name:'AI data annotation',title:'Build a training dataset',meta:'Reviewed masks, polygons and labels',
+      name:'AI data annotation',title:'Turn site photos into training data',meta:'Review machine labels and download COCO and YOLO files',
       about:'Turn a folder of engineering images into consistent examples for model training. We agree on class definitions with your team, generate initial labels and review ambiguous cases together.',
       input:'Approved images, video frames or point clouds, a class list, and examples of what to include and exclude.',
       output:'Reviewed masks, polygons or bounding boxes, an annotation guide and a quality summary. Choose a format such as COCO JSON or YOLO for images, or classified LAS for points.',
       review:'We check ambiguous labels and keep overlapping views of the same asset in one dataset split to avoid misleading test scores.',
-      example:'For equipment detection, start by agreeing whether to tag an excavator when only its boom is visible.'
+      example:'When tracing an excavator, include its bucket and leave out the soil it drops.'
     },zh:{
-      name:'AI 資料標註',title:'建立工程影像訓練資料集',meta:'人工複核的遮罩、多邊形與標籤',
+      name:'AI 資料標註',title:'讓工地照片成為 AI 訓練資料',meta:'複核施工機具標註，下載 COCO 和 YOLO 範例檔',
       about:'把分散的工程影像整理成標準一致的訓練資料。我們和團隊定義類別，先由模型初步標註，再由人員複核容易混淆的案例。',
       input:'經授權的影像、影片畫格或點雲，搭配類別清單與應納入、排除的範例。',
       output:'複核後的遮罩、多邊形或邊界框、標註規則與品質摘要。影像可選 COCO JSON 或 YOLO，點雲可交付分類 LAS 檔。',
       review:'逐一核對有疑義的標籤，並將同一構件的相似照片放在同一組，避免訓練資料和測試資料重複。',
-      example:'例如辨識施工機具時，先約定照片中只看得到挖土機手臂時，是否也要標註。'
+      example:'標註挖土機時要包含鏟斗，排除正在落下的土石。'
     }
   }
 ];
