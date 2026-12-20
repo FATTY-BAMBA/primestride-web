@@ -47,19 +47,19 @@ export const services: ConstructionService[] = [
   {
     id:'lidar',
     en:{
-      name:'LiDAR processing',title:'Draw sections from scans',meta:'Explore a 3D hillside and download a CAD section',
-      about:'Separate the ground from buildings and vegetation, then cut sections at the locations your design team needs. We keep gaps in coverage visible so you know where another scan may be needed.',
-      input:'Registered LAS, LAZ or E57 scans, coordinate and elevation references, and section lines or station intervals.',
-      output:'Classified point clouds, CAD cross-sections and terrain surfaces. We can agree on a LandXML or raster terrain file before the trial.',
-      review:'We check alignment against supplied control points and report coverage gaps. A surveyor should confirm accuracy for the intended use.',
-      example:'For a road corridor, request a section at each agreed station with the ground profile and obstructions on separate layers.'
+      name:'LiDAR monitoring & terrain analysis',title:'Track changes along a slope',meta:'Compare two surveys in Hualien and export a CAD section',
+      about:'Compare repeat LiDAR surveys along roads, riverbanks and earthworks. We map where ground elevations changed so your team can plan the next site visit.',
+      input:'Two surveys of the same area, their dates, coordinate and height references, and any survey control or route lines. We work with LAS, LAZ, E57 and terrain grids.',
+      output:'An elevation change map, areas to review and cross-sections in DXF and CSV. We can also supply classified points, GeoTIFF terrain models and volume estimates where survey quality allows.',
+      review:'We check coverage, reference systems and alignment against available control points. A surveyor should verify accuracy before design or quantity decisions.',
+      example:'For a mountain road, compare profiles at the same stations and give the field crew a shortlist of slopes to inspect.'
     },zh:{
-      name:'LiDAR 光達點雲處理',title:'從點雲擷取工程斷面',meta:'旋轉 3D 地形，選取斷面並下載 CAD 圖檔',
-      about:'先區分地面、建物與植被，再依設計團隊指定的位置擷取斷面。缺少掃描資料的區域會清楚標示，方便安排補測。',
-      input:'已完成套合的 LAS、LAZ 或 E57 點雲、坐標與高程基準，以及斷面位置或里程間距。',
-      output:'分類點雲、CAD 橫斷面圖與地形模型。試作前可約定 LandXML 或網格地形檔格式。',
-      review:'依控制點檢查套合結果，標示掃描死角。使用前請測量人員確認成果是否符合精度需求。',
-      example:'例如沿道路每隔指定里程擷取橫斷面，把地面線與障礙物分別放在不同圖層。'
+      name:'光達監測與地形分析',title:'追蹤邊坡高程變化',meta:'比對花蓮兩期光達資料，匯出 CAD 斷面圖',
+      about:'比對道路沿線、河岸與工地的多期光達資料，標出地面高程變化，協助工程團隊安排現勘。',
+      input:'同一地區兩期的光達資料、測量日期、平面坐標與高程基準。如有控制點或路線圖，也請一併提供。可使用 LAS、LAZ、E57 點雲或網格地形模型。',
+      output:'高程差異圖、建議複查位置、DXF 斷面圖與 CSV 高程表。可另提供分類點雲、GeoTIFF 地形模型，並依測量精度評估是否適合估算土方量。',
+      review:'檢查資料涵蓋範圍與坐標基準，依現有控制點查核套合情形。用於設計或計量前，須由測量人員確認精度。',
+      example:'以山區道路為例，沿相同里程比對歷次斷面，列出建議優先現勘的邊坡。'
     }
   },
   {

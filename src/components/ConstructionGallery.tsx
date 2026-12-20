@@ -62,7 +62,7 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
                       </g>
                     ))}
                   </svg>
-                ) : <Image src={`/construction/${service.id}.webp`} alt="" unoptimized fill priority={index === 0} />}
+                ) : <Image src={service.id === "lidar" ? "/construction/lidar/hualien.webp" : `/construction/${service.id}.webp`} alt="" unoptimized fill priority={index === 0} />}
               </div>
               <div className={p.cardTitle}>
                 <span>{text.name}</span>

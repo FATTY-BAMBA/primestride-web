@@ -1,18 +1,18 @@
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n";
-import LidarViewer from "@/components/LidarViewer";
+import LidarMonitoring from "@/components/LidarMonitoring";
 import p from "@/components/Portfolio.module.css";
 
 type Props = { params: { locale: string } };
 
 export function generateMetadata({ params: { locale } }: Props) {
   const zh = locale === "zh";
-  const title = zh ? "LiDAR 光達點雲處理｜3D 地形與 CAD 斷面 · 首越人工智慧" : "LiDAR processing · Terrain and CAD sections · PrimeStride AI";
+  const title = zh ? "光達監測與地形分析｜花蓮邊坡 3D 比對 · 首越人工智慧" : "LiDAR monitoring & terrain analysis · PrimeStride AI";
   const description = zh
-    ? "以舊金山雙峰附近的光達資料為例，檢視地面點、選取斷面，下載 DXF、CSV、LAZ 與 GeoTIFF 地形模型。"
-    : "Explore LiDAR on a San Francisco hillside, isolate ground returns and select an elevation profile. Download the section in DXF or CSV and the terrain in GeoTIFF.";
+    ? "比較花蓮樂樂溪流域兩期光達地形，查看高程差，匯出 CAD 斷面圖與 CSV，協助安排道路邊坡與河岸現勘。"
+    : "Compare two LiDAR terrain models in Hualien, locate elevation changes and export CAD profiles to plan roadside slope and riverbank inspections.";
   const path = "/services/lidar-processing";
-  const images = ["/construction/lidar.webp"];
+  const images = ["/construction/lidar/hualien.webp"];
   return {
     title, description,
     alternates: { canonical: `/${locale}${path}`, languages: { en: "/en" + path, "zh-Hant": "/zh" + path } },
@@ -25,7 +25,7 @@ export default function LidarService({ params: { locale } }: Props) {
   if (!isLocale(locale)) notFound();
   return (
     <main className={p.portfolio} lang={locale === "zh" ? "zh-Hant" : "en"}>
-      <LidarViewer locale={locale} />
+      <LidarMonitoring locale={locale} />
     </main>
   );
 }

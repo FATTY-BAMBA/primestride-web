@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Locale } from "@/i18n";
-import { services } from "@/content/construction";
 import grid from "@/content/twinPeaks.json";
 import { drawSection, makeScene, type Layer } from "./lidarScene";
 import { sectionCsv, sectionDxf } from "./lidarExports";
@@ -31,7 +29,6 @@ function save(text:string,name:string,mime:string) {
 
 export default function LidarViewer({locale}:{locale:Locale}){
   const zh=locale==="zh";
-  const service=services.find(t=>t.id==="lidar")![locale];
   const [row,setRow]=useState(48);
   const [focus,setFocus]=useState<number|null>(null);
   const [layer,setLayer]=useState<Layer>("points");
@@ -86,16 +83,12 @@ export default function LidarViewer({locale}:{locale:Locale}){
   let line="";
   profile.forEach((z,i)=>{if(z!==null)line+=(i&&profile[i-1]!==null?"L":"M")+chartX(i).toFixed(2)+" "+chartY(z).toFixed(2);});
   const current=focus===null?null:profile[focus];
-  return <div className={s.page}><div className={p.width}>
-    <nav className={s.crumbs} aria-label={zh?"頁面導覽":"Breadcrumb"}>
-      <Link href={"/"+locale+"/services"}><StrideIcon name="previous"/>{zh?"工程服務":"Services"}</Link>
-      <span aria-hidden="true">/</span><span aria-current="page">{service.name}</span>
-    </nav>
-    <section className={s.hero+" "+v.hero} aria-labelledby="lidar-title" id="demo">
+  return <>
+    <section className={s.hero+" "+v.hero} aria-labelledby="twin-title">
       <div className={s.intro}>
-        <h1 id="lidar-title">{zh?"這段山坡的高差有多大":"How much does the elevation change"}<span>{zh?"？":"?"}</span></h1>
-        <p>{zh?"從舊金山雙峰附近的光達點雲篩出地面點。移動斷面線，查看高程變化，並下載可編輯的 CAD 斷面圖。":
-          "Isolate the ground points in a San Francisco hillside scan. Move the section line to see how the terrain changes, then take the profile into CAD."}</p>
+        <h3 id="twin-title" className={v.twinTitle}>{zh?"從點雲擷取地面斷面":"From point cloud to CAD"}</h3>
+        <p>{zh?"從舊金山雙峰的光達點雲篩出地面點。移動斷面線，查看同一次測量中不同位置的高差，下載 CAD 斷面圖。":
+          "Isolate ground points from one Twin Peaks scan. Move the line to see how elevation varies across the hillside and download the section for CAD."}</p>
         <div className={v.result} role="status">
           <strong>{format(high-low)} <span>m</span></strong>
           <span>{zh?"此斷面已知地面點的高差":"Elevation range along this section"}</span>
@@ -199,15 +192,7 @@ export default function LidarViewer({locale}:{locale:Locale}){
         <div><dt>{zh?"限制":"Limits"}</dt><dd>{zh?"資料已抽稀，空格僅表示此範例沒有地面點。工程使用前，請由測量人員依控制點確認精度。":"An empty cell indicates a gap in this sample. The full survey may contain additional returns. A surveyor should check accuracy against project control before design use."}</dd></div>
         </dl>
       </details>
-      <details><summary>{zh?"需要提供哪些資料？可以拿到什麼？":"What do you send and what do you get back?"}<StrideIcon name="chevron"/></summary>
-        <dl>{([[zh?"你提供":"You provide",service.input],[zh?"我們交付":"We deliver",service.output],[zh?"品質檢查":"Quality checks",service.review]]).map(([label,copy])=><div key={label}><dt>{label}</dt><dd>{copy}</dd></div>)}</dl>
-      </details>
     </div>
-    <section className={s.contact}>
-      <div><h2>{zh?"有道路或邊坡點雲嗎？":"Have a road or slope scan?"}</h2>
-      <p>{zh?"帶一小段點雲、坐標與高程基準及需要的斷面位置，我們可以一起確認圖層與交付格式。":"Bring a sample scan, its coordinate and height references, and your proposed section lines. We’ll check coverage and agree on the CAD layers with you."}</p></div>
-      <Link className={p.primary} href={"/"+locale+"/contact?p=construction"}>{zh?"預約示範":"Book a demo"}<StrideIcon name="next"/></Link>
-    </section>
     <div className={v.credit}>USGS 3DEP · San Francisco, 2023 · CA_SanFrancisco_1_B23 · {zh?"範例處理":"Processed by"} PrimeStride AI</div>
-  </div></div>;
+  </>;
 }
