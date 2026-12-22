@@ -23,6 +23,10 @@ export default function Nav({ locale, dict }: { locale: Locale; dict: Dictionary
   const booking = `${base}/contact` + (services ? "?p=construction" :
     pathname.endsWith("/stridebrain") ? "?p=stridebrain" :
     pathname.includes("/products/") ? "?p=" + pathname.split("/").pop() : "");
+  const onContact = pathname === `${base}/contact`;
+  const action = services ? (zh ? "討論專案" : "Project inquiry") :
+    onContact ? (zh ? "聯絡我們" : "Contact us") : null;
+  const destination = onContact ? "#project-inquiry" : booking;
   const close = () => { setMenu(false); setProducts(false); };
 
   useEffect(close, [pathname]);
@@ -100,12 +104,12 @@ export default function Nav({ locale, dict }: { locale: Locale; dict: Dictionary
             aria-current={pathname === `${base}/about` ? "page" : undefined}>
             {zh ? "關於首越" : "About"}
           </Link>
-          <Link href={booking} className={s.smallContact} onClick={close}>{dict.nav.contact}</Link>
+          <Link href={destination} className={s.smallContact} onClick={close}>{action ?? dict.nav.contact}</Link>
         </nav>
         <div className={s.actions}>
           <LangToggle locale={locale} onChange={close} />
-          <Link className={s.demo} onClick={close} href={booking}>
-            {zh ? "預約示範" : "Book a demo"} <StrideIcon name="diagonal" />
+          <Link className={s.demo} onClick={close} href={destination}>
+            {action ?? (zh ? "預約示範" : "Book a demo")} <StrideIcon name="diagonal" />
           </Link>
         </div>
       </div>

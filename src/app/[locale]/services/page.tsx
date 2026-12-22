@@ -7,10 +7,10 @@ type Props = { params: { locale: string } };
 
 export function generateMetadata({ params: { locale } }: Props) {
   const zh = locale === "zh";
-  const title = zh ? "工程影像與圖資服務 · 首越人工智慧" : "Construction data services · PrimeStride AI";
+  const title = zh ? "工程影像處理、CAD 製圖與檢測紀錄 · 首越人工智慧" : "Survey data processing, CAD & inspection records · PrimeStride AI";
   const description = zh
-    ? "將空拍影像、橋隧檢測照片與光達點雲整理成工程圖檔、數量表與檢測紀錄。試用橋梁照片複核、洲美球場 CAD 下載與花蓮光復 3D 變遷地圖。"
-    : "Turn aerial imagery, bridge and tunnel photos and LiDAR scans into editable drawings, quantities and inspection records. Review bridge photos, download CAD outlines for Zhoumei and explore changes in Guangfu in 3D.";
+    ? "提供影像與點雲，首越依您的格式製作 CAD 圖檔、數量表與橋隧檢測清冊。查看臺灣案例，下載洲美球場 DXF，或預約專案討論。"
+    : "Turn existing imagery and LiDAR scans into CAD drawings, quantities and inspection records in your format. Download a sample DXF or discuss a project.";
   return {
     title, description,
     alternates: { canonical: `/${locale}/services`, languages: { en: "/en/services", "zh-Hant": "/zh/services" } },

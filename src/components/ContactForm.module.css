@@ -1,0 +1,54 @@
+.card {
+  scroll-margin-top: clamp(90px, 7vw, 115px);
+  container-type: inline-size;
+}
+
+.card .project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 18px;
+}
+
+.card .project label {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.project :is(select, input) {
+  min-height: 44px;
+  font-weight: 400;
+}
+
+.project input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.project .privacy {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.card .project button {
+  margin-top: 0;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+@container (min-width: 390px) {
+  .card .project {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  .project > * { grid-column: 1 / -1; }
+  .project > :nth-child(-n+2) { grid-column: auto; }
+}
+
+@container (min-width: 500px) {
+  .project > :nth-child(-n+4) { grid-column: auto; }
+}
+
+.project label input, .project label select { font-weight: 400; }
+@media (max-width: 480px) {
+  .card .project input::placeholder { font-size: .88rem; }
+}

@@ -9,7 +9,12 @@ export function generateStaticParams() {
 }
 
 export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
-  return { title: locale === "zh" ? "預約示範 · 首越人工智慧" : "Book a demo · PrimeStride AI" };
+  return {
+    title: locale === "zh" ? "聯絡首越人工智慧" : "Contact PrimeStride AI",
+    description: locale === "zh"
+      ? "預約工程專案討論或產品示範，和首越團隊確認需求與下一步。"
+      : "Discuss an engineering project or request a product walkthrough with the PrimeStride AI team.",
+  };
 }
 
 /* ── SETUP ──────────────────────────────────────────────────────────────
@@ -101,37 +106,69 @@ const content = {
   },
 };
 
+const project = {
+  en: {
+    eyebrow: "Construction data services",
+    title: "What do you need to deliver?",
+    lead: "Tell us what data you have, what files you need and when they’re due. We’ll use a free 15-minute call to plan a small test with your team.",
+    expect: [
+      "Choose one site, section or set of photos",
+      "Match your drawing or report format",
+      "Agree on how you’ll check the result",
+    ],
+    formTitle: "Tell us about your project",
+    company: "Company (optional)",
+    interest: "Service",
+    data: "What data do you have?",
+    dataHint: "Two road LiDAR surveys",
+    output: "What files do you need?",
+    outputHint: "CAD sections and a CSV",
+    deadline: "Target date (optional)",
+    deadlineHint: "In three weeks",
+    privacy: "A short description is enough. Leave out confidential details. You can show a redacted sample on the call.",
+    submit: "Request a 15-minute project call",
+    successBody: "We’ll reply within one business day to arrange a 15-minute project call.",
+  },
+  zh: {
+    eyebrow: "工程影像與圖資服務",
+    title: "這次專案要交付什麼成果？",
+    lead: "請簡述現有資料、所需圖檔或報表，以及預計交件日期。我們提供 15 分鐘的免費線上討論，和您一起規劃小範圍試作。",
+    expect: [
+      "挑選一個工區、一條斷面或一批照片試作",
+      "確認貴團隊慣用的圖層規範或報表格式",
+      "討論成果的核對方式與驗收標準",
+    ],
+    formTitle: "請簡述專案需求",
+    company: "公司或單位（選填）",
+    interest: "服務項目",
+    data: "目前有哪些資料？",
+    dataHint: "例如，兩期道路光達點雲",
+    output: "希望收到哪些檔案？",
+    outputHint: "例如，斷面圖與 CSV 高程表",
+    deadline: "預計交件日（選填）",
+    deadlineHint: "例如，三週後",
+    privacy: "請簡述需求即可，避免填寫機密資訊。討論時可出示已遮蔽敏感內容的範例。",
+    submit: "預約 15 分鐘專案討論",
+    successBody: "我們會在一個工作天內回覆，與您安排 15 分鐘的專案討論。",
+  },
+};
+
 export default function ContactPage({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale as Locale;
-  const t = content[locale];
 
   return (
     <main className="contact-page" lang={locale === "zh" ? "zh-Hant" : "en"}>
       <section className="block">
-        <div className="wrap contact-grid">
-          <div className="contact-info">
-            <span className="eyebrow">{t.eyebrow}</span>
-            <h1>{t.title}</h1>
-            <p className="lead">{t.lead}</p>
-            <ul className="expect">
-              {t.expect.map((x, i) => (
-                <li key={i}>{x}</li>
-              ))}
-            </ul>
-            <div className="alt-contact">
-              <span className="alt-label">{t.altLabel}</span>
-              <a href="mailto:hello@primestrideai.com" className="alt-btn">✉&nbsp; hello@primestrideai.com</a>
-              <a href={LINE_URL} className="alt-btn line" target="_blank" rel="noreferrer">{t.lineLabel}</a>
-            </div>
+        <Suspense fallback={
+          <div className="wrap">
+            <h1>{content[locale].eyebrow}</h1>
+            <a href="mailto:hello@primestrideai.com">hello@primestrideai.com</a>
           </div>
-          <div className="contact-card">
-            <h2>{t.formTitle}</h2>
-            <Suspense fallback={null}>
-              <ContactForm endpoint={FORMSPREE_ENDPOINT} labels={t.labels} interestOptions={t.interestOptions} />
-            </Suspense>
-          </div>
-        </div>
+        }>
+          <ContactForm endpoint={FORMSPREE_ENDPOINT} lineUrl={LINE_URL}
+            content={content[locale]} project={project[locale]} />
+        </Suspense>
       </section>
     </main>
   );
