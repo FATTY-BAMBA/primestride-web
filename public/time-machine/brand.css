@@ -1,0 +1,69 @@
+@font-face{font-family:StrideSans;src:url(/fonts/Inter-400Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:StrideSans;src:url(/fonts/Inter-700Bold.woff) format("woff");font-weight:600 900;font-display:swap}
+:root{--iris:#3e21ed;--ink:#0b0b11;--rule:#e3e6eb;--muted:#4d4e5d;--tint:#eeebff;font-family:StrideSans,system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+header,.pTop,.pDock{background:white;color:var(--ink);border-color:var(--rule);--mint:var(--iris)}
+.psLogo,.psMark{display:inline-flex;align-items:center;flex:none}
+.psLogo{gap:.55em;font-weight:700;color:var(--ink);font-size:20px;letter-spacing:-.045em;white-space:nowrap;text-decoration:none;min-height:44px}
+.psMark{transform:skewX(-15deg);height:1.18em;gap:.092em;align-items:end;margin:0 .14em}
+.psMark i{height:100%;width:.36em;background:var(--iris)}
+.psMark i:first-child{height:45%;opacity:.49}
+.psMark i:nth-child(2){height:72%;opacity:.74}
+header .brand,.pTop strong{font-size:16px;font-weight:700;letter-spacing:0;padding-left:18px;border-left:1px solid var(--rule)}
+header .by{color:var(--muted);padding:0}
+header .primary,#pEnter.ps-home,#pStart,#pTour,#quiz .primary,#quiz #choices button{background:var(--iris);color:white;border-radius:7px;border:0}
+#quiz #pEnter{font-size:14px;min-height:44px;pointer-events:auto}
+header button{color:var(--ink)}
+#professional,#method,#pZoom{color-scheme:light;background:#fff;color:var(--ink);--mint:var(--iris);--line:var(--rule)}
+#professional{width:100%;max-width:none;max-height:100vh;max-height:100dvh;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;--g:clamp(14px,3vw,42px);scroll-padding-top:80px}
+#professional .pTop,#professional .pDock{background:#fff;padding-inline:max(var(--g),calc((100% - 1152px)/2));gap:18px}
+.pTop{min-height:70px;justify-content:start}
+.pTop em{border:0;border-radius:5px;font-style:normal;font-size:13px;padding:5px 9px;background:var(--tint);color:var(--iris);margin-left:10px}
+#pClose,#pMethod{font-size:14px;border-radius:7px;min-height:44px;padding:0 14px;flex:none;border:1px solid var(--rule);color:var(--iris);background:#fff;width:auto;margin-left:auto}
+.pBody{max-width:calc(1152px + var(--g)*2);margin:auto;padding:32px var(--g) 10px}
+#professional h2{font-size:clamp(25px,3.8vw,44px);letter-spacing:-.04em;margin:6px 0 8px}
+#professional h2 span{color:var(--iris)}
+#professional small{font-size:13px;font-weight:700}
+.pLead{color:var(--muted);line-height:1.6;font-size:16px}
+.pGrid{margin-top:20px;padding-top:10px;gap:clamp(16px,3vw,42px)}
+.pBar{margin-bottom:6px}
+.pBar strong{font-size:18px}
+#pLegend,.pMeta,.pCoords span,.pScale,.pMetrics div,#professional .pNote p,.pHead,#method p,#pZoom p{color:var(--muted)}
+#professional .pMeta{line-height:1.6}
+.pMetrics,.pHead{background:#f5f5fa;border-radius:6px}
+.pMetrics b{color:var(--ink)}
+.pNote{border-left:3px solid var(--iris);padding:7px 12px;background:#f8f7ff}
+#pSwitch button,#pYears button,#pRows button{color:var(--ink);border-color:var(--rule)}
+#pSwitch button,#pYears button,.pDock a{border-radius:7px}
+#pSwitch [aria-pressed=true],#pYears [aria-pressed=true],#pRows button:is(:hover,[aria-pressed=true]){background:var(--tint);color:var(--iris);border-color:var(--iris)}
+#pRows button{font-variant-numeric:tabular-nums}
+#pRows button span:nth-child(2):after{height:2px}
+.pDock a{color:var(--iris);border-color:#c9c3fa}
+.pDock #pReport{background:var(--iris);color:white}
+#pManual{background:#fff;color:var(--ink)}
+#professional :focus-visible{outline:3px solid #836fff}
+#professional .psLogo{color:var(--ink)}
+#professional button:hover:not(#pMap button),.pDock a:hover{filter:brightness(.86)}
+@media(max-width:900px){header .psLogo span{display:none}header .brand{padding:0;border:0}}
+@media(max-width:820px){
+ .pBody{padding-top:18px}
+ #professional .pTop{min-height:62px;gap:10px}
+ .pTop strong{font-size:0;border:0;padding:0}
+ .pTop em{margin:0;font-size:12px}
+ .psLogo{font-size:17px}
+ .pGrid{margin-top:14px;padding-top:5px}
+ #pClose,#pMethod{padding:0 10px;font-size:13px}
+ .pLead{font-size:14px}
+ #professional .pDock{gap:6px}
+ #professional .pBar strong{font-size:16px}
+ #pResults{scroll-margin-top:0}
+ #quiz #pEnter{top:12px}
+ .guessing header .psLogo span{display:block}
+ .guessing header .brand{padding-left:8px;border-left:1px solid var(--rule);font-size:14px}
+}
+@media(max-width:385px){.psLogo{font-size:15px}.pTop em{padding:5px}#professional .pTop{gap:6px}#professional h2{font-size:22px}#professional .pBar strong{font-size:14px}.guessing header .brand{display:none}}
+header #help{color:var(--muted)}
+header #exitGame{color:var(--iris);background:var(--tint);border-radius:7px;padding:0 12px}
+header #make{background:var(--iris);color:white;border-radius:7px}
+header #add{border-color:var(--rule)}
+#professional .pTop .psLogo:focus:not(:focus-visible){outline:0}
+#professional #pTitle:focus{outline:0}

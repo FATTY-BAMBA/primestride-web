@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>台灣時光機 · 新店 | PrimeStride AI</title><link rel="stylesheet" href="/time-machine/style.css?v=ps24"><meta name="theme-color" content="#ffffff"><meta name="description" content="猜猜看，這是新店的哪裡？拉開新舊航照，做一支自己的時光短片。"><link rel="stylesheet" href="/time-machine/pro.css?v=ps24"><link rel="stylesheet" href="/time-machine/brand.css"><link rel="canonical" href="https://www.primestrideai.com/zh/time-machine"></head>
+<body>
+<header><a class="psLogo" href="/zh" aria-label="PrimeStride AI 首頁"><i class="psMark" aria-hidden="true"><i></i><i></i><i></i></i><span>PrimeStride AI</span></a><div class="brand">台灣時光機</div><span class="by">黑牛看台灣</span><div class="spacer"></div><button id="exitGame" hidden>回到地圖</button>
+<button id="help" aria-label="使用說明" data-i="help"></button><button id="add" data-i="photos" aria-label="用自己的照片"><span>用自己的照片</span></button><button id="sendView" disabled data-i="share" aria-label="分享這個位置或出題"><span>分享</span></button><button class="primary" id="make" data-i="film" disabled>製作短片</button></header>
+<main id="main">
+<div id="view"><canvas id="map" aria-label="新店前後影像，可拖曳平移"></canvas><div id="pins"></div>
+<div id="split" role="slider" tabindex="0" aria-label="前後影像分界" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div data-i="split"></div></div></div>
+<div id="years"><label><select id="ya" aria-label="較早年份"></select></label><label><select id="yb" aria-label="較晚年份"></select></label></div>
+<div id="actions"><button data-i="pin" id="tags" title="地標" aria-label="顯示地標" aria-pressed="true"></button><button data-i="plus" id="plus" aria-label="放大"></button><button data-i="minus" id="minus" aria-label="縮小"></button><button data-i="target" id="reset" aria-label="重設視角"></button></div>
+<button id="hot" disabled aria-label="播放 AI 變遷熱點"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3"/><path d="M12 5q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7Z" fill="currentColor" stroke="none"/></svg>AI 變遷熱點</button>
+<button id="pStart" hidden>專業模式</button><div id="tip">左右拖曳，穿越時光</div>
+<section class="lower">
+<div class="meta"><div id="region"><i data-i="pin"></i><span id="local">新北市・新店區</span></div><h1 id="title">央北重劃區</h1></div>
+<nav><button id="play" aria-label="自動播放" data-i="play"></button><div id="scenes"></div></nav>
+</section>
+<footer><button id="invite" data-i="quiz" hidden>猜猜看</button><div class="maker"><b>黑牛看台灣　×　</b><a class="ps-home" href="https://www.primestrideai.com/zh" target="_blank" rel="noopener" aria-label="前往 PrimeStride AI 首頁（另開分頁）">PrimeStride AI 官網 <b aria-hidden="true">↗</b></a></div><button id="source">圖資 © 內政部國土測繪中心</button></footer>
+<section id="quiz" hidden aria-labelledby="question">
+ <div id="stamp"></div><a class="ps-home" id="pEnter" href="/zh/time-machine/pro">專業模式 ↗</a>
+ <div class="sight" aria-hidden="true"></div>
+ <div class="quizBody">
+  <h2 id="question" tabindex="-1">猜猜看，這是新店的哪裡？</h2>
+  <p id="clue">畫面正中央離哪個地標最近？</p>
+  <div id="choices"></div>
+  <button id="giveUp">直接看答案</button>
+  <div id="afterGuess" hidden><button id="again">再猜一題</button><button class="primary" id="myTurn">換我出題</button></div><div id="pChoices"><button id="seeAI" hidden>看 AI 變遷熱點</button><button id="pAfter">專業模式 ↗</button></div>
+ </div>
+ <small>圖資來源　內政部國土測繪中心</small>
+</section>
+<div id="loading">正在載入新店影像…</div>
+</main>
+<dialog id="explorer" aria-label="新店 AI 變遷熱點">
+ <canvas id="flight" aria-label="2014 與 2024 新店航照的變化區塊"></canvas>
+ <div class="sky"><div><b>AI 變遷熱點</b><span>新店 · 2014 — 2024</span></div>
+ <button id="pTour">專業模式</button><button id="methodBtn">怎麼算的？</button><button id="endFlight" aria-label="回到時光機" data-i="x"></button></div>
+ <div class="readout"><div id="measure"></div><h2 id="spotName" aria-live="polite"></h2><p id="spotStory"></p>
+ <div id="chapters" aria-label="選擇熱點"></div>
+ <div class="seek"><button id="replay" aria-label="播放或暫停"></button><span>2014</span><input type="range" min="0" max="1000" value="0" aria-label="拖曳比較兩個年份" id="sweep"><span>2024</span><button id="peek" aria-pressed="false">看 2016</button></div>
+ <div class="flightBtns"><button id="spotMap">在地圖查看</button><button id="spotLink" data-i="share">分享</button><button id="spotFilm" data-i="film" class="primary">製作短片</button></div>
+ <small>圖資 © 內政部國土測繪中心　·　<a class="ps-home" href="https://www.primestrideai.com/zh" target="_blank" rel="noopener" aria-label="前往 PrimeStride AI 首頁（另開分頁）">PrimeStride AI 官網 <b aria-hidden="true">↗</b></a></small></div>
+</dialog>
+<dialog id="professional" aria-labelledby="pTitle">
+ <div class="pTop"><a class="psLogo" href="/zh" aria-label="PrimeStride AI 首頁"><i class="psMark" aria-hidden="true"><i></i><i></i><i></i></i><span>PrimeStride AI</span></a><strong>台灣時光機 <em>專業模式</em></strong><button id="pClose">回到地圖</button></div>
+ <div class="pBody">
+  <div class="pIntro"><div><small>新店試區　/　2014 → 2024</small><h2 id="pTitle">這片地，先查哪裡<span>？</span></h2></div>
+  <button id="pMethod">分析方法</button></div><p class="pLead">Clay 比對了 156 格航照。點選熱圖或排名，查看同一地點的三期影像與查核建議。</p>
+  <div class="pGrid">
+   <section>
+    <div class="pBar"><strong id="pMapTitle">AI 變遷熱圖</strong><button id="pLayers" aria-pressed="true">隱藏熱圖</button></div>
+    <div id="pMap" role="group" aria-label="選取航照格網，數字為前七名"></div>
+    <div class="pScale"><i></i>500 公尺<span>每格寬約 139 公尺</span><b>↑ 北</b></div>
+    <div id="pLegend"></div>
+    <div class="pMeta">依差異排名分色 · 2024 航照底圖 · 點格子查看三期影像</div>
+   </section>
+   <section id="pResults">
+    <div class="pBar"><strong id="pSpot" aria-live="polite"></strong><button id="pCopy">複製這格連結</button></div>
+    <input id="pManual" aria-label="這格的連結" hidden readonly>
+    <div id="pPics"></div>
+    <div class="pMetrics"><div>原差異值<b id="pScore"></b></div><div>逐期校色<b id="pRank"></b></div><div>固定校色<b id="pAlt"></b></div></div>
+    <div class="pPlace">
+      <div class="pPlaceTitle"><b>取樣格中心</b><a id="pLocate" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a></div>
+      <div class="pCoords"><span>WGS84</span><b id="pLatLon"></b><span>TWD97</span><b id="pEN"></b></div>
+      <div class="pMeta">TM2 121° 分帶 · 單位為公尺。中心點供定位參考，未經現勘。</div>
+    </div>
+    <div class="pNote"><strong id="pBadge"></strong><p id="pNote"></p></div>
+    <div id="pSwitch"><button>公園旁 J07</button><button>河岸 F12</button></div>
+    <p class="pMeta">換一種校色，前七格相同，第一名卻換了。點上方兩處比較。黃框為取樣範圍，2016 年僅供目視。</p>
+   </section>
+  </div>
+  <div class="pBar"><h3>156 格差異排名</h3><button id="pOrder" aria-pressed="false">改依固定校色排序</button></div>
+  <div class="pRow pHead"><span>格號</span><span>原差異值</span><span>逐期校色</span><span>固定校色</span></div>
+  <div id="pRows" aria-label="完整排名"></div>
+  <div class="pPager"><button id="pPrev">上一頁</button><span id="pPage"></span><button id="pNext">下一頁</button></div>
+  <div class="pMeta">內政部國土測繪中心航照 · Clay v1.5 預先比對，排除遮蔽區及周邊 12 格。分數表示影像特徵差異，無法換算完工率。地名與查核建議為人工判讀。</div>
+  <div class="pFoot"><a href="https://www.primestrideai.com/zh" target="_blank" rel="noopener">PrimeStride AI 官網 ↗</a><a href="/time-machine/scores.json" target="_blank" rel="noopener">原始資料 ↗</a></div>
+ </div>
+ <div class="pDock"><a href="/time-machine/xindian-clay-review.pdf" id="pReport" download="Xindian-Clay-Review.pdf" target="_blank" rel="noopener" aria-label="下載工程查核範例 PDF">下載 PDF ↓</a><a id="pCSV" aria-label="下載 156 格中心坐標及排名 CSV" href="/time-machine/Xindian-Grid-156.csv" download="Xindian-Grid-156.csv" target="_blank" rel="noopener">156 格 CSV ↓</a><a id="pService" href="https://www.primestrideai.com/zh/services/change-detection" target="_blank" rel="noopener" aria-label="PrimeStride AI 影像變遷偵測服務">比對我的工區 ↗</a></div>
+</dialog>
+<dialog id="pZoom" aria-labelledby="pZoomTitle"><div class="pBar"><strong id="pZoomTitle"></strong><button class="x" aria-label="關閉放大圖" data-i="x"></button></div><canvas width="576" height="576"></canvas><div id="pYears"></div><div class="pMeta">黃框為取樣格 · 圖資 © 內政部國土測繪中心</div></dialog>
+<dialog id="method"><button class="x" data-i="x" aria-label="關閉"></button><h2>熱點怎麼算？</h2>
+<h3>新店試區 · 2014 與 2024</h3>
+<p>用內政部國土測繪中心的兩期 RGB 航照，依浮水印標示年份。將同一範圍分成 14 × 12 格，排除遮蔽區及周邊 12 格，剩下 156 格，每格 128 × 128 像素。</p>
+<h3>中心點怎麼定位？</h3><p>比對國土測繪中心 PHOTO2015、PHOTO2018、PHOTO2025 圖層的 18 張參考圖磚。依 GoogleMapsCompatible 第 17 層（左上圖磚欄 109778、列 56135）換算格心。向右為東、向下為南，每格寬約 139 公尺。</p><p>地圖連結標示取樣格中心。WGS84 為緯度、經度，CSV 以欄名區分經緯度。TWD97 / TM2 121°（EPSG:3826）為東距、北距。數字位數僅供重現，定位未經現場測量，無法據此確認地界或建物位置。</p><h3>Clay v1.5</h3>
+<p>先分別校正兩期影像的亮度與色彩，再用 Clay 擷取每格的影像特徵。比較兩期特徵的餘弦距離，越大代表看起來越不一樣。依序挑選中心相距至少三格的熱點，避免重複介紹同一帶。名次是原始格網排名。</p>
+<p>這是事先計算的影像差異，非全新店區排名。陰影、季節、水位和拍攝角度都會影響分數。框線表示取樣範圍，並非建物邊界。地名與說明依航照目視比對補充。</p>
+<h3>換一種校色方式，結果呢？</h3><p>改用固定的 LINZ 色彩參數再跑一次，前七格仍是同一組。公園旁從第 1 變第 2，央北東南側從第 6 變第 5，河岸則從第 7 變第 1。2016 航照只用來看過程，沒有參與排名。</p><details><summary>技術細節與資料</summary><p>採用 RGB 航照近似波長，原模型以每像素 1 公尺作近似輸入，格心與比例尺另依圖磚定位，時間與位置向量設為零。每期各色頻道標準化後，每格縮為 64 × 64（模型採 2 公尺近似尺度），對編碼器最後一層的 64 個空間向量取平均，再計算差異。</p><a href="/time-machine/scores.json" target="_blank" rel="noopener">查看 156 格分數</a>　<a href="https://huggingface.co/made-with-clay/Clay" target="_blank" rel="noopener">模型來源</a></details></dialog>
+<dialog id="sharePanel" aria-labelledby="linkTitle">
+<button class="x" data-i="x" aria-label="關閉"></button>
+<h2 id="linkTitle">分享時光機</h2>
+<div class="switch" id="linkType"><button aria-pressed="true">分享這個位置</button><button aria-pressed="false">猜猜看</button></div>
+<div class="postcard"><canvas width="800" height="394" id="card"></canvas><div id="cardText"></div><span class="sight" hidden></span></div>
+<p id="explain"></p>
+<button id="tryGuess" hidden>先試玩這一題</button>
+<button class="primary full" id="sendLink" data-i="share">分享連結</button>
+<button class="full" id="copyLink" data-i="copy">複製連結</button>
+<input id="manual" hidden readonly aria-label="手動複製連結">
+<div id="linkMessage" role="status"></div>
+</dialog>
+<dialog id="guide"><button class="x" data-i="x" aria-label="關閉"></button><h2>台灣時光機</h2>
+<p>從新店出發，看看熟悉的街道以前是什麼模樣。</p>
+<h3>怎麼玩？</h3><p>左右拉動白線，點年份切換影像。拖動地圖調整取景，按播放鍵自動來回比對。地標標示的是現在的位置。</p>
+<p>選「製作短片」預覽直式構圖，換上自己的標題。電影感模式在央北預設取景中加上道路示意線，選 2014 與 2024 會加入 2016 影像。配樂可關閉。影片在裝置上製作，可下載後分享到 Threads 或限時動態。</p>
+<p>「分享」能傳送目前的取景、年份與分界，或讓朋友先看舊航照，猜畫面中央離哪個地標最近。答案依三個地標在圖上的直線距離計算。個人照片只能分享成品。</p><h3>影像從哪裡來？</h3><p>本版涵蓋新店央北及周邊。內建正射影像來自<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>。2014、2016、2024 為主要區域浮水印取得年（圖層 PHOTO2015、PHOTO2018、PHOTO2025），實際拍攝日期可能不同。局部模糊、遮蔽與色差保留原貌。請保留圖資來源。</p>
+<p>選用自己的照片時，影像只在本機處理。請使用有權分享的照片。</p><a href="https://www.primestrideai.com/zh/services/change-detection" target="_blank" rel="noopener">瞭解影像變遷偵測服務</a><br><a class="ps-home" href="https://www.primestrideai.com/zh" target="_blank" rel="noopener" aria-label="前往 PrimeStride AI 首頁（另開分頁）">PrimeStride AI 官網 <b aria-hidden="true">↗</b></a></dialog>
+<dialog id="upload"><button class="x" data-i="x" aria-label="關閉"></button><h2>用自己的照片</h2><p>選兩張同一地點、相近角度的照片，效果最好。照片只在這台裝置上處理。</p>
+<form id="pair"><div class="twos"></div><label>地點或標題<input id="where" placeholder="例如：我長大的地方" maxlength="14"></label><div id="photoError" role="alert"></div><button class="primary full" type="submit">開始比對</button></form></dialog>
+<dialog id="studio"><button class="x" data-i="x" aria-label="關閉"></button><div class="grid">
+<div class="portrait"><canvas id="preview" width="720" height="1280"></canvas><video id="result" controls playsinline loop muted hidden></video><button id="pause" data-i="pause" aria-label="暫停預覽"></button></div>
+<div class="controls"><h2 id="step">製作時光短片</h2><p id="format">直式 9:16　·　720p</p>
+<fieldset id="fields">
+<div class="switch" id="mode"><button aria-pressed="false">滑動</button><button aria-pressed="false">疊影</button><button aria-pressed="true">電影感</button></div>
+<div class="row"><div class="switch" id="length"><button aria-pressed="true">8 秒</button><button aria-pressed="false">12 秒</button></div><button id="music" aria-pressed="true">♫ 配樂開</button></div>
+<details id="customize"><summary>修改標題與署名</summary>
+<label>影片標題<input id="heading" maxlength="14"></label><label>署名（選填）<input id="credit" placeholder="@你的帳號" maxlength="24"></label>
+</details></fieldset>
+<div id="out"><button id="render" data-i="film" class="primary full">產生 MP4 短片</button><progress value="0" max="1" hidden></progress><div id="status" role="status"></div>
+<div id="saved" hidden><button id="share" class="primary full" data-i="share">分享影片</button><a id="download" class="full" data-i="save">下載 MP4</a><a id="openFile" rel="noopener" target="_blank">開啟影片</a><button id="edit">重新編輯</button>
+<p id="saveHelp"></p></div>
+<button id="resume" class="full" hidden>上次完成的影片</button><button id="still" data-i="image" class="full">儲存對比圖</button></div></div></div></dialog>
+<script src="/time-machine/analytics.js?v=ps24"></script><script src="/time-machine/film.js?v=ps24"></script><script src="/time-machine/app.js?v=ps24"></script><script src="/time-machine/mux.js?v=ps24"></script><script src="/time-machine/sound.js?v=ps24"></script><script src="/time-machine/native.js?v=ps24"></script><script src="/time-machine/links.js?v=ps24"></script><script src="/time-machine/scores.js?v=ps24"></script><script src="/time-machine/hot.js?v=ps24"></script><script src="/time-machine/studio.js?v=ps24"></script><script src="/time-machine/centres.js?v=ps24"></script><script src="/time-machine/pro.js?v=ps24"></script><script defer src="/time-machine/hme.js?v=ps24"></script>
+</body></html>

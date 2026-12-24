@@ -199,6 +199,16 @@ export default function ChangeDetection({ locale }: { locale: Locale }) {
             </dl>
           </details>
         </div>
+        {zh && (
+          <section className={s.contact} aria-labelledby="xindian-review">
+            <div>
+              <h2 id="xindian-review">新店這十年，哪裡變了？</h2>
+              <p>在台灣時光機比對 156 格航照，查看 AI 排名、格心坐標與三期影像，下載查核報告和 CSV。</p>
+              <div className={s.files}><a href="/guess">先猜猜新店的老照片 <StrideIcon name="next" /></a></div>
+            </div>
+            <a className={p.primary} href="/zh/time-machine/pro">開啟專業模式<StrideIcon name="next" /></a>
+          </section>
+        )}
         <section className={s.contact}>
           <div>
             <h2>{zh ? "想比對自己的影像嗎？" : "Have two images of the same site?"}</h2>
