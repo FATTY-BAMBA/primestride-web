@@ -27,9 +27,15 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
     tunnel: `/${locale}/services/tunnel-inspection`,
     annotation: `/${locale}/services/ai-data-annotation`,
   };
-  // Inspection records lead, then survey-to-drawing work, then training data.
-  const order = ["bridge", "tunnel", "aerial", "lidar", "site", "annotation"];
-  const cards = [...services].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  // Grouped by what the client already holds. Training data is a note below the groups.
+  const groups = [
+    { id: "inspection", ids: ["bridge", "tunnel"],
+      send: zh ? "檢測照片與掃描資料" : "Inspection photos and scans",
+      get: zh ? "檢測清冊、標註照片與異狀圖，交檢測人員確認" : "Inspection registers, annotated photos and defect maps for your inspector to confirm" },
+    { id: "survey", ids: ["aerial", "lidar", "site"],
+      send: zh ? "空拍、衛星影像與光達點雲" : "Drone, satellite and LiDAR surveys",
+      get: zh ? "CAD 圖檔、數量表，以及兩期比對的差異圖與待查清單" : "CAD drawings, quantity tables, and change maps with a list of places to check" },
+  ];
   const checks = zh ? [
     ["交付的是檔案，不是另一套系統", "依您的圖層、單位與表單交付 DXF、CSV 與 PDF，用團隊現有的軟體就能開啟。"],
     ["AI 先標示，工程師做判定", "我們標出疑似異狀、被遮蔽的邊界與互相矛盾的紀錄；尺寸、評等與簽證，仍由您的檢測人員或技師決定。"],
@@ -84,40 +90,54 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
           <Link href={changePage} className={s.jump}><span className={s.longLabel}>{zh ? "光復 3D 互動地圖" : "Guangfu in 3D"}</span><span className={s.shortLabel}>{zh ? "光復 3D" : "Guangfu 3D"}</span><StrideIcon name="next" /></Link>
         </div>
       </div>
-      <div className={`${p.cards} ${s.grid}`}>
-        {cards.map((service, index) => {
-          const text = service[locale];
-          return (
-            <article key={service.id} className={s.card} id={service.id === "aerial" ? "zhoumei" : undefined}>
-              <div className={p.frame}>
-                {service.id === "aerial" ? (
-                  <svg viewBox="0 0 1024 832" preserveAspectRatio="xMidYMid slice" className={s.sample} aria-hidden="true">
-                    <image href="/construction/zhoumei/courts.png" width="1024" height="832" />
-                    <rect width="1024" height="832" fill="#071833" opacity=".14" />
-                    {courts.map(({id, outline}) => (
-                      <g key={id} color={id === "C-02" ? "#ffdb86" : "#91ffcf"}>
-                        <polygon points={outline} fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="4.2" />
-                        {outline.split(" ").map(coord => {
-                          const [x,y] = coord.split(",").map(Number);
-                          return <rect key={coord} x={x-6} y={y-6} width="12" height="12" fill="currentColor" stroke="#11192e" strokeWidth="2" />;
-                        })}
-                      </g>
-                    ))}
-                  </svg>
-                ) : <Image src={service.id === "lidar" ? "/construction/lidar/hualien.webp" : `/construction/${service.id}.webp`} alt="" unoptimized fill priority={index < 3} />}
-              </div>
-              <div className={p.cardTitle}>
-                <span>{text.name}</span>
-                <h3>
-                  <Link href={detailPages[service.id]}><span>{text.title}</span><StrideIcon name="next" /></Link>
-                </h3>
-                <p>{text.meta}</p>
-              </div>
-              {service.video && playButton(service.video)}
-            </article>
-          );
-        })}
-      </div>
+      {groups.map((group, index) => (
+        <section key={group.id} className={s.group} data-cards={group.ids.length} aria-labelledby={`group-${group.id}`}>
+          <div className={s.groupHead}>
+            <h2 id={`group-${group.id}`}><small>{zh ? "您提供" : "You send"}</small>{" "}{group.send}</h2>
+            <p><small>{zh ? "我們交付" : "You get"}</small>{" "}{group.get}</p>
+          </div>
+          <div className={`${p.cards} ${s.grid}`}>
+            {group.ids.map(id => {
+              const service = services.find(item => item.id === id)!;
+              const text = service[locale];
+              return (
+                <article key={id} className={s.card} id={id === "aerial" ? "zhoumei" : undefined}>
+                  <div className={p.frame}>
+                    {id === "aerial" ? (
+                      <svg viewBox="0 0 1024 832" preserveAspectRatio="xMidYMid slice" className={s.sample} aria-hidden="true">
+                        <image href="/construction/zhoumei/courts.png" width="1024" height="832" />
+                        <rect width="1024" height="832" fill="#071833" opacity=".14" />
+                        {courts.map(({id, outline}) => (
+                          <g key={id} color={id === "C-02" ? "#ffdb86" : "#91ffcf"}>
+                            <polygon points={outline} fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="4.2" />
+                            {outline.split(" ").map(coord => {
+                              const [x,y] = coord.split(",").map(Number);
+                              return <rect key={coord} x={x-6} y={y-6} width="12" height="12" fill="currentColor" stroke="#11192e" strokeWidth="2" />;
+                            })}
+                          </g>
+                        ))}
+                      </svg>
+                    ) : <Image src={id === "lidar" ? "/construction/lidar/hualien.webp" : `/construction/${id}.webp`} alt="" unoptimized fill priority={index === 0} />}
+                  </div>
+                  <div className={p.cardTitle}>
+                    <span>{text.name}</span>
+                    <h3>
+                      <Link href={detailPages[id]}><span>{text.title}</span><StrideIcon name="next" /></Link>
+                    </h3>
+                    <p>{text.meta}</p>
+                  </div>
+                  {service.video && playButton(service.video)}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+      <p className={s.also}>
+        <span>{zh ? "正在訓練自己的辨識模型？我們也提供複核過的 COCO、YOLO 標註資料，並附標註規則與品質摘要。"
+          : "Training your own detection model? We also prepare reviewed COCO or YOLO labels, with the labeling rules and a quality summary."}</span>
+        <Link href={detailPages.annotation}>{zh ? "查看標註範例" : "See the annotation example"}<StrideIcon name="next" /></Link>
+      </p>
       <div className={s.checks}>
         <h2>{zh ? "每一件案子，這樣把關" : "How every job is handled"}</h2>
         <ol>
