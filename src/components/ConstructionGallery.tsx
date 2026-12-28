@@ -40,12 +40,12 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
     ["交付的是檔案，不是另一套系統", "依您的圖層、單位與表單交付 DXF、CSV 與 PDF，用團隊現有的軟體就能開啟。"],
     ["AI 先標示，工程師做判定", "我們標出疑似異狀、被遮蔽的邊界與互相矛盾的紀錄；尺寸、評等與簽證，仍由您的檢測人員或技師決定。"],
     ["無法確認的地方，會寫清楚", "交付前依資料類型檢查比例、套合與涵蓋範圍，並列出仍需現場確認的項目。"],
-    ["資料怎麼處理，先講清楚", "可先提供已遮蔽的資料範例。傳送完整資料前，我們會以書面約定處理地點、可存取的人員與刪除時間；如有需要，可先簽署保密協議。"],
+    ["資料怎麼處理，先講清楚", "可先提供已遮蔽的資料範例。資料由我們自行部署的模型處理，不會傳送到外部 AI 服務。傳送完整資料前，我們會以書面約定處理地點、可存取的人員與刪除時間；如有需要，可先簽署保密協議。"],
   ] : [
     ["Files in your format, not another system", "You receive DXF, CSV and PDF files built on your layer names, units and forms, ready to open in the software your team already uses."],
     ["AI marks it, your engineer decides", "We flag suspected defects, hidden edges and conflicting records. Measurements, ratings and sign-off stay with your inspector or engineer."],
     ["We list what we could not confirm", "We check scale, alignment and coverage where they apply, and each delivery lists the items that still need confirming on site."],
-    ["Your data, on terms you set", "Start with a redacted sample. Before you send full data, we agree in writing where files are processed, who can open them and when they are deleted. NDA on request."],
+    ["Your data, on terms you set", "Start with a redacted sample. We process your files with models we run ourselves, and nothing is sent to an outside AI service. Before you send full data, we agree in writing where files are processed, who can open them and when they are deleted. NDA on request."],
   ];
 
   function playButton(key: Film) {
