@@ -115,5 +115,23 @@ export const services: ConstructionService[] = [
       review:'逐一核對有疑義的標籤，並將同一構件的相似照片放在同一組，避免訓練資料和測試資料重複。',
       example:'標註挖土機時要包含鏟斗，排除正在落下的土石。'
     }
+  },
+  {
+    id:'structural',
+    en:{
+      name:'Structural drawing analysis', title:'Trace beam quantities back to the drawings', meta:'Preliminary bar schedules, 3D reinforcement views and a list of dimensions to confirm.',
+      about:'We match beam marks on the floor plan to reinforcement details, calculate the known steel quantities and flag conflicting dimensions before your team prices the work.',
+      input:'A structural plan, its reinforcement details and general notes, all with revision dates. Send your quantity template if you have one.',
+      output:'A beam register, preliminary bar schedules in Excel, illustrated PDF sheets and a list of questions linked to the relevant drawing pages.',
+      review:'Your engineer confirms the governing dimensions, continuity, stirrup closures, cover, laps and anchorage before ordering or detailing steel.',
+      example:'Which span should the estimator use?'
+    },zh:{
+      name:'結構圖說分析', title:'從鋼筋數量表查回梁配筋圖', meta:'交付鋼筋數量初估、3D 配筋示意及尺寸待確認清單。',
+      about:'我們逐一核對平面梁號與配筋詳圖，估算可確認的鋼筋數量，並在報價前列出圖說不一致之處。',
+      input:'請提供結構平面圖、配筋詳圖與設計總說明，並註明修訂日期。如有慣用的數量表，也可一併提供。',
+      output:'梁位清冊、Excel 鋼筋數量初估表、附配筋示意的 PDF 單梁表，以及註明圖說頁次的待確認清單。',
+      review:'採購或繪製施工詳圖前，請由工程師確認適用尺寸、主筋連續性、箍筋閉合方式、保護層、搭接與錨定。',
+      example:'估算鋼筋數量，該用哪個淨跨？'
+    }
   }
 ];

@@ -7,7 +7,7 @@ type Props = { params: { locale: string } };
 
 export function generateMetadata({ params: { locale } }: Props) {
   const zh = locale === "zh";
-  const title = zh ? "AI 輔助基礎設施檢測｜橋梁照片複核 · 首越人工智慧" : "AI-assisted infrastructure inspection · PrimeStride AI";
+  const title = zh ? "基礎設施檢測支援｜橋梁照片複核 · 首越人工智慧" : "Infrastructure inspection support · PrimeStride AI";
   const description = zh
     ? "從橋梁構件照片比對 AI 標示的疑似異狀，修正範圍、記錄後續處置，並匯出標註照片與 CSV 檢測清冊。"
     : "Review bridge photos by component, compare AI outlines with the original images and export annotated photos and a CSV inspection register.";

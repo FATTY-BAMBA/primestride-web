@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { services } from "@/content/construction";
 import { bounds, labels, highlights, licenseFor, photoRoot, photos, type Status } from "@/content/annotation";
 import type { Locale } from "@/i18n";
-import { annotationDownload } from "./annotationExport";
+import { annotationDownload, cocoRow, yoloRow } from "./annotationExport";
 import StrideIcon from "./StrideIcon";
 import p from "./Portfolio.module.css";
 import s from "./ChangeDetection.module.css";
@@ -95,6 +95,7 @@ export default function AnnotationViewer({locale}:{locale:Locale}) {
   const download=useRef<HTMLDivElement>(null);
   const selected=photos[index], text=selected[locale], row=decisions[index];
   const viewingFix=stage==="fixed";
+  const corrected=labels(index);
   const statuses=decisions.map(d=>d.status);
   const approved=statuses.filter(s=>s==="accepted").length;
   const held=statuses.filter(s=>s==="hold").length;
@@ -127,9 +128,9 @@ export default function AnnotationViewer({locale}:{locale:Locale}) {
     </nav>
     <section className={s.hero+" "+a.hero}>
       <div className={s.intro}>
-        <h1>{zh ? <>讓工地照片成為<br/>AI 訓練資料</> : "Turn site photos into training data"}<span>{t(".","。")}</span></h1>
-        <p>{t("We label equipment, surfaces and defects using your rules. Reviewers check the AI drafts so your team gets consistent labels for model training.",
-          "從施工機具、鋪面到構件異狀，我們依照你的標註規則，由 AI 先畫出輪廓，再由人員逐一複核，整理成訓練資料集。")}</p>
+        <h1>{t("Where does the excavator end","挖土機的輪廓該畫到哪裡")}<span>{t("?","？")}</span></h1>
+        <p>{t("Should falling soil count as part of the machine? Compare the draft and corrected outlines, review three site photos and export the approved labels in COCO and YOLO formats.",
+          "從鏟斗落下的土石也要圈進去嗎？比對修正前後的輪廓，複核三張工地照片，再將核准的標註匯出成 COCO 與 YOLO 檔案。")}</p>
         <div className={s.actions+" "+a.actions}>
           <a href="#review" className={p.primary}>{t("Review 3 photos","試著複核 3 張照片")}</a>
           <Download zh={zh} review={null}>{t("Sample ZIP","下載範例 ZIP")}</Download>
@@ -188,6 +189,18 @@ export default function AnnotationViewer({locale}:{locale:Locale}) {
             <h3>{text.question}</h3>
             <p>{text.rule}</p>
             {viewingFix && <p className={a.result}>{text.result}</p>}
+            <details className={a.record} key={index}>
+              <summary>{t("Preview corrected labels","預覽修正後的標註資料")}</summary>
+              <small>{selected.file} · {t("COCO boxes in pixels, YOLO values normalized. Only approved photos enter the review ZIP.","COCO 邊界框以像素表示，YOLO 坐標已正規化。複核 ZIP 僅收錄核准的照片。")}</small>
+              {corrected.map((region,j) => {
+                const record=cocoRow(index,region,j);
+                return <div key={record.id}>
+                  <strong>{region.label} · ID {record.id}</strong>
+                  <code>COCO [{record.bbox.join(", ")}]</code>
+                  <code>YOLO {yoloRow(index,region)}</code>
+                </div>;
+              })}
+            </details>
           </div>
           <div className={a.tools}>
             {row.status==="pending" && (!row.fixed ?
@@ -261,11 +274,11 @@ export default function AnnotationViewer({locale}:{locale:Locale}) {
       </details>
     </div>
     <section className={s.contact}>
-      <div><h2>{t("What should your model recognise?","你希望模型辨識什麼？")}</h2>
+      <div><h2>{t("Which labels do your reviewers disagree on?","團隊對哪些標註最常有不同看法？")}</h2>
         <p>{t("Bring a few redacted images and one tricky example. We’ll agree on the label rules, output format and how to check your first batch.",
           "準備幾張去識別化的影像，再挑一個難判斷的案例。我們一起確認標註規則、交付格式與首批資料的驗收方式。")}</p>
       </div>
-      <Link href={"/"+locale+"/contact?p=construction"} className={p.primary}>{t("Book a demo","預約示範")}</Link>
+      <Link href={"/"+locale+"/contact?p=construction&service=annotation"} className={p.primary}>{t("Discuss a sample batch","討論首批標註")}</Link>
     </section>
   </div></div>;
 }

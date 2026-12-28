@@ -70,3 +70,8 @@
   .figure figcaption > div:first-child button { font-size: .8rem; padding-inline: .35em; }
   .fields label { min-width:0; }
 }
+
+.review { scroll-margin-top:90px; }
+.record { display:flex; align-items:center; gap:.5em; flex-wrap:wrap; margin-top:.75em; padding:.9rem 1rem; color:var(--iris); font-weight:600; background:#f5f4fc; border-radius:9px; }
+.record span { margin-left:auto; color:var(--soft); font-size:.92rem; font-weight:400; }
+.record:hover { background:#eeebff; }

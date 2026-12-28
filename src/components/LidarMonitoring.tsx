@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n";
 import { services } from "@/content/construction";
+import Profile, { type Section } from "./TerrainSection";
 import StrideIcon from "./StrideIcon";
 import p from "./Portfolio.module.css";
 import s from "./ChangeDetection.module.css";
@@ -13,10 +14,6 @@ import m from "./LidarMonitoring.module.css";
 // The single-survey example downloads its point sample only when requested.
 const TwinPeaks = dynamic(() => import("./LidarViewer"));
 const explorer = "/construction/lidar/hualien.html";
-type Section = {
-  row: number; col: number; layer: number; north: number;
-  before: number[]; after: number[];
-};
 type Terrain = {
   read(): Section;
   select(row: number, col: number, layer: number): void;
@@ -24,50 +21,6 @@ type Terrain = {
 };
 type Frame = Window & { hualien?: Terrain };
 const number = (n: number) => n.toLocaleString("en-US");
-const metres = (n: number) => (n < 0 ? "−" : n > 0 ? "+" : "") + Math.abs(n).toFixed(1) + " m";
-
-function Profile({ data, zh, select }: { data: Section; zh: boolean; select: (col: number) => void }) {
-  const { before, after, col } = data;
-  const floor = Math.floor(Math.min(...before, ...after) / 200) * 200;
-  const ceiling = Math.ceil(Math.max(...before, ...after) / 200) * 200;
-  const x = (i: number) => 50 + 4.4 * i;
-  const y = (height: number) => 16 + (ceiling-height) * 150 / (ceiling-floor);
-  const path = (values: number[]) => values.map((z,i) => x(i).toFixed(1) + "," + y(z).toFixed(2)).join(" ");
-  const delta = after[col] - before[col];
-  return <div className={m.reading}>
-    <div className={m.chartTitle}>
-      <h3>{zh ? "斷面 A–B" : "Section A–B"}</h3>
-      <span>N {number(data.north)} m</span>
-    </div>
-    <div className={m.keys}><span>2015</span><span>2023</span><small>{zh ? "高程（公尺）" : "Elevation (m)"}</small></div>
-    <div className={m.chart}>
-      <svg role="img" aria-label={zh ? "兩期地形剖面，橫軸為自 A 點起算的水平距離" : "Both elevation profiles by distance east from A"} viewBox="0 0 597 202">
-        {[floor, (ceiling + floor) / 2, ceiling].map(z => <g key={z}>
-          <path d={"M50 "+y(z)+"h528"} stroke="#d7d6e6"/>
-          <text x="41" y={y(z)+5} textAnchor="end">{z}</text>
-        </g>)}
-        {[0,30,60,90,120].map(i => <text key={i} x={x(i)} y="194" textAnchor="middle">
-          {i===0 ? "A" : i===120 ? "B" : (i*.02).toFixed(1)+" km"}
-        </text>)}
-        {before.slice(1).map((z,i) => <polygon key={i} fill={z+before[i] > after[i]+after[i+1] ? "#fbb492" : "#65cfbb"}
-          points={[[x(i),y(before[i])],[x(i+1),y(z)],[x(i+1),y(after[i+1])],[x(i),y(after[i])]].join(" ")} />)}
-        <polyline points={path(before)} fill="none" stroke="#656579" strokeDasharray="6 5" strokeWidth="2.2"/>
-        <polyline points={path(after)} fill="none" stroke="#3e21ed" strokeWidth="2.6" strokeLinejoin="round"/>
-        <line x1={x(col)} x2={x(col)} y1="8" y2="172" stroke="#131424" strokeDasharray="2 3"/>
-        {[before,after].map((v,i) => <circle key={i} cx={x(col)} cy={y(v[col])} r="5" fill={i?"#3e21ed":"#656579"} stroke="white" strokeWidth="2"/>)}
-      </svg>
-      <input type="range" min="0" max="120" step="1" value={col}
-        onChange={e=>select(+e.target.value)}
-        aria-label={zh?"沿斷面選取位置":"Sample along the section"}
-        aria-valuetext={number(col*20)+" m · "+metres(delta)} />
-    </div>
-    <dl className={m.values}>
-      {[[zh?"距 A 點":"From A",number(20*col)+" m"],["2015",before[col].toFixed(1)+" m"],
-        ["2023",after[col].toFixed(1)+" m"],[zh?"高程差":"Change",metres(delta)]].map(([label,v])=>
-        <div key={label}><dt>{label}</dt><dd>{v}</dd></div>)}
-    </dl>
-  </div>;
-}
 
 export default function LidarMonitoring({ locale }: {locale: Locale}) {
   const zh = locale === "zh";
@@ -117,9 +70,9 @@ export default function LidarMonitoring({ locale }: {locale: Locale}) {
     </nav>
     <section id="demo" className={s.hero+" "+m.hero} aria-labelledby="lidar-title">
       <div className={s.intro}>
-        <h1 id="lidar-title">{t("Which slopes need a closer look","哪些邊坡值得優先現勘")}<span>{t("?","？")}</span></h1>
-        <p>{t("Compare LiDAR surveys along roads, riverbanks and worksites. See where ground levels changed and plan your next inspection.",
-          "比對不同時期的光達資料，找出道路邊坡、河岸與工地的高程變化。出發前先看斷面，決定哪些地方要優先現勘。")}</p>
+        <h1 id="lidar-title">{t("Which slope should you recheck","哪一處邊坡該優先複測")}<span>{t("?","？")}</span></h1>
+        <p>{t("Compare the 2015 and 2023 LiDAR terrain models along the Lele River in Hualien. Select a point on the slope to see both elevations on one cross-section.",
+          "比對花蓮樂樂溪流域 2015 年與 2023 年的光達地形模型。點選坡面，在同一張斷面圖上對照兩期高程，安排現勘順序。")}</p>
         <div className={s.actions+" "+m.actions}>
           <a className={p.primary} href={destination} target="_blank" rel="noopener"
             aria-label={t("Explore Hualien in 3D in a new tab","另開分頁探索花蓮 3D 地形")}>
@@ -145,8 +98,8 @@ export default function LidarMonitoring({ locale }: {locale: Locale}) {
     <section id="section" className={s.findings+" "+m.section} aria-labelledby="section-title">
       <div className={s.results}>
         <h2 id="section-title">{t("One valley, two surveys","同一條河谷，兩期地形")}<span>{t(".","。")}</span></h2>
-        <p>{t("In the Lele River basin, orange marks lower elevations in 2023 and mint marks higher ones. The map highlights changes of at least 10 m. The profile shows every sample along the line.",
-          "在花蓮卓溪鄉樂樂溪流域，橘色代表 2023 年地形模型的高程較低，綠色代表較高。地圖只標出高程差達 10 公尺的區塊，斷面則保留所有取樣點。")}</p>
+        <p>{t("Drag along the profile to check any of the 121 points against the CSV. In the Lele River valley, orange marks lower elevations and mint marks higher ones in 2023. The map highlights groups of five or more adjoining cells with differences of at least 10 m.",
+          "沿斷面圖拖曳，從 121 個取樣點選一處，對照 CSV 中的節點編號。樂樂溪流域圖上，橘色代表 2023 年高程較低，綠色代表較高。地圖只標示高程差達 10 公尺且至少 5 格相連的區域。")}</p>
         <div className={m.position}>
           <label htmlFor="line">{t("Move section A–B","移動斷面 A–B")}</label>
           <output htmlFor="line">N {number(data?.north??2586820)} m</output>
@@ -212,7 +165,7 @@ export default function LidarMonitoring({ locale }: {locale: Locale}) {
       <div><h2>{t("What do you need to monitor?","您想追蹤哪一段地形的變化？")}</h2>
         <p>{t("Tell us which road, riverbank or site you’re reviewing and when it was surveyed. We’ll check what the data can show and suggest sections to compare.",
           "提供道路里程、河岸位置或工區範圍，以及現有的測量日期。我們會先確認資料能判讀哪些變化，再建議適合比對的斷面位置。")}</p></div>
-      <Link className={p.primary} href={"/"+locale+"/contact?p=construction"}>{t("Book a demo","預約示範")}</Link>
+      <Link className={p.primary} href={"/"+locale+"/contact?p=construction&service=lidar"}>{t("Discuss your surveys","討論測量資料")}</Link>
     </section>
   </div></div>;
 }

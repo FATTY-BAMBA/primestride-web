@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { services } from "@/content/construction";
 import { inspectionPhotos as photos, decisions as options, sources, type Mark, type Review } from "@/content/inspection";
 import type { Locale } from "@/i18n";
+import BridgeIndex from "./BridgeIndex";
 import StrideIcon from "./StrideIcon";
 import { loadLayers, paint, exportRegister, exportImage, type Mode, type Layers } from "./inspectionDrawing";
 import p from "./Portfolio.module.css";
@@ -63,6 +64,15 @@ export default function BridgeViewer({ locale }: { locale: Locale }) {
   function select(i: number) {
     setIndex(i); setView("edited"); setBrush("add");
   }
+  useEffect(() => {
+    function openExample() {
+      if (window.location.hash === "#joint") select(photos.findIndex(photo => photo.id === "TW08"));
+    }
+    openExample();
+    window.addEventListener("hashchange", openExample);
+    return () => window.removeEventListener("hashchange", openExample);
+  }, []);
+
   function compare(detail: boolean) {
     setView("edited");
     if (row.detail === detail) return;
@@ -104,9 +114,9 @@ export default function BridgeViewer({ locale }: { locale: Locale }) {
       </nav>
       <section id="demo" ref={hero} className={s.hero+" "+v.hero} aria-labelledby="inspection-title">
         <div className={s.intro}>
-          <h1 id="inspection-title">{zh?"橋梁哪裡要複查":"What needs a closer look"}<span>{zh?"？":"?"}</span></h1>
-          <p>{zh?"AI 先在橋梁照片上圈出疑似異狀。依構件比對原圖、修正範圍，再將複核結果匯出成檢測清冊。":
-            "Review the areas AI flagged in each bridge photo. Adjust the outlines, add your findings and download the inspection register."}</p>
+          <h1 id="inspection-title">{zh?"哪些異狀該登錄":"What belongs in the bridge report"}<span>{zh?"？":"?"}</span></h1>
+          <p>{zh?"先把 AI 標註和原始照片對照。切換到第三張照片 TW08，看看 AI 標出的疑似裂縫，現場查證後該怎麼記入清冊。":
+            "Check the AI outline against the original photo. On the third photo, TW08, compare a suspected crack with what inspectors found on site. What would you record?"}</p>
           <div className={s.actions}>
             <button type="button" className={p.primary} onClick={()=>toggleEditor(!edit)} aria-expanded={edit} aria-controls="inspection-editor">
               {edit?(zh?"結束編輯":"Close editor"):(zh?"開始複核":"Review photos")}<StrideIcon name={edit?"previous":"next"}/>
@@ -115,7 +125,7 @@ export default function BridgeViewer({ locale }: { locale: Locale }) {
           </div>
           <small className={v.hint}>{zh?"四組範例均已事先處理，實際狀況由檢測人員現場確認。":"These four examples use saved AI results. Inspectors confirm findings on site."}</small>
         </div>
-        <figure className={s.figure+" "+v.figure} ref={stage}>
+        <figure id="joint" className={s.figure+" "+v.figure} ref={stage}>
           <div className={v.frame} style={{ aspectRatio: item.id === "OR01" ? "1120/747" : "606/404" }}>
             {/* A real photo is visible while the canvas and its precomputed mask load. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -147,9 +157,13 @@ export default function BridgeViewer({ locale }: { locale: Locale }) {
               <button type="button" aria-pressed={row.detail} onClick={()=>compare(true)}>{zh?"局部重新定位":"Tighter crop"}</button>
             </div>
             <p aria-live="polite">{zh?
-              "AI 初判為疑似裂縫，現場確認為冷縫。第二次改用局部影像，由人工重新指定定位點與外框，結果疊回原圖。":
-              "AI flagged a possible crack. Inspectors confirmed a cold joint. For the second outline, we cropped the photo and chose a new point and box by hand."}</p>
+              "AI 初判為疑似裂縫，高速公路局手冊記載現場查證為冷縫。切換至「局部重新定位」，比較人工重設提示點與外框後的結果。":
+              "The AI flagged a possible crack. The Freeway Bureau manual records a cold joint after a field check. Try the tighter crop to see how a hand-picked point and box change the outline."}</p>
           </div>}
+          <a className={v.record} href="#register">
+            {zh ? "查看 " + item.id + " 複核紀錄" : "Review " + item.id + " in the register"}
+            <span>{options[locale][row.status]}</span><StrideIcon name="down"/>
+          </a>
           {failed && <p role="alert">{zh?"影像載入失敗，請重新整理頁面。":"Couldn’t load this image. Reload the page to retry."}</p>}
           <div id="inspection-editor" hidden={!edit} className={v.tools}>
             <div>
@@ -164,10 +178,10 @@ export default function BridgeViewer({ locale }: { locale: Locale }) {
         </figure>
       </section>
 
-      <section className={s.findings+" "+v.review} aria-labelledby="review-title">
+      <section id="register" className={s.findings+" "+v.review} aria-labelledby="review-title">
         <div className={s.results}>
           <h2 id="review-title">{zh?"依構件複核":"Review by component"}<span>{zh?"。":"."}</span></h2>
-          <p>{zh?"每張照片對應一筆紀錄。點選「接縫」，看看為什麼需要檢測人員現場確認。":"Each photo has its own record. Choose Joint to see why an inspector’s review matters."}</p>
+          <p>{zh?"點選「接縫」，比對 AI 初判與現場查證結果。匯出的照片與清冊都會保留相同編號。":"Select Joint to compare the AI flag with the field finding. Match the photo ID on the marked image to the same ID in the CSV."}</p>
           <div className={v.film} role="group" aria-label={zh?"選擇照片":"Choose photo"}>
             {photos.map((f,i)=><button type="button" key={f.id} aria-pressed={idx===i} onClick={()=>{
               select(i); if (window.innerWidth<=940 || (stage.current?.getBoundingClientRect().top??0)<0) stage.current?.scrollIntoView({block:"start"});
@@ -203,6 +217,11 @@ export default function BridgeViewer({ locale }: { locale: Locale }) {
       </section>
 
       <div className={s.more}>
+        <BridgeIndex locale={locale} current={idx} reviews={reviews} open={(i,photo)=>{
+          select(i);
+          if(photo) { setView("photo"); setEdit(false); }
+          requestAnimationFrame(()=>(photo ? stage.current : document.getElementById("register"))?.scrollIntoView({block:"start"}));
+        }}/>
         <details><summary>{zh?"AI 如何標註？哪些地方需要人工確認？":"How does AI help, and what needs human review?"}<StrideIcon name="chevron"/></summary>
           <dl>
             <div><dt>{zh?"AI 定位":"Location"}</dt><dd>{zh?"視覺語言模型找出疑似異狀，標出參考點與外框。示範採用預先算好的結果，每張最多展示一處。":"A vision-language model suggests a point and a box around a possible defect. The demo shows up to one observation per photo. The overview has no AI suggestion."}</dd></div>
@@ -229,10 +248,10 @@ export default function BridgeViewer({ locale }: { locale: Locale }) {
       </div>
       <section className={s.contact}>
         <div>
-          <h2>{zh?"想試試自己的檢測照片嗎？":"Have bridge photos to review?"}</h2>
+          <h2>{zh?"想先複核哪一組橋檢照片？":"Which bridge photos should we review first?"}</h2>
           <p>{zh?"帶幾張去識別化的照片與一份常用檢測表，一起確認構件編號、標註方式與交付格式。":"Bring a few redacted photos and a sample inspection form. We’ll match the component IDs, annotations and register to your team’s workflow."}</p>
         </div>
-        <Link className={p.primary} href={"/"+locale+"/contact?p=construction"}>{zh?"預約示範":"Book a demo"}<StrideIcon name="next"/></Link>
+        <Link className={p.primary} href={"/"+locale+"/contact?p=construction&service=bridge"}>{zh?"討論照片複核" : "Discuss a photo review"}<StrideIcon name="next"/></Link>
       </section>
     </div>
   </div>;

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { serviceInquiries, type InquiryId } from "@/content/serviceInquiries";
 import styles from "./ContactForm.module.css";
 
 export type FormLabels = {
@@ -61,17 +62,26 @@ type ProjectCopy = Intro & {
   successBody: string;
 };
 
-export default function ContactForm({ endpoint, lineUrl, content, project }: {
+// Specific services share the existing construction inbox.
+type Inquiry = Pick<ProjectCopy, "eyebrow" | "title" | "lead" | "dataHint" | "outputHint"> & Partial<ProjectCopy>;
+
+export default function ContactForm({ endpoint, lineUrl, content, project: generalProject, inquiries }: {
   endpoint: string;
   lineUrl: string;
   content: ContactCopy;
   project: ProjectCopy;
+  inquiries: Record<InquiryId, Inquiry>;
 }) {
-  const slug = useSearchParams().get("p") ?? "";
+  const query = useSearchParams();
+  const slug = query.get("p") ?? "";
   const interest = Object.prototype.hasOwnProperty.call(SLUG_TO_INTEREST, slug)
     ? SLUG_TO_INTEREST[slug] : "";
   const engineering = interest === SLUG_TO_INTEREST.construction;
+  const service = engineering ? serviceInquiries.find(s => s.id === query.get("service")) : undefined;
+  const project = service ? { ...generalProject, ...inquiries[service.id] } : generalProject;
   const intro = engineering ? project : content;
+  const choices = content.interestOptions.flatMap(o => o.value === SLUG_TO_INTEREST.construction
+    ? [o, ...serviceInquiries.map(({ id }) => ({ value: id, label: inquiries[id].eyebrow }))] : [o]);
   const labels = content.labels;
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [form, setForm] = useState({
@@ -81,10 +91,14 @@ export default function ContactForm({ endpoint, lineUrl, content, project }: {
 
   // The language switch carries the query string, including manual selections.
   function selectInterest(value: string) {
-    const key = Object.keys(SLUG_TO_INTEREST).find(k => SLUG_TO_INTEREST[k] === value);
+    const selected = serviceInquiries.find(s => s.id === value);
+    const key = selected ? "construction" :
+      Object.keys(SLUG_TO_INTEREST).find(k => SLUG_TO_INTEREST[k] === value);
     const url = new URL(window.location.href);
     if (key) url.searchParams.set("p", key);
     else url.searchParams.delete("p");
+    if (selected) url.searchParams.set("service", selected.id);
+    else url.searchParams.delete("service");
     window.history.replaceState(null, "", url);
     setStatus("idle");
   }
@@ -105,6 +119,7 @@ export default function ContactForm({ endpoint, lineUrl, content, project }: {
     // Keep the original submission fields. Never send drafts from the other mode.
     const { name, email, company, _gotcha } = form;
     const message = engineering ? [
+      ...(service ? [project.eyebrow, ""] : []),
       project.data, form.data.trim(), "",
       project.output, form.output.trim(),
       ...(form.deadline.trim() ? ["", project.deadline, form.deadline.trim()] : []),
@@ -159,8 +174,8 @@ export default function ContactForm({ endpoint, lineUrl, content, project }: {
             </label>
             <label>
               {engineering ? project.interest : labels.interest}
-              <select value={interest} disabled={status === "sending"} onChange={e => selectInterest(e.target.value)}>
-                {content.interestOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+              <select value={service?.id ?? interest} disabled={status === "sending"} onChange={e => selectInterest(e.target.value)}>
+                {choices.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </label>
             {engineering ? (

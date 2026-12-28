@@ -153,6 +153,148 @@ const project = {
   },
 };
 
+const drawingProject = {
+  en: {
+    ...project.en,
+    eyebrow: "Structural drawing analysis",
+    title: "Which floor should we check first?",
+    lead: "Describe one floor and the quantities your estimator needs. On a free 15-minute call, we’ll look at a redacted plan and its beam details together.",
+    expect: [
+      "Match beam marks to the latest reinforcement details",
+      "Agree on the measurement basis and any exclusions",
+      "Choose a takeoff format and flag dimensions for review",
+    ],
+    formTitle: "Tell us about your drawings",
+    data: "What drawings do you have?",
+    dataHint: "2F plan and beam details, Rev. B",
+    output: "What should we prepare?",
+    outputHint: "Excel rebar takeoff and review list",
+    privacy: "Describe the drawings here. Before the call, remove names, addresses and confidential details from any sample you plan to show.",
+  },
+  zh: {
+    ...project.zh,
+    eyebrow: "結構圖說分析",
+    title: "想先核對哪一層的配筋？",
+    lead: "請簡述樓層與估算需求。預約 15 分鐘免費線上討論，和我們一起核對已遮蔽敏感資訊的結構平面圖與梁配筋詳圖。",
+    expect: [
+      "依平面圖上的梁號核對最新版配筋詳圖",
+      "確認數量計算基準與不計入的項目",
+      "確認數量表格式，列出待釐清的尺寸",
+    ],
+    formTitle: "請簡述圖說與估算需求",
+    data: "目前有哪些圖說？",
+    dataHint: "例如，二樓結構平面圖與梁配筋詳圖（B 版）",
+    output: "希望收到哪些成果？",
+    outputHint: "例如，Excel 鋼筋數量初估表與待確認清單",
+    privacy: "此處只需簡述圖說內容。線上討論如需出示範例，請先遮蔽姓名、地址與機密資訊。",
+  },
+};
+
+const inquiries = {
+  en: {
+    structural: drawingProject.en,
+    aerial: {
+      eyebrow: "Aerial imagery to CAD",
+      title: "What should the drawing include?",
+      lead: "Tell us which boundaries you need to trace, which areas to exclude and how your estimator will use the quantities.",
+      formTitle: "Tell us about your site drawing",
+      dataHint: "Site orthophoto and CAD template",
+      outputHint: "DXF outlines and a CSV area table",
+    },
+    bridge: {
+      eyebrow: "Bridge inspection support",
+      title: "Which bridge photos need a review?",
+      lead: "Choose one component. Describe the photo IDs, any field notes and how your inspectors record suspected defects.",
+      formTitle: "Tell us about your bridge photos",
+      dataHint: "Beam photos and inspection form",
+      outputHint: "Marked photos and a CSV register",
+    },
+    tunnel: {
+      eyebrow: "Tunnel inspection",
+      title: "Which section should we compare?",
+      lead: "Tell us the inspection dates, how you identify each section and which changes in the lining you need to track.",
+      formTitle: "Tell us about your tunnel surveys",
+      dataHint: "Lining scans from two visits",
+      outputHint: "DXF overlay and seepage register",
+    },
+    lidar: {
+      eyebrow: "LiDAR processing",
+      title: "Where do you need a cross-section?",
+      lead: "Choose a road, slope or riverbank. Tell us when you surveyed it and which elevations your team needs to compare.",
+      formTitle: "Tell us about your surveys",
+      dataHint: "Two dated terrain models",
+      outputHint: "DXF sections and CSV elevations",
+    },
+    site: {
+      eyebrow: "Change detection",
+      title: "What changed between visits?",
+      lead: "Describe one site and the changes you want to check. Include the dates of the photos or surveys if you know them.",
+      formTitle: "Tell us about your site images",
+      dataHint: "Drone images from May and July",
+      outputHint: "Change map and site checklist",
+    },
+    annotation: {
+      eyebrow: "AI data annotation",
+      title: "Which labels are hard to agree on?",
+      lead: "Pick one object your model needs to recognise. Tell us where reviewers disagree about what belongs inside its outline.",
+      formTitle: "Tell us about your training data",
+      dataHint: "Site photos and equipment classes",
+      outputHint: "COCO masks and review notes",
+    },
+  },
+  zh: {
+    structural: drawingProject.zh,
+    aerial: {
+      eyebrow: "空拍影像轉 CAD",
+      title: "哪些範圍要畫進圖裡？",
+      lead: "請說明要描繪哪些邊界、哪些區域不計入面積，以及估價時需要哪些數量。",
+      formTitle: "請簡述製圖需求",
+      dataHint: "例如，工區正射影像與 CAD 範本",
+      outputHint: "例如，DXF 輪廓圖與 CSV 面積表",
+    },
+    bridge: {
+      eyebrow: "橋梁檢測支援",
+      title: "想先複核哪一組橋檢照片？",
+      lead: "先挑一個構件，說明照片的編號方式、現場紀錄，以及檢測人員如何登錄疑似劣化。",
+      formTitle: "請簡述橋檢照片複核需求",
+      dataHint: "例如，主梁照片與檢測表單",
+      outputHint: "例如，標註照片與 CSV 檢測清冊",
+    },
+    tunnel: {
+      eyebrow: "隧道檢測",
+      title: "想比對哪個里程區間？",
+      lead: "請說明歷次檢測日期、里程標示方式，以及想追蹤的襯砌異狀。",
+      formTitle: "請簡述隧道比對需求",
+      dataHint: "例如，兩期隧道襯砌展開圖",
+      outputHint: "例如，DXF 套繪圖與滲水清冊",
+    },
+    lidar: {
+      eyebrow: "光達資料處理",
+      title: "想在哪裡比對斷面？",
+      lead: "請挑一段道路、邊坡或河岸，說明測量日期，以及想比對哪些位置的高程。",
+      formTitle: "請簡述光達測量資料",
+      dataHint: "例如，兩期數值地形模型",
+      outputHint: "例如，DXF 斷面圖與 CSV 高程表",
+    },
+    site: {
+      eyebrow: "影像變遷偵測",
+      title: "您想追蹤哪個地點的變化？",
+      lead: "請簡述場址範圍及想確認的變化。若知道各期拍攝或測量日期，也請一併註明。",
+      formTitle: "請簡述影像比對需求",
+      dataHint: "例如，五月與七月的空拍影像",
+      outputHint: "例如，變遷範圍圖與現勘清單",
+    },
+    annotation: {
+      eyebrow: "AI 資料標註",
+      title: "哪些標註最難達成共識？",
+      lead: "請舉一個團隊對標註範圍有不同看法的例子，說明模型需要辨識的物件。",
+      formTitle: "請簡述訓練資料與標註需求",
+      dataHint: "例如，工地照片與機具類別表",
+      outputHint: "例如，COCO 遮罩與複核紀錄",
+    },
+  },
+};
+
 export default function ContactPage({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale as Locale;
@@ -167,7 +309,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
           </div>
         }>
           <ContactForm endpoint={FORMSPREE_ENDPOINT} lineUrl={LINE_URL}
-            content={content[locale]} project={project[locale]} />
+            content={content[locale]} project={project[locale]} inquiries={inquiries[locale]} />
         </Suspense>
       </section>
     </main>

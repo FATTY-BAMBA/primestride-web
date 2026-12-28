@@ -46,3 +46,6 @@
   .titlebar button,.dates button { font-size:.735rem; padding-inline:.15em; }
 }
 
+
+.measurement { display:block; margin-top:.26em; color:var(--iris); font-size:.94em; font-variant-numeric:tabular-nums; }
+.source { color:var(--iris); white-space:nowrap; text-underline-offset:.15em; text-decoration:underline; }

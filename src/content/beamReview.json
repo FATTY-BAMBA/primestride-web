@@ -1,0 +1,865 @@
+{
+  "rates": {
+    "4": {
+      "mm": 12.7,
+      "kg": 0.994
+    },
+    "5": {
+      "mm": 15.9,
+      "kg": 1.56
+    },
+    "6": {
+      "mm": 19.1,
+      "kg": 2.25
+    },
+    "7": {
+      "mm": 22.2,
+      "kg": 3.04
+    },
+    "8": {
+      "mm": 25.4,
+      "kg": 3.98
+    },
+    "9": {
+      "mm": 28.7,
+      "kg": 5.08
+    }
+  },
+  "cases": [
+    {
+      "uid": "2F-X15",
+      "id": "2G15",
+      "level": "2F",
+      "axis": "X",
+      "start": [
+        14400,
+        12600
+      ],
+      "end": [
+        22200,
+        12600
+      ],
+      "grid": "C3–C4",
+      "section": [
+        55,
+        85
+      ],
+      "span": 6.95,
+      "kg": 537.8917268,
+      "ties": {
+        "left": 12,
+        "right": 12,
+        "mid": 30,
+        "stations": 54,
+        "mult": 1,
+        "gap": 4.65,
+        "pitches": [
+          10.0,
+          15.0,
+          10.0
+        ],
+        "cover": 40
+      },
+      "spans": {
+        "planCentre": 7800,
+        "planDeduct": 850,
+        "planClear": 6950,
+        "detailCentre": 7800,
+        "detailDeduct": 700,
+        "detailClear": 7100,
+        "centreDelta": 0,
+        "deductDelta": 150,
+        "delta": -150,
+        "code": "width",
+        "planWidths": [
+          700,
+          1000
+        ],
+        "detailWidths": [
+          700,
+          700
+        ]
+      },
+      "planPage": 1,
+      "detailPage": 5,
+      "issue": "width",
+      "en": "C4 widens from 700 to 1,000 mm along X. Confirm which revision governs.",
+      "zh": "C4 柱沿 X 向由 700 加寬至 1,000 mm，請確認適用版次。",
+      "rows": [
+        {
+          "mark": "2F-X15-T01",
+          "shape": "S",
+          "bar": 9,
+          "qty": 4,
+          "part": "through",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 6950,
+          "netKg": 141.224,
+          "a": 6950,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 6950
+        },
+        {
+          "mark": "2F-X15-T02",
+          "shape": "S",
+          "bar": 9,
+          "qty": 2,
+          "part": "left",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 2080,
+          "netKg": 21.1328,
+          "a": 2080,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 2080
+        },
+        {
+          "mark": "2F-X15-T03",
+          "shape": "S",
+          "bar": 9,
+          "qty": 2,
+          "part": "right",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 2080,
+          "netKg": 21.1328,
+          "a": 2080,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 4870,
+          "end": 6950
+        },
+        {
+          "mark": "2F-X15-B01",
+          "shape": "S",
+          "bar": 9,
+          "qty": 4,
+          "part": "through",
+          "family": "bottom",
+          "grade": "SD420W",
+          "netMm": 6950,
+          "netKg": 141.224,
+          "a": 6950,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 6950
+        },
+        {
+          "mark": "2F-X15-B02",
+          "shape": "S",
+          "bar": 9,
+          "qty": 2,
+          "part": "middle",
+          "family": "bottom",
+          "grade": "SD420W",
+          "netMm": 4170,
+          "netKg": 42.3672,
+          "a": 4170,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 1390,
+          "end": 5560
+        },
+        {
+          "mark": "2F-X15-S01",
+          "shape": "S",
+          "bar": 5,
+          "qty": 4,
+          "part": "both",
+          "family": "side",
+          "grade": "SD420W",
+          "netMm": 6950,
+          "netKg": 43.368,
+          "a": 6950,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 6950
+        },
+        {
+          "mark": "2F-X15-H01",
+          "shape": "H",
+          "bar": 4,
+          "qty": 54,
+          "part": "all",
+          "family": "ties",
+          "grade": "SD420W",
+          "netMm": 2374.3,
+          "netKg": 127.4429268,
+          "a": 457.3,
+          "b": 757.3,
+          "radius": 32,
+          "tail": 0,
+          "start": 50,
+          "end": 6900
+        }
+      ],
+      "groups": {
+        "top": [
+          [
+            "6-#9"
+          ],
+          [
+            "4-#9"
+          ],
+          [
+            "6-#9"
+          ]
+        ],
+        "bottom": [
+          [
+            "4-#9"
+          ],
+          [
+            "6-#9"
+          ],
+          [
+            "4-#9"
+          ]
+        ]
+      },
+      "detailKg": 549.214181,
+      "old": {
+        "rows": [
+          {
+            "mark": "2F-X15-T01",
+            "shape": "S",
+            "bar": 9,
+            "qty": 4,
+            "part": "through",
+            "family": "top",
+            "grade": "SD420W",
+            "netMm": 7100,
+            "netKg": 144.272,
+            "a": 7100,
+            "b": null,
+            "radius": null,
+            "tail": null,
+            "start": 0,
+            "end": 7100
+          },
+          {
+            "mark": "2F-X15-T02",
+            "shape": "S",
+            "bar": 9,
+            "qty": 2,
+            "part": "left",
+            "family": "top",
+            "grade": "SD420W",
+            "netMm": 2130,
+            "netKg": 21.6408,
+            "a": 2130,
+            "b": null,
+            "radius": null,
+            "tail": null,
+            "start": 0,
+            "end": 2130
+          },
+          {
+            "mark": "2F-X15-T03",
+            "shape": "S",
+            "bar": 9,
+            "qty": 2,
+            "part": "right",
+            "family": "top",
+            "grade": "SD420W",
+            "netMm": 2130,
+            "netKg": 21.6408,
+            "a": 2130,
+            "b": null,
+            "radius": null,
+            "tail": null,
+            "start": 4970,
+            "end": 7100
+          },
+          {
+            "mark": "2F-X15-B01",
+            "shape": "S",
+            "bar": 9,
+            "qty": 4,
+            "part": "through",
+            "family": "bottom",
+            "grade": "SD420W",
+            "netMm": 7100,
+            "netKg": 144.272,
+            "a": 7100,
+            "b": null,
+            "radius": null,
+            "tail": null,
+            "start": 0,
+            "end": 7100
+          },
+          {
+            "mark": "2F-X15-B02",
+            "shape": "S",
+            "bar": 9,
+            "qty": 2,
+            "part": "middle",
+            "family": "bottom",
+            "grade": "SD420W",
+            "netMm": 4260,
+            "netKg": 43.2816,
+            "a": 4260,
+            "b": null,
+            "radius": null,
+            "tail": null,
+            "start": 1420,
+            "end": 5680
+          },
+          {
+            "mark": "2F-X15-S01",
+            "shape": "S",
+            "bar": 5,
+            "qty": 4,
+            "part": "both",
+            "family": "side",
+            "grade": "SD420W",
+            "netMm": 7100,
+            "netKg": 44.304,
+            "a": 7100,
+            "b": null,
+            "radius": null,
+            "tail": null,
+            "start": 0,
+            "end": 7100
+          },
+          {
+            "mark": "2F-X15-H01",
+            "shape": "H",
+            "bar": 4,
+            "qty": 55,
+            "part": "all",
+            "family": "ties",
+            "grade": "SD420W",
+            "netMm": 2374.3,
+            "netKg": 129.802981,
+            "a": 457.3,
+            "b": 757.3,
+            "radius": 32,
+            "tail": 0,
+            "start": 50,
+            "end": 7050
+          }
+        ],
+        "ties": {
+          "left": 12,
+          "right": 12,
+          "mid": 31,
+          "stations": 55,
+          "mult": 1,
+          "gap": 4.8,
+          "pitches": [
+            10.0,
+            15.0,
+            10.0
+          ],
+          "cover": 40
+        },
+        "kg": 549.214181,
+        "span": 7.1
+      }
+    },
+    {
+      "uid": "3F-Y10",
+      "id": "3B10",
+      "level": "3F",
+      "axis": "Y",
+      "start": [
+        14400,
+        6000
+      ],
+      "end": [
+        14400,
+        12600
+      ],
+      "grid": "B3–C3",
+      "section": [
+        45,
+        75
+      ],
+      "span": 5.9,
+      "kg": 305.9296932,
+      "ties": {
+        "left": 10,
+        "right": 10,
+        "mid": 26,
+        "stations": 46,
+        "mult": 1,
+        "gap": 4.0,
+        "pitches": [
+          10.0,
+          15.0,
+          10.0
+        ],
+        "cover": 40
+      },
+      "spans": {
+        "planCentre": 6600,
+        "planDeduct": 700,
+        "planClear": 5900,
+        "detailCentre": 6600,
+        "detailDeduct": 700,
+        "detailClear": 5900,
+        "centreDelta": 0,
+        "deductDelta": 0,
+        "delta": 0,
+        "code": "same",
+        "planWidths": [
+          700,
+          700
+        ],
+        "detailWidths": [
+          700,
+          700
+        ]
+      },
+      "planPage": 2,
+      "detailPage": 8,
+      "issue": "continuity",
+      "en": "Confirm continuity at both supports before adding extensions.",
+      "zh": "請先確認兩端支承處的鋼筋接續方式，再計算延伸長度。",
+      "rows": [
+        {
+          "mark": "3F-Y10-T01",
+          "shape": "S",
+          "bar": 8,
+          "qty": 3,
+          "part": "through",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 5900,
+          "netKg": 70.446,
+          "a": 5900,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 5900
+        },
+        {
+          "mark": "3F-Y10-T02",
+          "shape": "S",
+          "bar": 8,
+          "qty": 2,
+          "part": "left",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 1770,
+          "netKg": 14.0892,
+          "a": 1770,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 1770
+        },
+        {
+          "mark": "3F-Y10-T03",
+          "shape": "S",
+          "bar": 8,
+          "qty": 2,
+          "part": "right",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 1770,
+          "netKg": 14.0892,
+          "a": 1770,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 4130,
+          "end": 5900
+        },
+        {
+          "mark": "3F-Y10-B01",
+          "shape": "S",
+          "bar": 8,
+          "qty": 3,
+          "part": "through",
+          "family": "bottom",
+          "grade": "SD420W",
+          "netMm": 5900,
+          "netKg": 70.446,
+          "a": 5900,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 5900
+        },
+        {
+          "mark": "3F-Y10-B02",
+          "shape": "S",
+          "bar": 8,
+          "qty": 2,
+          "part": "middle",
+          "family": "bottom",
+          "grade": "SD420W",
+          "netMm": 3540,
+          "netKg": 28.1784,
+          "a": 3540,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 1180,
+          "end": 4720
+        },
+        {
+          "mark": "3F-Y10-S01",
+          "shape": "S",
+          "bar": 5,
+          "qty": 2,
+          "part": "both",
+          "family": "side",
+          "grade": "SD420W",
+          "netMm": 5900,
+          "netKg": 18.408,
+          "a": 5900,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 5900
+        },
+        {
+          "mark": "3F-Y10-H01",
+          "shape": "H",
+          "bar": 4,
+          "qty": 46,
+          "part": "all",
+          "family": "ties",
+          "grade": "SD420W",
+          "netMm": 1974.3,
+          "netKg": 90.2728932,
+          "a": 357.3,
+          "b": 657.3,
+          "radius": 32,
+          "tail": 0,
+          "start": 50,
+          "end": 5850
+        }
+      ],
+      "groups": {
+        "top": [
+          [
+            "5-#8"
+          ],
+          [
+            "3-#8"
+          ],
+          [
+            "5-#8"
+          ]
+        ],
+        "bottom": [
+          [
+            "3-#8"
+          ],
+          [
+            "5-#8"
+          ],
+          [
+            "3-#8"
+          ]
+        ]
+      },
+      "detailKg": null,
+      "old": null
+    },
+    {
+      "uid": "4F-X09",
+      "id": "4G09",
+      "level": "4F",
+      "axis": "X",
+      "start": [
+        14400,
+        6000
+      ],
+      "end": [
+        22200,
+        6000
+      ],
+      "grid": "B3–B4",
+      "section": [
+        65,
+        90
+      ],
+      "span": 7.1,
+      "kg": 419.4112,
+      "ties": {
+        "left": 12,
+        "right": 12,
+        "mid": 31,
+        "stations": 55,
+        "mult": 2,
+        "gap": 4.8,
+        "pitches": [
+          10.0,
+          15.0,
+          10.0
+        ],
+        "cover": 40
+      },
+      "spans": {
+        "planCentre": 7800,
+        "planDeduct": 700,
+        "planClear": 7100,
+        "detailCentre": 7800,
+        "detailDeduct": 700,
+        "detailClear": 7100,
+        "centreDelta": 0,
+        "deductDelta": 0,
+        "delta": 0,
+        "code": "same",
+        "planWidths": [
+          700,
+          700
+        ],
+        "detailWidths": [
+          700,
+          700
+        ]
+      },
+      "planPage": 3,
+      "detailPage": 9,
+      "issue": "paired",
+      "en": "Confirm paired hoop widths and overlap. Hoop mass excluded.",
+      "zh": "雙箍寬度與重疊範圍待確認，暫不計入箍筋重量。",
+      "rows": [
+        {
+          "mark": "4F-X09-T01",
+          "shape": "S",
+          "bar": 9,
+          "qty": 4,
+          "part": "through",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 7100,
+          "netKg": 144.272,
+          "a": 7100,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 7100
+        },
+        {
+          "mark": "4F-X09-T02",
+          "shape": "S",
+          "bar": 9,
+          "qty": 2,
+          "part": "left",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 2130,
+          "netKg": 21.6408,
+          "a": 2130,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 2130
+        },
+        {
+          "mark": "4F-X09-T03",
+          "shape": "S",
+          "bar": 9,
+          "qty": 2,
+          "part": "right",
+          "family": "top",
+          "grade": "SD420W",
+          "netMm": 2130,
+          "netKg": 21.6408,
+          "a": 2130,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 4970,
+          "end": 7100
+        },
+        {
+          "mark": "4F-X09-B01",
+          "shape": "S",
+          "bar": 9,
+          "qty": 4,
+          "part": "through",
+          "family": "bottom",
+          "grade": "SD420W",
+          "netMm": 7100,
+          "netKg": 144.272,
+          "a": 7100,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 7100
+        },
+        {
+          "mark": "4F-X09-B02",
+          "shape": "S",
+          "bar": 9,
+          "qty": 2,
+          "part": "middle",
+          "family": "bottom",
+          "grade": "SD420W",
+          "netMm": 4260,
+          "netKg": 43.2816,
+          "a": 4260,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 1420,
+          "end": 5680
+        },
+        {
+          "mark": "4F-X09-S01",
+          "shape": "S",
+          "bar": 5,
+          "qty": 4,
+          "part": "both",
+          "family": "side",
+          "grade": "SD420W",
+          "netMm": 7100,
+          "netKg": 44.304,
+          "a": 7100,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 0,
+          "end": 7100
+        },
+        {
+          "mark": "4F-X09-H01",
+          "shape": "P",
+          "bar": 4,
+          "qty": 110,
+          "part": "all",
+          "family": "ties",
+          "grade": "SD420W",
+          "netMm": null,
+          "netKg": null,
+          "a": null,
+          "b": null,
+          "radius": null,
+          "tail": null,
+          "start": 50,
+          "end": 7050
+        }
+      ],
+      "groups": {
+        "top": [
+          [
+            "6-#9"
+          ],
+          [
+            "4-#9"
+          ],
+          [
+            "6-#9"
+          ]
+        ],
+        "bottom": [
+          [
+            "4-#9"
+          ],
+          [
+            "6-#9"
+          ],
+          [
+            "4-#9"
+          ]
+        ]
+      },
+      "detailKg": null,
+      "old": null
+    }
+  ],
+  "pair": [
+    {
+      "id": "2G15",
+      "start": [
+        14400,
+        12600
+      ],
+      "end": [
+        22200,
+        12600
+      ],
+      "section": [
+        55,
+        85
+      ],
+      "spans": {
+        "planCentre": 7800,
+        "planDeduct": 850,
+        "planClear": 6950,
+        "detailCentre": 7800,
+        "detailDeduct": 700,
+        "detailClear": 7100,
+        "centreDelta": 0,
+        "deductDelta": 150,
+        "delta": -150,
+        "code": "width",
+        "planWidths": [
+          700,
+          1000
+        ],
+        "detailWidths": [
+          700,
+          700
+        ]
+      },
+      "detailKg": 549.214181,
+      "kg": 537.8917268
+    },
+    {
+      "id": "2G16",
+      "start": [
+        22200,
+        12600
+      ],
+      "end": [
+        30000,
+        12600
+      ],
+      "section": [
+        55,
+        85
+      ],
+      "spans": {
+        "planCentre": 7800,
+        "planDeduct": 850,
+        "planClear": 6950,
+        "detailCentre": 7800,
+        "detailDeduct": 700,
+        "detailClear": 7100,
+        "centreDelta": 0,
+        "deductDelta": 150,
+        "delta": -150,
+        "code": "width",
+        "planWidths": [
+          1000,
+          700
+        ],
+        "detailWidths": [
+          700,
+          700
+        ]
+      },
+      "detailKg": 549.214181,
+      "kg": 537.8917268
+    }
+  ]
+}

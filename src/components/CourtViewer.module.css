@@ -58,3 +58,8 @@
  .hero div > button[aria-haspopup=dialog] span {display:none}
  .hero a[data-export], .hero button:disabled { font-size:.84rem; }
 }
+
+.review { scroll-margin-top:90px; }
+.record { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem .85rem; margin-top:1.2rem; padding:.65rem 1rem; background:#f5f4fc; border-radius:10px; font-variant-numeric:tabular-nums; }
+.record a { display:inline-flex; align-items:center; gap:.4em; min-height:42px; color:var(--iris); font-weight:600; }
+.record a:hover { text-decoration:underline; text-underline-offset:.2em; }

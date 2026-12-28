@@ -146,9 +146,9 @@ export default function ChangeDetection({ locale }: { locale: Locale }) {
         </nav>
         <section className={s.hero} aria-labelledby="change-title">
           <div className={s.intro}>
-            <h1 id="change-title">{zh ? "颱風過後，光復哪裡變了" : "What changed in Guangfu"}<span>{zh ? "？" : "?"}</span></h1>
-            <p>{zh ? "樺加沙颱風前後，相隔十天的兩張衛星影像，拍下了馬太鞍溪兩岸的變化。拖曳分隔線，看看原本綠色的田地變成了什麼樣子。" :
-              "Two satellite images, ten days apart. Drag the divider to see the fields along the Matai’an River before and after Typhoon Ragasa."}</p>
+            <h1 id="change-title">{zh ? "颱風過後，先去哪裡現勘" : "After the typhoon, where do you look first"}<span>{zh ? "？" : "?"}</span></h1>
+            <p>{zh ? "拖曳分隔線，比對樺加沙颱風前後相隔十天的花蓮光復衛星影像。切換至「綠度下降範圍」，看看馬太鞍溪兩岸哪些田區值得優先現勘。" :
+              "Compare satellite images of Guangfu taken ten days apart, before and after Typhoon Ragasa. Switch to “Greenness loss” to choose which fields to check on site."}</p>
             <div className={s.actions}>
               <a className={p.primary} href={mapUrl} target="_blank" rel="noopener" aria-label={zh ? "開啟 3D 互動地圖（另開分頁）" : "Explore in 3D (opens in a new tab)"}>
                 {zh ? "探索 3D 地圖" : "Explore in 3D"}<StrideIcon name="diagonal" />
@@ -161,12 +161,13 @@ export default function ChangeDetection({ locale }: { locale: Locale }) {
           <Compare locale={locale} />
         </section>
         <Findings locale={locale} />
-        <aside className={s.match}>
-          <h3>{zh ? "河對岸的變化也很像" : "A match across the river"}</h3>
-          <p>{zh ? <>我們以 C4 為參考，請 Clay 比對另外 18 區，發現河對岸的 <strong>B4</strong> 變化最相似。全區綠度下降的 372.6 公頃中，B4 占了 <strong>38.36 公頃（10.3%）</strong>。實際災損仍需現勘確認。</> :
-            <>We chose C4 as a reference and asked Clay to compare 18 other areas. <strong>B4</strong>, across the river, showed the closest match. It accounted for <strong>38.36 ha (10.3%)</strong> of the 372.6 ha where greenness fell. Field crews can use this map to check for damage.</>}</p>
+        <aside id="tile-check" className={s.match+" "+s.tileCheck}>
+          <h3>{zh ? "現勘 C4 後，下一站去哪裡？" : "After C4, where should crews look next?"}</h3>
+          <p>{zh ? <>若按綠度下降面積排序，C4 有 <strong>86.68 公頃</strong>，其次是 D4 的 <strong>48.45 公頃</strong>。若請 Clay 比對另外 18 區的變化型態，最像 C4 的是河對岸的 <strong>B4</strong>。全區綠度下降的 372.6 公頃中，B4 占了 38.36 公頃（10.3%）。實際災損仍須現勘確認。</> :
+            <>By area of greenness decline, <strong>D4</strong> came second with 48.45 ha behind C4’s 86.68 ha. When Clay compared 18 other tiles for similar patterns, <strong>B4</strong> across the river was the closest match. It accounted for 38.36 ha (10.3%) of the 372.6 ha total. Crews need to check actual damage on site.</>}</p>
         </aside>
         <div className={s.files}>
+          <a href="/construction/guangfu/Guangfu-Clay-Rankings.csv" download><StrideIcon name="down" />{zh ? "比對 19 區排名" : "Compare all 19 tiles"} <span>CSV</span></a>
           <a href="/construction/guangfu/Guangfu-Review.pdf" download="Guangfu-Review.pdf"><StrideIcon name="down" />{zh ? "下載案例報告" : "Download case study"} <span>PDF</span></a>
           <a href="/construction/guangfu/PrimeStride-Guangfu-Sample.zip" download="PrimeStride-Guangfu-Sample.zip"><StrideIcon name="down" />{zh ? "下載 GIS 範例" : "Download GIS sample"} <span>ZIP</span></a>
         </div>
@@ -181,7 +182,6 @@ export default function ChangeDetection({ locale }: { locale: Locale }) {
                 <a className={s.dataLink} href="/construction/guangfu/Guangfu-Spatial-Overlap.csv" download>{zh ? "下載各次圈選統計（CSV）" : "Download counts for each run (CSV)"}</a>
               </dd></div>
               <div><dt>{zh ? "變化排名與相似度" : "Two Clay rankings"}</dt><dd>{zh ? "我們以四個波段執行 Clay v1.5，保留影像可用率至少 90% 且四個波段皆有資料的 19 區，每區邊長 1.28 公里。「變化排名」比較每區前後兩期的影像特徵差異。「尋找相似區域」則比較各區的變化模式與參考區有多相似。" : "We ran Clay v1.5 locally with four bands. We kept 19 tiles with all four bands and at least 90% usable imagery. Each tile is 1.28 km across. Rank changes compares each tile with itself over time. Find similar areas compares its change pattern with a reference tile you choose."}
-                <a className={s.dataLink} href="/construction/guangfu/Guangfu-Clay-Rankings.csv" download>{zh ? "下載 19 區排名（CSV）" : "Download rankings for all 19 tiles (CSV)"}</a>
               </dd></div>
             </dl>
             <p className={s.credit} lang="en">Contains modified Copernicus Sentinel data 2025. Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.</p>
@@ -211,10 +211,10 @@ export default function ChangeDetection({ locale }: { locale: Locale }) {
         )}
         <section className={s.contact}>
           <div>
-            <h2>{zh ? "想比對自己的影像嗎？" : "Have two images of the same site?"}</h2>
+            <h2>{zh ? "您想追蹤哪個地點的變化？" : "Have two images of the same site?"}</h2>
             <p>{service.about}</p>
           </div>
-          <Link className={p.primary} href={`/${locale}/contact?p=construction`}>{zh ? "預約示範" : "Book a demo"}<StrideIcon name="next" /></Link>
+          <Link className={p.primary} href={`/${locale}/contact?p=construction&service=site`}>{zh ? "討論影像比對" : "Discuss a site comparison"}<StrideIcon name="next" /></Link>
         </section>
         {playing && <ConstructionFilm locale={locale} film="guangfu" onClose={() => setPlaying(false)} />}
       </div>

@@ -110,3 +110,6 @@
   .chartTitle { gap:.35rem; }
   .exports { column-gap:.9rem; }
 }
+
+.node { display:flex; gap:.25rem .75rem; flex-wrap:wrap; margin-top:.9rem; font-size:.92rem; line-height:1.5; color:var(--soft); }
+.node strong { color:var(--ink); font-variant-numeric:tabular-nums; }

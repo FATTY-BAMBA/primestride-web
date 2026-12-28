@@ -73,9 +73,9 @@ test('original point and box prompts scale independently on each axis, with no p
 test('the service card opens the localized route with matching canonical and alternate links', () => {
   const construction = load('content/construction.ts');
   const { default: Gallery } = load('components/ConstructionGallery.tsx', {
-    '@/content/construction': construction, '@/content/zhoumei': { courts: [] },
+    '@/content/construction': construction, '@/content/serviceInquiries': load('content/serviceInquiries.ts'),
     'next/image': () => null, 'next/link': 'a', './StrideIcon': () => null,
-    './ConstructionFilm': { duration: {}, filmTitles: () => ({}) },
+    './ServiceExamples': () => null, './ConstructionFilm': { duration: {}, filmTitles: () => ({}) },
   });
   const route = load('app/[locale]/services/infrastructure-inspection/page.tsx', {
     '@/i18n': { isLocale: () => true }, '@/components/BridgeViewer': ({locale}) => locale, 'next/navigation': {},

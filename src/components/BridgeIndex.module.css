@@ -1,0 +1,34 @@
+.index { scroll-margin-top:104px; }
+.content { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4.5rem); align-items:start; padding-bottom:2rem; }
+.model { border-radius:14px; background:radial-gradient(ellipse at center, #fff 0%,#f3f4fa 76%); overflow:hidden; }
+.scene { width:100%; display:block; touch-action:pan-y; cursor:grab; user-select:none; }
+.scene [data-part] { cursor:pointer; }
+.scene:active,.scene:active [data-part] { cursor:grabbing; }
+.orbit,.orbit label,.types,.links { display:flex; align-items:center; flex-wrap:wrap; }
+.orbit { gap:.2em 1em; margin:0 5% 2%; font-size:.9rem; }
+.orbit label { gap:.55em; min-height:44px; cursor:pointer; }
+.orbit label:first-child { flex:1 0 120px; }
+.orbit input { cursor:pointer; accent-color:var(--iris); }
+.orbit input[type=range] { width:70px; flex:1 0 auto; }
+.orbit input[type=checkbox] { width:17px; height:17px; }
+.info p { line-height:1.55; color:var(--soft); }
+.types { gap:.5rem; margin:1.15em 0; }
+.types button { padding:.5em 1.2em; min-height:44px; border:1px solid var(--line); border-radius:8px; font-weight:600; }
+.types button[aria-pressed=true] { background:var(--iris); color:white; border-color:var(--iris); }
+.entry { display:grid; grid-template-columns:minmax(70px,24%) 1fr; gap:5%; border-top:1px solid var(--line); padding:1rem 0 .4rem; }
+.entry img { display:block; width:100%; height:auto; border-radius:7px; }
+.entry strong,.entry span { display:block; line-height:1.4; }
+.entry span { color:var(--soft); font-size:.92em; margin-top:.1rem; }
+.links { column-gap:1.15em; font-size:.95rem; }
+.links button { min-height:42px; font-weight:600; color:var(--iris); }
+.links button:hover { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:850px) {
+  .content { grid-template-columns:1fr; }
+  .scene { max-height:365px; }
+  .entry img { max-width:130px; }
+}
+@media(max-width:480px) {
+  .entry { gap:.75rem; }
+  .links { column-gap:.9em; font-size:.86rem; }
+  .orbit { font-size:.8rem; }
+}

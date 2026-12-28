@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n";
 import type { Dictionary } from "@/dictionaries/en";
+import { serviceInquiries } from "@/content/serviceInquiries";
 import { catalog } from "@/content/catalog";
 import LangToggle from "./LangToggle";
 import StrideIcon from "./StrideIcon";
@@ -20,11 +21,14 @@ export default function Nav({ locale, dict }: { locale: Locale; dict: Dictionary
   const base = `/${locale}`;
   const zh = locale === "zh";
   const services = pathname === `${base}/services` || pathname.startsWith(`${base}/services/`);
-  const booking = `${base}/contact` + (services ? "?p=construction" :
+  const service = services && serviceInquiries.find(({ slug }) => pathname === `${base}/services/${slug}`);
+  const booking = `${base}/contact` + (service ? `?p=construction&service=${service.id}` :
+    services ? "?p=construction" :
     pathname.endsWith("/stridebrain") ? "?p=stridebrain" :
     pathname.includes("/products/") ? "?p=" + pathname.split("/").pop() : "");
   const onContact = pathname === `${base}/contact`;
-  const action = services ? (zh ? "討論專案" : "Project inquiry") :
+  const action = service ? service[locale] :
+    services ? (zh ? "討論專案" : "Project inquiry") :
     onContact ? (zh ? "聯絡我們" : "Contact us") : null;
   const destination = onContact ? "#project-inquiry" : booking;
   const close = () => { setMenu(false); setProducts(false); };

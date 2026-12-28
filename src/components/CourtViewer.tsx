@@ -47,9 +47,9 @@ export default function CourtViewer({ locale }: { locale: Locale }) {
         </nav>
         <section className={s.hero + " " + v.hero} id="demo" aria-labelledby="court-title">
           <div className={s.intro}>
-            <h1 id="court-title">{zh ? "四座球場要重鋪幾平方公尺" : "How much needs resurfacing"}<span>{zh ? "？" : "?"}</span></h1>
-            <p>{zh ? "我們用 AI 從空拍圖找出臺北洲美的四座網球場。點選球場，就能試算綠色鋪面面積並下載 CAD 圖，不含紅色外圍。" :
-              "We used AI to trace four tennis courts in Taipei. Pick the courts you want to resurface. The drawing covers the green areas and excludes the red surrounds."}</p>
+            <h1 id="court-title">{zh ? "球場重鋪，報價面積怎麼算" : "What area goes in your quote"}<span>{zh ? "？" : "?"}</span></h1>
+            <p>{zh ? "這次只重鋪綠色場地，紅色外圍不計。點選臺北洲美的網球場，試算總面積，再對照空拍影像和 CAD 圖上的邊界。" :
+              "You’re resurfacing only the green part of each court. Select the courts in Zhoumei, Taipei, to total the area. Check the CAD outlines against the aerial photo."}</p>
             <div className={v.readout} role="status" aria-live="polite" aria-atomic="true">
               <strong>{number.format(area)} <span>m²</span></strong>
               <span>{zh ? `已選 ${chosen.length} / 4 座球場` : `${chosen.length} of 4 courts selected`}</span>
@@ -120,11 +120,17 @@ export default function CourtViewer({ locale }: { locale: Locale }) {
             <figcaption>{zh ? "臺北市北投區洲美里 · 2021 年 4 月 22 日" : "Zhoumei, Taipei · 22 Apr 2021"} · BigGIS</figcaption>
           </figure>
         </section>
-        <section className={s.findings} aria-labelledby="review-title">
+        <section id="court-review" className={s.findings+" "+v.review} aria-labelledby="review-title">
           <div className={s.results}>
             <h2 id="review-title">{zh ? "C-02 的邊界在哪裡" : "Where does C-02 end"}<span>{zh ? "？" : "?"}</span></h2>
-            <p>{zh ? "東側和南側都看得到重複的白線。因為要估算鋪面面積，我們沿著紅綠色交界描繪，在東側內縮處多加了兩個頂點。" :
-              "Two sets of white lines are visible along the east and south edges. To measure the paving, we followed the colour change from green to red. Two extra vertices capture the step along the east edge."}</p>
+            <p>{zh ? "東側和南側都看得到重複的白線。因為要估算鋪面面積，我們沿著紅綠色交界描繪，在東側內縮處多加了兩個頂點。請用 DXF 圖元代碼 39 核對數量表中的 C-02。" :
+              "The east and south edges have double white lines. For resurfacing, we traced the green–red boundary and added two vertices at the step on the east side. Match DXF handle 39 to the C-02 row in the quantity table."}</p>
+            <div className={v.record}>
+              <span><strong>C-02</strong> · {number.format(courts[1].area)} m² · {courts[1].outline.split(" ").length} {zh ? "個頂點" : "vertices"}</span>
+              <a href={folder + "/exports/zhoumei-2.zip"} download="Zhoumei-C-02.zip">
+                <StrideIcon name="down" />{zh ? "下載 C-02 圖面與數量表" : "C-02 DXF + CSV"}
+              </a>
+            </div>
             <p>{zh ? "這份圖依 2021 年影像繪製，尚未經現地測量驗證。設計或計價前，請先核對現況、施作範圍與測量控制點。" :
               "We haven’t verified the 2021 image against a field survey. Before design or pricing, check the work limits and coordinates on site."}</p>
             <a className={s.rank} href={review + "-" + edge} target="_blank" rel="noopener">
@@ -193,11 +199,11 @@ export default function CourtViewer({ locale }: { locale: Locale }) {
         </div>
         <section className={s.contact}>
           <div>
-            <h2>{zh ? "想用自己的空拍圖試試看嗎？" : "Have an aerial image of your site?"}</h2>
+            <h2>{zh ? "您的空拍圖上，哪些範圍需要計算面積？" : "What do you need to measure on your site?"}</h2>
             <p>{zh ? "帶一張正射影像和一份常用圖檔，我們一起確認要描繪的範圍、坐標系統和驗收方式。" :
               "Bring an orthophoto and a sample drawing. We’ll agree on which features to trace, the coordinate system and how your team will check the result."}</p>
           </div>
-          <Link className={p.primary} href={`/${locale}/contact?p=construction`}>{zh ? "預約示範" : "Book a demo"}<StrideIcon name="next" /></Link>
+          <Link className={p.primary} href={`/${locale}/contact?p=construction&service=aerial`}>{zh ? "討論試繪範圍" : "Discuss a sample drawing"}<StrideIcon name="next" /></Link>
         </section>
         {playing && <ConstructionFilm locale={locale} film="zhoumei" onClose={() => setPlaying(false)} />}
       </div>
