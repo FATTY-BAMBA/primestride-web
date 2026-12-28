@@ -191,7 +191,7 @@
 .checks { border-top:1px solid var(--line); padding-top:var(--gap); margin-top:var(--gap); }
 .services .checks h2 { font-size:clamp(1.7rem,2.5vw,2.75rem); }
 .checks h2:lang(zh) { letter-spacing:-.02em; line-height:1.3; }
-.checks ol { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.6vw,48px); margin-top:clamp(24px,2.6vw,44px); padding:0; }
+.checks ol { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,3vw,52px) clamp(24px,4vw,76px); margin-top:clamp(24px,2.6vw,44px); padding:0; }
 .checks li { border-top:2px solid var(--iris); padding-top:1.1em; }
 .checks h3 { font-size:clamp(1.12rem,1.4vw,1.5rem); line-height:1.25; letter-spacing:-.035em; text-wrap:balance; }
 .checks h3:lang(zh) { letter-spacing:0; line-height:1.4; }

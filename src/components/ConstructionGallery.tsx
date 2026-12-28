@@ -34,10 +34,12 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
     ["交付的是檔案，不是另一套系統", "依您的圖層、單位與表單交付 DXF、CSV 與 PDF，用團隊現有的軟體就能開啟。"],
     ["AI 先標示，工程師做判定", "我們標出疑似異狀、被遮蔽的邊界與互相矛盾的紀錄；尺寸、評等與簽證，仍由您的檢測人員或技師決定。"],
     ["無法確認的地方，會寫清楚", "交付前依資料類型檢查比例、套合與涵蓋範圍，並列出仍需現場確認的項目。"],
+    ["資料怎麼處理，先講清楚", "可先提供已遮蔽的資料範例。傳送完整資料前，我們會以書面約定處理地點、可存取的人員與刪除時間；如有需要，可先簽署保密協議。"],
   ] : [
     ["Files in your format, not another system", "You receive DXF, CSV and PDF files built on your layer names, units and forms, ready to open in the software your team already uses."],
     ["AI marks it, your engineer decides", "We flag suspected defects, hidden edges and conflicting records. Measurements, ratings and sign-off stay with your inspector or engineer."],
     ["We list what we could not confirm", "We check scale, alignment and coverage where they apply, and each delivery lists the items that still need confirming on site."],
+    ["Your data, on terms you set", "Start with a redacted sample. Before you send full data, we agree in writing where files are processed, who can open them and when they are deleted. NDA on request."],
   ];
 
   function playButton(key: Film) {
@@ -117,7 +119,7 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
         })}
       </div>
       <div className={s.checks}>
-        <h2>{zh ? "每一份成果，這樣把關" : "How every delivery is checked"}</h2>
+        <h2>{zh ? "每一件案子，這樣把關" : "How every job is handled"}</h2>
         <ol>
           {checks.map(([title, body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}
         </ol>
@@ -131,8 +133,8 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
         <div>
           <h2>{zh ? <><span className={s.phrase}>先從一座橋、</span><span className={s.phrase}>一段隧道</span><span className={s.phrase}>或一處工地開始</span></>
             : "Start with one bridge, one tunnel section or one site"}</h2>
-          <p>{zh ? "準備一份已遮蔽敏感資訊的資料範例，以及團隊慣用的圖檔或報表。我們會用 15 分鐘和您確認試作範圍、交付格式及驗收方式。" :
-            "Bring a redacted sample and a drawing or report your team already uses. In 15 minutes, we’ll agree on what to test, the delivery format and how your team will check the result."}</p>
+          <p>{zh ? "準備一份已遮蔽敏感資訊的資料範例，以及團隊慣用的圖檔或報表。我們會用 15 分鐘和您確認試作範圍、交付格式及驗收方式，再針對這份試作提供報價與交付日期，確認後才開始作業。" :
+            "Bring a redacted sample and a drawing or report your team already uses. In 15 minutes, we’ll agree on what to test, the delivery format and how your team will check the result. You then receive a quote and a delivery date for that sample before any work starts."}</p>
         </div>
         <Link className={p.primary} href={contact}>
           {zh ? "預約 15 分鐘專案討論" : "Request a 15-minute project call"} <StrideIcon name="next" />
