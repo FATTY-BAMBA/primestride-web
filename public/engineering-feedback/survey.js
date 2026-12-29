@@ -3,7 +3,6 @@
 const $=id=>document.getElementById(id);
 let english=false, stage=0, current=-1;
 let pending=false, submitted=false;
-const watching=location.pathname.endsWith('/feedback/video');
 const endpoint='https://formspree.io/f/xykrerqj';
 const codes=['structural','aerial-cad','change','lidar','bridge','tunnel','annotation','other','none'];
 const needsContact=()=>current!==8 && [1,2,3].includes($('decision').selectedIndex);
@@ -57,10 +56,6 @@ services.forEach(([zh,en,group],i)=>{
  });
  radios.push(r);wrap.append(r,s);$(group).append(wrap);
 });
-const elements=document.querySelectorAll('[data-en]');
-elements.forEach(n=>n.dataset.zh=n.textContent);
-const prompts=document.querySelectorAll('[data-ph]');
-prompts.forEach(n=>n.dataset.zhph=n.placeholder);
 function render(){
  const sel=id=>$(id).options[$(id).selectedIndex].textContent;
  const row=(name,value)=>name+(english?' — ':'｜')+value;
@@ -78,7 +73,7 @@ function render(){
 }
 function pause(){ $('clipen').pause();$('clipzh').pause() }
 function show(i){
- stage=i;pause();
+ stage=i;pause();remember();
  document.querySelectorAll('.step').forEach((node,j)=>{if(i===j)node.setAttribute('aria-current','step');else node.removeAttribute('aria-current')});
  sections.forEach((s,j)=>$(s).hidden=i!==j);
  $('main').classList.toggle('wide',i===1);
@@ -88,16 +83,6 @@ function show(i){
  if(i===2){updateContact();render()}
  (i===1?$('surveyHeading'):$(sections[i])).querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);
 }
-$('lang').onclick=()=>{
- pause();
- english=!english;$('clipzh').hidden=english;$('clipen').hidden=!english;document.documentElement.lang=t('zh-Hant-TW','en');
- document.title=watching?t('工程分析與數位化 · PrimeStride AI','Engineering intelligence & digitalisation · PrimeStride AI'):t('工程實務小調查 · PrimeStride AI','Project feedback · PrimeStride AI');
- const lang=$('lang').querySelector('span');lang.textContent=t('English','繁體中文');lang.lang=t('en','zh-Hant-TW');
- elements.forEach(n=>n.textContent=t(n.dataset.zh,n.dataset.en));prompts.forEach(n=>n.placeholder=t(n.dataset.zhph,n.dataset.ph));
- $('servicesLink').href=t('/zh/services','/en/services');
- $('startSurvey').href=t('/feedback','/en/feedback');
- cue();if(stage===2)render();
-};
 $('noTask').onchange=()=>{$('task').disabled=$('noTask').checked;$('detail').hidden=$('noTask').checked;$('needTask').hidden=true};
 $('task').oninput=()=>$('needTask').hidden=true;
 $('toVideo').onclick=()=>{if(!$('noTask').checked&&!$('task').value.trim()){$('needTask').hidden=false;$('task').focus();return}show(1)};
@@ -112,7 +97,7 @@ $('clear').onclick=()=>{
  [...estimates,'decision'].forEach(id=>$(id).selectedIndex=0);
  radios.forEach(r=>r.checked=false);$('extra').hidden=true;$('needChoice').hidden=true;
  [$('clipzh'),$('clipen')].forEach(v=>{if(v.readyState)v.currentTime=0});
- show(0);
+ forget();show(0);
 };
 $('copy').onclick=async()=>{
  let ok=false;
@@ -174,10 +159,10 @@ $('submit').onclick=async()=>{
   if(!response.ok || response.redirected)throw Error('Request rejected');
   const result=await response.json();
   if(result?.ok!==true || result.errors?.length || result.error)throw Error('Unconfirmed');
-  submitted=true;
+  submitted=true;forget();
   show(3);
   $('email').value='';$('why').value='';$('task').value='';$('message').value='';
-  answers.fill('');
+  answers.fill('');followups.fill(0);
  }catch{
   $('sendError').hidden=false;
  }finally{
@@ -189,12 +174,64 @@ $('submit').onclick=async()=>{
  }
 };
 
-if(location.pathname.startsWith('/en/'))$('lang').onclick();
-if(watching){
- document.title=t('工程分析與數位化 · PrimeStride AI','Engineering intelligence & digitalisation · PrimeStride AI');
- // Keep the standalone video free of form controls and retain the credits.
- for(const id of ['steps','first','foot','surveyHeading','surveyChoices'])$(id).hidden=true;
- for(const id of ['second','watchHeading','startSurvey'])$(id).hidden=false;
- $('main').classList.add('watch');
+/* Only the active tab holds the survey draft. Exclude email, honeypot and preview content. */
+const draftKey = 'primestride:engineering:v3';
+const expiry = 2 * 60 * 60 * 1000;
+let canSave = true;
+function unavailable(){
+ canSave=false;
+ const hint=$('draftNote');
+ hint.dataset.en='This browser can’t save a draft. Keep this tab open until you finish.';
+ hint.dataset.zh='這個瀏覽器無法暫存草稿。填寫完成前，請保留這個分頁。';
+ hint.textContent=t(hint.dataset.zh,hint.dataset.en);
 }
+function forget(){
+ try { sessionStorage.removeItem(draftKey); }catch{unavailable()}
+}
+function remember(){
+ if(!canSave || submitted || stage===3)return;
+ const chosen=choice();
+ const task=$('task').value;
+ const none=$('noTask').checked;
+ const optional=estimates.map(k=>$(k).selectedIndex);
+ if(!task&&!none&&!chosen&&!optional.some(Boolean)&&current===-1){forget();return}
+ if(current>=0){answers[current]=$('why').value;followups[current]=$('decision').selectedIndex}
+ try{
+   sessionStorage.setItem(draftKey,JSON.stringify({until:Date.now()+expiry,stage,task,none,optional,details:$('detail').open,
+     current,answers,followups}));
+ }catch{unavailable()}
+}
+function restore(){
+ let raw;
+ try {raw=sessionStorage.getItem(draftKey)}catch{unavailable();return}
+ if (!raw)return;
+ try{
+  const row=JSON.parse(raw);
+  const valid=(n,count)=>Number.isInteger(n)&&n>=0&&n<count;
+  if(!Number.isFinite(row.until)||row.until<Date.now()||!valid(row.stage,3)||
+    typeof row.task!=='string'||typeof row.none!=='boolean'||(row.current!==-1&&!valid(row.current,services.length))||
+    row.answers.length!==services.length||row.followups.length!==services.length||
+    !row.answers.every(a=>typeof a==='string')||!row.followups.every(n=>valid(n,$('decision').options.length))||
+    row.optional.length!==estimates.length||!row.optional.every((n,i)=>valid(n,$(estimates[i]).options.length)))return forget();
+  $('task').value=row.task.slice(0,170);
+  $('noTask').checked=row.none;
+  $('noTask').onchange();
+  $('detail').open=!!row.details;
+  estimates.forEach((id,i)=>$(id).selectedIndex=row.optional[i]);
+  services.forEach((_,i)=>{answers[i]=row.answers[i].slice(0,180);followups[i]=row.followups[i]});
+  if(row.current>=0){
+    const selected=radios[row.current];
+    selected.checked=true;
+    selected.dispatchEvent(new Event('change'));
+  }
+  if(row.stage>0 && ($('task').value.trim()||row.none))show(row.stage===2 && current===-1 ? 1 : row.stage);
+ }catch{forget()}
+}
+document.addEventListener('prime-language',ev=>{english=ev.detail; cue(); if(stage===2)render()});
+document.dispatchEvent(new Event('prime-ready'));
+restore();
+for(const ev of ['change','input']) $('main').addEventListener(ev,remember);
+window.addEventListener('pagehide',remember);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()});
+
 })();

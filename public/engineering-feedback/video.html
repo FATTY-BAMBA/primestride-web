@@ -1,4 +1,3 @@
-<!-- Standalone film shares the survey logic. Keep open-graph and initial visibility specific to this route. -->
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -12,167 +11,77 @@
 <meta property="og:site_name" content="PrimeStride AI">
 <meta property="og:title" content="PrimeStride AI · 工程分析與數位化">
 <meta property="og:description" content="同一支梁，鋼筋估算量怎麼差了 11.32 公斤？｜See how a drawing revision changed one beam’s steel estimate.">
-<meta property="og:image" content="https://www.primestrideai.com/engineering-feedback/film.png?v=2">
+<meta property="og:image" content="https://www.primestrideai.com/engineering-feedback/film.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PrimeStride AI · 工程分析與數位化 / Engineering intelligence &amp; digitalisation">
-<link rel="stylesheet" href="/engineering-feedback/survey.css">
-<script defer src="/engineering-feedback/survey.js"></script>
+<link rel="preload" href="/fonts/Inter-700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/engineering-feedback/survey.css?v=3">
+<script defer src="/engineering-feedback/brand.js?v=3"></script>
+
 </head>
-<body>
-<header>
-<div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M0 28L4 14H12L8 28Z" opacity=".55"/><path d="M11 28L17 8H25L19 28Z" opacity=".78"/><path d="M22 28L30 1H38L30 28Z"/></svg>PrimeStride<span>AI</span></div>
-<button id="lang" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span lang="en">English</span></button>
-</header>
-<main id="main">
-<noscript>請開啟 JavaScript 後重新整理。Please enable JavaScript to complete this survey.</noscript>
-<div class="steps" id="steps" hidden>
-<div class="step" aria-current="step"><b>1</b><span data-en="Your work">聊工作</span></div><div class="rule"></div>
-<div class="step"><b>2</b><span data-en="Demo">看案例</span></div><div class="rule"></div>
-<div class="step"><b>3</b><span data-en="Reply">回覆</span></div>
+<body class="watch">
+<header class="sitehead"><div class="wrap inner">
+<a class="brand" data-site="" href="/zh"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>PrimeStride AI</strong><small>首越人工智慧</small></a>
+<nav aria-label="主要導覽" id="siteNav"><a class="services" data-site="/services" href="/zh/services" data-en="Services">工程服務</a><a class="about" data-site="/about" href="/zh/about" data-en="About">關於首越</a></nav>
+<div class="actions"><button type="button" id="lang" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="both"><b>繁中</b> / <b>EN</b></span><span data-en="繁中" class=other>EN</span></button><a class="demo" data-site="/contact?p=construction" href="/zh/contact?p=construction" data-en="Book a demo">預約示範</a></div>
+</div></header>
+<main>
+<section class="hero">
+<div class="sky"></div>
+<div class="wrap herogrid">
+<div class="intro">
+<p class="eyebrow"><span data-en="Engineering services">工程服務介紹</span><span class="duration"><span data-en="37 seconds">37 秒</span></span></p>
+<h1><span data-en="Engineering intelligence.">工程判斷，</span> <em data-en="Grounded in evidence.">有據可循。</em></h1>
 </div>
-<section id="first" hidden>
-<p class="kicker" data-en="Project feedback · About 2 minutes">工程實務小調查 ・ 約 2 分鐘</p>
-<h1 tabindex="-1" id="tasklabel" data-en="What slowed your team down on your last project?">上個案子裡，哪件事比預期更花時間？</h1>
-<p class="lead" data-en="One sentence is enough. Leave out names and confidential project details.">簡單寫一句就好。請略過人名、案名和機密資訊。</p>
-<textarea autocomplete="off" id="task" rows="2" maxlength="170" aria-labelledby="tasklabel" data-ph="Our team spent a lot of time on…" placeholder="上次我們花了很多時間在……"></textarea>
-<label class="check"><input type="checkbox" id="noTask"><span data-en="Nothing comes to mind">目前想不到</span></label>
-<details id="detail">
-<summary data-en="Frequency, time and cost (optional)">頻率、工時與費用（選填）</summary>
-<p class="note" data-en="These estimates are optional. Share only what you’re comfortable sharing.">以下都可跳過。方便的話，提供大概的數字就好。</p>
-<div class="grid">
-<label><span data-en="How often in the past 3 months?">近三個月做了幾次？</span><select id="freq">
-<option value="" data-en="Skip">先跳過</option>
-<option data-en="0 times">0 次</option>
-<option data-en="Once">1 次</option>
-<option data-en="2–3 times">2–3 次</option>
-<option data-en="4–10 times">4–10 次</option>
-<option data-en="11+ times">11 次以上</option>
-</select></label>
-<label><span data-en="Total hours across the team last time?">上次團隊合計花了多少工時？</span><select id="hours">
-<option value="" data-en="Skip">先跳過</option>
-<option data-en="Under 1 hour">不到 1 小時</option>
-<option data-en="1 to under 4 hours">1 至未滿 4 小時</option>
-<option data-en="4 to under 8 hours">4 至未滿 8 小時</option>
-<option data-en="8 to under 24 hours">8 至未滿 24 小時</option>
-<option data-en="24+ hours">24 小時以上</option>
-</select></label>
-<label><span data-en="Who did the work last time?">上次由誰處理？</span><select id="past">
-<option value="" data-en="Skip">先跳過</option>
-<option data-en="Our own team">團隊自行處理</option>
-<option data-en="We paid an outside firm">付費委外處理</option>
-<option data-en="Our team and an outside firm">部分自行處理，部分委外</option>
-<option data-en="We put it on hold">先擱置，還沒處理</option>
-<option data-en="Other">其他</option>
-</select></label>
-<label><span data-en="Rough cost last time, including labour?">上次含人力成本，約花了多少錢？</span><select id="cost">
-<option value="" data-en="Skip">先跳過</option>
-<option data-en="Under NT$5,000">不到 5,000 元</option>
-<option data-en="NT$5,000–19,999">5,000 至 19,999 元</option>
-<option data-en="NT$20,000–49,999">20,000 至 49,999 元</option>
-<option data-en="NT$50,000–99,999">50,000 至 99,999 元</option>
-<option data-en="NT$100,000 or more">10 萬元以上</option>
-</select></label>
+<p data-en="We use AI to help engineers check drawing revisions, compare site surveys and trace inspection findings back to the original photos." class="blurb">首越用 AI 協助工程團隊核對圖說版次、比對工地變化，並從檢測紀錄回查原始照片。</p>
+<div class="hero-actions">
+<a href="/feedback" id="startSurvey" class="go" data-local="survey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M6 18.5l-3.5 2 1.1-5.1A9 9 0 0 1 3 12c0-5.1 4.1-9 9.2-9S21 6.8 21 12s-4.3 8.9-9.1 8.9A9 9 0 0 1 6 18.5Z"/><path d="M8.5 10.5h7m-7 3h4.5"/></svg><span data-en="Share your experience">分享你的經驗</span></a>
+<a class="quiet" data-site="/services" href="/zh/services" data-en="Explore our services">探索工程服務</a>
 </div>
-</details>
-<p id="needTask" class="error" role="alert" hidden data-en="Describe one task or select “Nothing comes to mind”.">請簡述一件工作，或勾選「目前想不到」。</p>
-<div class="nav"><span class="note" data-en="You can review your answers before submitting.">你可以先預覽，再決定要不要分享。</span><button class="go" id="toVideo" type="button"><span data-en="Watch 37s video">看 37 秒影片</span><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
-</section>
-<section id="second" hidden>
-<div id="watchHeading" hidden>
-<p class="kicker" data-en="Engineering services · 37-second overview">工程服務介紹 ・ 37 秒</p>
-<h1 tabindex="-1" data-en="Engineering intelligence. Grounded in evidence.">工程判斷，有據可循。</h1>
-</div>
-<div id="surveyHeading">
-<h1 tabindex="-1" data-en="Where could you use this on your own project?">換成你的案子，哪裡用得上？</h1>
-<p class="lead" data-en="Think about the work you just described. Did any of these examples suggest a way to help? It’s fine if none did.">想想剛才提到的工作，影片中有沒有哪個做法能派上用場？都用不上也沒關係。</p>
-</div>
-<div class="nextGrid">
-<div class="videobox">
+<div class="player hero-player">
 <video controls playsinline preload="none" id="clipzh" aria-label="工程服務案例，繁體中文" src="/engineering-feedback/overview-zh.mp4?v=2" poster="/engineering-feedback/overview-zh.jpg?v=2"><track kind="captions" srclang="zh-Hant" label="繁體中文" src="/engineering-feedback/overview-zh.vtt?v=2"></video>
 <video controls playsinline preload="none" id="clipen" aria-label="Engineering examples in English" hidden src="/engineering-feedback/overview-en.mp4?v=2" poster="/engineering-feedback/overview-en.jpg?v=2"><track kind="captions" srclang="en" label="English" src="/engineering-feedback/overview-en.vtt?v=2"></video>
-<a class="go" id="startSurvey" hidden href="/feedback" data-en="Tell us what slowed you down">分享最費時的工作</a>
-<p class="note" data-en="37 seconds · Sound or captions">37 秒・可開啟聲音或字幕</p>
-<details class="transcript"><summary data-en="Read the narration">閱讀旁白逐字稿</summary>
+<button type="button" id="playFilm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M8 5.6v12.8L18.3 12z" stroke-width="2.2" fill="currentColor"/></svg><span data-en="Play the engineering video" class=sr-only>播放工程服務影片</span></button></div>
+</div></section>
+<div class="wrap info"><details class="transcript"><summary data-en="Read the narration">閱讀旁白逐字稿</summary>
 <p data-en="Same beam. Two different steel estimates. One drawing revision changed the steel estimate. Our AI helps engineers trace exactly why.">同一支梁，鋼筋量怎麼不同？圖說改版，鋼筋估算量就變了。透過 AI，工程師能查出原因。</p>
 <p data-en="After the typhoon, we compared satellite images to show field crews where to check first.">颱風前後，比對從太空拍攝的影像，就能找出優先現勘的區域。</p>
 <p data-en="We turn scans into roof and ground profiles, and aerial photos into editable CAD drawings.">光達點雲能畫成剖面圖，空拍影像也能轉成可編輯的工程圖。</p>
 <p data-en="We link each photo to a bridge component, and track the same defect across inspections.">把照片對應到橋梁的各個部位，就能追蹤同一處缺失。</p>
 <p data-en="Which step took the most time on your last project?">上個案子，哪一步最花時間？</p>
-</details>
-
-</div>
-<div id="surveyChoices">
-<h2 id="choose" data-en="Which task would you pick first?">最想先試哪一項？</h2>
-<div id="choices" role="radiogroup" aria-labelledby="choose">
-<div class="optionGroup" role="group" aria-labelledby="drawHeading">
-<p class="groupTitle" id="drawHeading" data-en="Digitising and checking engineering data">工程資料數位化與複核</p>
-<div class="options" id="draw"></div>
-</div>
-<div class="optionGroup" role="group" aria-labelledby="monitorHeading">
-<p class="groupTitle" id="monitorHeading" data-en="Site monitoring and inspection">工地監測與設施檢測</p>
-<div class="options" id="monitor"></div>
-</div>
-<div class="optionGroup" role="group" aria-labelledby="aiHeading">
-<p class="groupTitle" id="aiHeading" data-en="AI training data">工程 AI 訓練資料</p>
-<div class="options single" id="training"></div>
-</div>
-<div class="optionGroup" id="alternates">
-<div class="options" id="alternate"></div>
-</div>
-</div>
-<p id="needChoice" class="error" role="alert" hidden data-en="Choose one task or select “None of these”.">請選一項，也可以選「都用不上」。</p>
-<div id="extra" hidden>
-<label class="block follow" id="whyLabel" for="why"></label>
-<textarea id="why" maxlength="180" autocomplete="off" rows="2"></textarea>
-<div id="followup">
-<label class="block follow" for="decision" data-en="Any next step you’d like? (optional)">接下來想怎麼做？（選填）</label>
-<select id="decision">
-<option value="" data-en="Skip">先跳過</option>
-<option data-en="Talk about the work">聊聊實際需求</option>
-<option data-en="Discuss a redacted example">討論一份已隱去機密的範例</option>
-<option data-en="Get a quote for a small paid trial">想了解小規模付費試做的報價</option>
-<option data-en="No follow-up for now">暫時不用聯絡</option>
-</select>
-</div>
-</div>
-<div class="nav"><button type="button" id="back" data-en="Back">上一步</button><button class="go" type="button" id="toReview"><span data-en="Preview reply">預覽回覆</span><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
-</div>
-</div>
-<details><summary data-en="Examples and data sources">示範說明與資料來源</summary>
-<p data-en="In our illustrative RC-01 design, widening column C4 shortened the clear span on each side by 150 mm. The 11.32 kg difference is the change in estimated steel for beam 2G15 alone. At Guangfu, the map shows a drop in greenness. Field crews must verify any damage.">在 RC-01 示範案例中，C4 柱加寬後，兩側梁的淨跨各縮短 150 mm。11.32 公斤是 2G15 這一支梁在兩個圖說版本間的鋼筋估算量差異。光復案例顯示植生綠度下降的範圍，實際災損仍須現地查證。</p><p>PrimeStride AI • Illustrative RC-01 detail R01 p.5 and plan R02 p.1. Example net steel quantities for checking only. No procurement, fabrication or construction use.</p><p>Guangfu • Contains modified Copernicus Sentinel data 2025. Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 1.65× vertical scale. NDVI decline at least 0.30. Field verification required to establish damage.</p><p data-en="Delft, Netherlands • The profile shows building and ground returns within a 3 m strip. This is a single airborne survey and shows exterior surfaces only.">荷蘭代爾夫特 • 取寬 3 公尺範圍內的建物及地面點繪製剖面。這是單期空載光達資料，僅顯示外部表面。</p><p>AHN3 (CC0) · TU Delft 3dfier · EPSG 7415 · <a href="https://github.com/tudelft3d/3dfier/tree/master/example_data/ahn3" target="_blank" rel="noopener noreferrer" data-en="Source point clouds">原始點雲</a></p><p>Zhoumei • ARDSWC BigGIS, 20210422_UAV正射影像_臺北市北投區洲美里, https://gis.ardswc.gov.tw/api-doc. Overlays added. No independent survey check.</p><p>Bridge TW01 • Taiwan Freeway Bureau, Fig. 3.2-3, https://data.gov.tw/dataset/174913, OGDL 1.0 https://data.gov.tw/license. Cropped with review overlay.</p><p>Wonbak • Chulhee Lee, Donggyou Kim, Dongku Kim &amp; Joonoh Kang (2025), https://doi.org/10.3390/rs17183173 Table 12, item 3. Crops and annotations based on published study, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/.</p></details>
+</details><details><summary data-en="Data sources and notes">資料來源與說明</summary>
+<p data-en="In our illustrative RC-01 design, widening column C4 shortened the clear span on each side by 150 mm. The 11.32 kg difference is the change in estimated steel for beam 2G15 alone. At Guangfu, the map shows a drop in greenness. Field crews must verify any damage.">在 RC-01 示範案例中，C4 柱加寬後，兩側梁的淨跨各縮短 150 mm。11.32 公斤是 2G15 這一支梁在兩個圖說版本間的鋼筋估算量差異。光復案例顯示植生綠度下降的範圍，實際災損仍須現地查證。</p><p>PrimeStride AI • Illustrative RC-01 detail R01 p.5 and plan R02 p.1. Example net steel quantities for checking only. No procurement, fabrication or construction use.</p><p>Guangfu • Contains modified Copernicus Sentinel data 2025. Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 1.65× vertical scale. NDVI decline at least 0.30. Field verification required to establish damage.</p><p data-en="Delft, Netherlands • The profile shows building and ground returns within a 3 m strip. This is a single airborne survey and shows exterior surfaces only.">荷蘭代爾夫特 • 取寬 3 公尺範圍內的建物及地面點繪製剖面。這是單期空載光達資料，僅顯示外部表面。</p><p>AHN3 (CC0) · TU Delft 3dfier · EPSG 7415 · <a href="https://github.com/tudelft3d/3dfier/tree/master/example_data/ahn3" target="_blank" rel="noopener noreferrer" data-en="Source point clouds">原始點雲</a></p><p>Zhoumei • ARDSWC BigGIS, 20210422_UAV正射影像_臺北市北投區洲美里, <a href="https://gis.ardswc.gov.tw/api-doc" target="_blank" rel="noopener noreferrer">https://gis.ardswc.gov.tw/api-doc</a>. Overlays added. No independent survey check.</p><p>Bridge TW01 • Taiwan Freeway Bureau, Fig. 3.2-3, <a href="https://data.gov.tw/dataset/174913," target="_blank" rel="noopener noreferrer">https://data.gov.tw/dataset/174913,</a> OGDL 1.0 <a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">https://data.gov.tw/license</a>. Cropped with review overlay.</p><p>Wonbak • Chulhee Lee, Donggyou Kim, Dongku Kim &amp; Joonoh Kang (2025), <a href="https://doi.org/10.3390/rs17183173" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/rs17183173</a> Table 12, item 3. Crops and annotations based on published study, CC BY 4.0 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/</a>.</p></details></div>
+<section class="wrap studies" id="work">
+<div class="section-head"><h2><span data-en="Explore the work ">深入了解影片中的</span><em data-en="behind the video">工程案例</em></h2><a class="textlink" data-site="/services" href="/zh/services" data-en="View all services">查看所有工程服務</a></div>
+<div class="cases"><article class="case">
+<a data-site="/services/structural-drawing-analysis" href="/zh/services/structural-drawing-analysis" class="case-link">
+<div class="thumb"><img loading="lazy" width="640" height="400" src="/engineering-feedback/beam-2G15.webp" alt=""></div>
+<h3 data-en="Structural drawing analysis">結構圖說分析</h3>
+<p data-en="How did a wider column change the steel estimate?">一張改版圖說，影響多少鋼筋用量？</p>
+<span data-en="Explore the 3D beam" class="launch">查看 3D 配筋模型</span></a>
+</article><article class="case">
+<a data-site="/services/change-detection" href="/zh/services/change-detection" class="case-link">
+<div class="thumb"><img loading="lazy" width="640" height="400" src="/construction/guangfu-ndvi.webp" alt=""></div>
+<h3 data-en="Site and infrastructure monitoring">工地與設施變遷監測</h3>
+<p data-en="Where should crews check first after a typhoon?">颱風過後，光復哪些區域值得先去現勘？</p>
+<span data-en="Open the Guangfu map" class="launch">開啟光復 3D 地圖</span></a>
+<a class="supplement" data-site="/services/lidar-processing#section" href="/zh/services/lidar-processing#section" data-en="LiDAR sections">查看光達剖面</a></article><article class="case">
+<a data-site="/services/infrastructure-inspection#demo" href="/zh/services/infrastructure-inspection#demo" class="case-link">
+<div class="thumb"><img loading="lazy" width="640" height="400" src="/engineering-feedback/TW01-annotated.webp" alt=""></div>
+<h3 data-en="Asset inspection">設施檢測</h3>
+<p data-en="Which part of the bridge shows signs of spalling?">橋梁的哪個部位可能出現混凝土剝落？</p>
+<span data-en="Review bridge photos" class="launch">查看橋梁檢測照片</span></a>
+<a class="supplement" data-site="/services/tunnel-inspection#visits" href="/zh/services/tunnel-inspection#visits" data-en="Tunnel records">追蹤隧道缺失</a></article></div>
 </section>
-<section id="third" hidden>
-<h1 tabindex="-1" data-en="Does this sound right?">這樣有說到你的想法嗎？</h1>
-<p class="lead" id="replyDesc" data-en="Check your answers and remove any project names or confidential details.">請確認回覆內容，並移除案名和機密資訊。</p>
-<textarea id="message" aria-labelledby="replyDesc" rows="8" readonly></textarea>
-<div id="emailBlock" hidden>
-<label class="block follow" for="email" data-en="Where can we reach you?">希望我們用哪個電子信箱聯絡你？</label>
-<input type="email" id="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="contactNote">
-<p class="note" id="contactNote" data-en="For this follow-up only. To skip email, go back and change your follow-up choice.">信箱只用於這次聯絡。不想留信箱的話，可以回上一步修改聯絡意願。</p>
-</div>
-<input type="text" name="_gotcha" id="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
-<p id="privacy" class="note" data-en="When you submit, Formspree sends your reply to PrimeStride AI for service research.">按下送出後，Formspree 會將回覆轉交給 PrimeStride AI，供我們評估工程服務需求。</p>
-<div class="nav">
-<button type="button" id="edit" data-en="Edit answers">回上一步修改</button>
-<button class="go" id="submit" type="button" data-en="Submit feedback">送出回覆</button>
-</div>
-<p id="sendStatus" role="status"></p>
-<p id="badEmail" class="error" role="alert" hidden data-en="Enter a valid email for the follow-up you selected.">你選擇了後續聯絡，請填寫有效的電子信箱。</p>
-<div id="sendError" hidden>
-<p class="error" role="alert" data-en="We couldn’t confirm delivery. Your answers are still here. Retry, or copy your reply for LINE.">目前無法確認是否送達。回覆還在這裡，可以再試一次，或複製到 LINE 傳給我們。</p>
-<button id="copy" type="button" data-en="Copy for LINE">複製回覆到 LINE</button>
-<p role="status" id="copyStatus"></p>
-</div>
-<div id="replyActions"><button type="button" id="clear" data-en="Clear and start over">清除回覆，重新開始</button></div>
-</section>
-<section id="sent" hidden>
-<svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#c8f5e7"/><path d="m13 24 8 8 15-17" fill="none" stroke="#006756" stroke-width="3"/></svg>
-<h1 tabindex="-1" data-en="Thanks for sharing your experience.">謝謝你分享實際經驗！</h1>
-<p class="lead" data-en="Your reply has been submitted. You can close this page and return to LINE.">回覆已送出。現在可以關閉這個頁面，回到 LINE。</p>
-<a id="servicesLink" class="go" href="/zh/services" data-en="Explore the examples">看看其他工程案例</a>
-</section>
-<footer class="base" id="foot" data-en="Only Submit sends your answers to PrimeStride AI via Formspree. Leaving or refreshing this page clears your draft.">按下「送出回覆」後，才會透過 Formspree 寄給 PrimeStride AI。離開或重新整理頁面會清除草稿。</footer>
 </main>
-</body>
-</html>
+<footer class="footer"><div class="wrap">
+<div class="foot-top">
+<div><a class="brand" data-site="" href="/zh"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>PrimeStride AI</strong></a><p data-en="AI products and custom software for businesses and schools, built in Taipei.">我們在台北，為企業與學校開發 AI 產品與客製軟體。</p></div>
+<div><h3 data-en="Products">產品</h3><a class="" data-site="/products/atlas-eip" href="/zh/products/atlas-eip" data-en="Atlas EIP">Atlas EIP</a><a class="" data-site="/products/lyra-ai" href="/zh/products/lyra-ai" data-en="LyraAI">LyraAI</a><a class="" data-site="/products/edusense-ai" href="/zh/products/edusense-ai" data-en="EduSense AI">EduSense AI</a><a class="" data-site="/products/ai-customer-assistant" href="/zh/products/ai-customer-assistant" data-en="AI Customer Assistant">AI 智慧客服</a><a class="" data-site="/products/pulse" href="/zh/products/pulse" data-en="Pulse">Pulse</a><a class="" data-site="/products/ai-knowledge-assistant" href="/zh/products/ai-knowledge-assistant" data-en="AI Knowledge Assistant">AI 知識助理</a></div>
+<div><h3 data-en="Platform">平台</h3><a class="" data-site="#platform" href="/zh#platform" data-en="How it works">運作方式</a><a class="" data-site="#pillars" href="/zh#pillars" data-en="Five areas of work">五大應用領域</a><a class="" data-site="#connections" href="/zh#connections" data-en="Product connections">產品串聯</a><a class="" data-site="/stridebrain" href="/zh/stridebrain" data-en="StrideBrain">AI 營運大腦</a></div>
+<div><h3 data-en="Company">公司</h3><a class="" data-site="/contact" href="/zh/contact" data-en="Contact">聯絡我們</a><a class="" data-site="/services" href="/zh/services" data-en="Construction data services">工程影像與圖資服務</a><a class="" data-site="/about" href="/zh/about" data-en="About PrimeStride">關於首越</a><a href="mailto:hello@primestrideai.com">hello@primestrideai.com</a></div>
+</div>
+<div class="foot-bot"><span>© 2026 PrimeStride AI · 首越人工智慧</span><span data-en="Taipei, Taiwan">台灣台北</span></div>
+</div></footer>
+</body></html>
