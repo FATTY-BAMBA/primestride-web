@@ -5,10 +5,12 @@ const nextConfig = {
     // absolute asset base so nested routes can load the exporter and map.
     return {
       beforeFiles: [
-        // Unlisted survey. Use one document to keep both languages in sync.
+        // Unlisted survey. Separate LINE previews for the film and questionnaire.
         ...["/feedback", "/zh/feedback", "/en/feedback"].flatMap((path) =>
           [path, path + "/video"].map((source) => ({
-            source, destination: "/engineering-feedback/index.html",
+            source, destination: source.endsWith("/video")
+              ? "/engineering-feedback/video.html"
+              : "/engineering-feedback/index.html",
           })),
         ),
         { source: "/guess", destination: "/time-machine/guess.html" },

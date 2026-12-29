@@ -194,3 +194,11 @@ button:disabled{cursor:wait}
  #third .nav .go{flex:auto;max-width:none}
  #edit{margin:0}
 }
+
+#main.watch{padding-top:clamp(14px,2.1svh,29px)}
+.watch #watchHeading{margin-bottom:16px}
+.watch #watchHeading .kicker{font-size:14px;letter-spacing:.02em;text-transform:none;margin-bottom:9px}
+.watch #watchHeading h1{font-size:clamp(21px,3.4vw,32px);line-height:1.22;margin:auto;max-width:19em;text-wrap:balance}
+.watch .videobox{width:min(100%,max(228px,calc((100svh - 280px)*.5625)),385px)}
+.watch .videobox #startSurvey{margin-top:12px;font-size:16px;min-height:46px}
+#second>details a{padding:0;min-height:1.4em;text-decoration:underline;color:var(--accent)}

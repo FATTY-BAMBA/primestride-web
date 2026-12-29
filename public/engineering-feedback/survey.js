@@ -20,7 +20,7 @@ const services=[
 ['整理結構圖說、編製數量表並核對版次','Turn drawings into quantities and check revisions','draw'],
 ['把空拍影像轉成 CAD 圖和面積表','Turn aerial images into CAD drawings and area tables','draw'],
 ['比對工地或沿線影像，找出優先現勘位置','Compare site images and decide where to inspect','monitor'],
-['用光達資料比對高程與地形斷面','Compare elevations and sections from LiDAR surveys','monitor'],
+['用光達點雲繪製建物與地面剖面、比對高程','Check building and ground profiles from LiDAR scans','monitor'],
 ['依構件整理檢測照片與疑似缺失','Link inspection photos and possible defects to each component','monitor'],
 ['按里程追蹤隧道襯砌的歷次異狀','Track tunnel defects by location across inspections','monitor'],
 ['標註及複核影像或點雲，供 AI 訓練使用','Label and review images or point clouds for AI training','training'],
@@ -91,7 +91,7 @@ function show(i){
 $('lang').onclick=()=>{
  pause();
  english=!english;$('clipzh').hidden=english;$('clipen').hidden=!english;document.documentElement.lang=t('zh-Hant-TW','en');
- document.title=t('工程實務小調查 · PrimeStride AI','Project feedback · PrimeStride AI');
+ document.title=watching?t('工程分析與數位化 · PrimeStride AI','Engineering intelligence & digitalisation · PrimeStride AI'):t('工程實務小調查 · PrimeStride AI','Project feedback · PrimeStride AI');
  const lang=$('lang').querySelector('span');lang.textContent=t('English','繁體中文');lang.lang=t('en','zh-Hant-TW');
  elements.forEach(n=>n.textContent=t(n.dataset.zh,n.dataset.en));prompts.forEach(n=>n.placeholder=t(n.dataset.zhph,n.dataset.ph));
  $('servicesLink').href=t('/zh/services','/en/services');
@@ -191,6 +191,7 @@ $('submit').onclick=async()=>{
 
 if(location.pathname.startsWith('/en/'))$('lang').onclick();
 if(watching){
+ document.title=t('工程分析與數位化 · PrimeStride AI','Engineering intelligence & digitalisation · PrimeStride AI');
  // Keep the standalone video free of form controls and retain the credits.
  for(const id of ['steps','first','foot','surveyHeading','surveyChoices'])$(id).hidden=true;
  for(const id of ['second','watchHeading','startSurvey'])$(id).hidden=false;

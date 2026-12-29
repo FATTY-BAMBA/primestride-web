@@ -1,0 +1,172 @@
+<!-- Standalone film shares the survey logic. Keep open-graph and initial visibility specific to this route. -->
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>PrimeStride AI · Engineering intelligence &amp; digitalisation</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PrimeStride AI">
+<meta property="og:title" content="PrimeStride AI · 工程分析與數位化">
+<meta property="og:description" content="少花時間整理資料，多留時間做工程判斷。｜Less time chasing data. More time engineering.">
+<meta property="og:image" content="https://www.primestrideai.com/engineering-feedback/film.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PrimeStride AI · 工程分析與數位化 / Engineering intelligence &amp; digitalisation">
+<link rel="stylesheet" href="/engineering-feedback/survey.css">
+<script defer src="/engineering-feedback/survey.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M0 28L4 14H12L8 28Z" opacity=".55"/><path d="M11 28L17 8H25L19 28Z" opacity=".78"/><path d="M22 28L30 1H38L30 28Z"/></svg>PrimeStride<span>AI</span></div>
+<button id="lang" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span lang="en">English</span></button>
+</header>
+<main id="main">
+<noscript>請開啟 JavaScript 後重新整理。Please enable JavaScript to complete this survey.</noscript>
+<div class="steps" id="steps" hidden>
+<div class="step" aria-current="step"><b>1</b><span data-en="Your work">聊工作</span></div><div class="rule"></div>
+<div class="step"><b>2</b><span data-en="Demo">看案例</span></div><div class="rule"></div>
+<div class="step"><b>3</b><span data-en="Reply">回覆</span></div>
+</div>
+<section id="first" hidden>
+<p class="kicker" data-en="Project feedback · About 2 minutes">工程實務小調查 ・ 約 2 分鐘</p>
+<h1 tabindex="-1" id="tasklabel" data-en="What slowed your team down on your last project?">上個案子裡，哪件事比預期更花時間？</h1>
+<p class="lead" data-en="One sentence is enough. Leave out names and confidential project details.">簡單寫一句就好。請略過人名、案名和機密資訊。</p>
+<textarea autocomplete="off" id="task" rows="2" maxlength="170" aria-labelledby="tasklabel" data-ph="Our team spent a lot of time on…" placeholder="上次我們花了很多時間在……"></textarea>
+<label class="check"><input type="checkbox" id="noTask"><span data-en="Nothing comes to mind">目前想不到</span></label>
+<details id="detail">
+<summary data-en="Frequency, time and cost (optional)">頻率、工時與費用（選填）</summary>
+<p class="note" data-en="These estimates are optional. Share only what you’re comfortable sharing.">以下都可跳過。方便的話，提供大概的數字就好。</p>
+<div class="grid">
+<label><span data-en="How often in the past 3 months?">近三個月做了幾次？</span><select id="freq">
+<option value="" data-en="Skip">先跳過</option>
+<option data-en="0 times">0 次</option>
+<option data-en="Once">1 次</option>
+<option data-en="2–3 times">2–3 次</option>
+<option data-en="4–10 times">4–10 次</option>
+<option data-en="11+ times">11 次以上</option>
+</select></label>
+<label><span data-en="Total hours across the team last time?">上次團隊合計花了多少工時？</span><select id="hours">
+<option value="" data-en="Skip">先跳過</option>
+<option data-en="Under 1 hour">不到 1 小時</option>
+<option data-en="1 to under 4 hours">1 至未滿 4 小時</option>
+<option data-en="4 to under 8 hours">4 至未滿 8 小時</option>
+<option data-en="8 to under 24 hours">8 至未滿 24 小時</option>
+<option data-en="24+ hours">24 小時以上</option>
+</select></label>
+<label><span data-en="Who did the work last time?">上次由誰處理？</span><select id="past">
+<option value="" data-en="Skip">先跳過</option>
+<option data-en="Our own team">團隊自行處理</option>
+<option data-en="We paid an outside firm">付費委外處理</option>
+<option data-en="Our team and an outside firm">部分自行處理，部分委外</option>
+<option data-en="We put it on hold">先擱置，還沒處理</option>
+<option data-en="Other">其他</option>
+</select></label>
+<label><span data-en="Rough cost last time, including labour?">上次含人力成本，約花了多少錢？</span><select id="cost">
+<option value="" data-en="Skip">先跳過</option>
+<option data-en="Under NT$5,000">不到 5,000 元</option>
+<option data-en="NT$5,000–19,999">5,000 至 19,999 元</option>
+<option data-en="NT$20,000–49,999">20,000 至 49,999 元</option>
+<option data-en="NT$50,000–99,999">50,000 至 99,999 元</option>
+<option data-en="NT$100,000 or more">10 萬元以上</option>
+</select></label>
+</div>
+</details>
+<p id="needTask" class="error" role="alert" hidden data-en="Describe one task or select “Nothing comes to mind”.">請簡述一件工作，或勾選「目前想不到」。</p>
+<div class="nav"><span class="note" data-en="You can review your answers before submitting.">你可以先預覽，再決定要不要分享。</span><button class="go" id="toVideo" type="button"><span data-en="Watch 40s video">看 40 秒影片</span><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
+</section>
+<section id="second" hidden>
+<div id="watchHeading" hidden>
+<p class="kicker" data-en="AI-powered engineering intelligence &amp; digitalisation">您的 AI 工程分析與數位化夥伴</p>
+<h1 tabindex="-1" data-en="Less time chasing data. More time engineering.">少花時間整理資料，多留時間做工程判斷。</h1>
+</div>
+<div id="surveyHeading">
+<h1 tabindex="-1" data-en="Where could you use this on your own project?">換成你的案子，哪裡用得上？</h1>
+<p class="lead" data-en="Think about the work you just described. Did any of these examples suggest a way to help? It’s fine if none did.">想想剛才提到的工作，影片中有沒有哪個做法能派上用場？都用不上也沒關係。</p>
+</div>
+<div class="nextGrid">
+<div class="videobox">
+<video controls playsinline preload="none" id="clipzh" aria-label="工程服務案例，繁體中文" src="/engineering-feedback/overview-zh.mp4" poster="/engineering-feedback/overview-zh.jpg"><track kind="captions" srclang="zh-Hant" label="繁體中文" src="/engineering-feedback/overview-zh.vtt"></video>
+<video controls playsinline preload="none" id="clipen" aria-label="Engineering examples in English" hidden src="/engineering-feedback/overview-en.mp4" poster="/engineering-feedback/overview-en.jpg"><track kind="captions" srclang="en" label="English" src="/engineering-feedback/overview-en.vtt"></video>
+<a class="go" id="startSurvey" hidden href="/feedback" data-en="Tell us what slowed you down">分享最費時的工作</a>
+<p class="note" data-en="40 seconds · Sound or captions">40 秒・可開啟聲音或字幕</p>
+<details class="transcript"><summary data-en="Read the narration">閱讀旁白逐字稿</summary><p data-en="How much time do you spend chasing project data? We turn structural plans into a list of quantities. You can trace each figure back to the drawing.">每天光是找資料、對版本，就花了多少時間？我們把圖整理成數量表，每一筆都能回查原圖，核對版次。</p><p data-en="On site, we compare photos, drone surveys, or satellite images to show your team where to check first.">現場照片、空拍圖、衛星影像，都能拿來比對，幫你找出哪些地方該優先現勘。</p><p data-en="We turn scans into roof and ground profiles, and aerial images into editable CAD drawings.">用光達畫出屋頂和地面的剖面，空拍影像也能畫成工程圖。</p><p data-en="Inspectors can review photos by component and track defects from visit to visit.">檢測照片依構件建檔，歷次缺失就能逐一追蹤。</p><p data-en="We also label data to train your own AI. Less time chasing data. More time engineering.">想訓練自己的 AI，我們也能幫忙標註資料。少花時間整理資料，多留時間做工程判斷。</p></details>
+
+</div>
+<div id="surveyChoices">
+<h2 id="choose" data-en="Which task would you pick first?">最想先試哪一項？</h2>
+<div id="choices" role="radiogroup" aria-labelledby="choose">
+<div class="optionGroup" role="group" aria-labelledby="drawHeading">
+<p class="groupTitle" id="drawHeading" data-en="Digitising and checking engineering data">工程資料數位化與複核</p>
+<div class="options" id="draw"></div>
+</div>
+<div class="optionGroup" role="group" aria-labelledby="monitorHeading">
+<p class="groupTitle" id="monitorHeading" data-en="Site monitoring and inspection">工地監測與設施檢測</p>
+<div class="options" id="monitor"></div>
+</div>
+<div class="optionGroup" role="group" aria-labelledby="aiHeading">
+<p class="groupTitle" id="aiHeading" data-en="AI training data">工程 AI 訓練資料</p>
+<div class="options single" id="training"></div>
+</div>
+<div class="optionGroup" id="alternates">
+<div class="options" id="alternate"></div>
+</div>
+</div>
+<p id="needChoice" class="error" role="alert" hidden data-en="Choose one task or select “None of these”.">請選一項，也可以選「都用不上」。</p>
+<div id="extra" hidden>
+<label class="block follow" id="whyLabel" for="why"></label>
+<textarea id="why" maxlength="180" autocomplete="off" rows="2"></textarea>
+<div id="followup">
+<label class="block follow" for="decision" data-en="Any next step you’d like? (optional)">接下來想怎麼做？（選填）</label>
+<select id="decision">
+<option value="" data-en="Skip">先跳過</option>
+<option data-en="Talk about the work">聊聊實際需求</option>
+<option data-en="Discuss a redacted example">討論一份已隱去機密的範例</option>
+<option data-en="Get a quote for a small paid trial">想了解小規模付費試做的報價</option>
+<option data-en="No follow-up for now">暫時不用聯絡</option>
+</select>
+</div>
+</div>
+<div class="nav"><button type="button" id="back" data-en="Back">上一步</button><button class="go" type="button" id="toReview"><span data-en="Preview reply">預覽回覆</span><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
+</div>
+</div>
+<details><summary data-en="Examples and data sources">示範說明與資料來源</summary>
+<p data-en="RC-01 is an illustrative design. Guangfu shows where greenness declined. Field checks are needed to establish damage.">RC-01 是虛構的設計案例。光復案例顯示植生綠度下降的範圍，實際災損仍須現地查證。</p><p>PrimeStride AI • Illustrative RC-01 detail R01 p.5 and plan R02 p.1. Example net steel quantities for checking only. No procurement, fabrication or construction use.</p><p>Guangfu • Contains modified Copernicus Sentinel data 2025. Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 1.65× vertical scale. NDVI decline at least 0.30. Field verification required to establish damage.</p><p data-en="Delft, Netherlands • The profile shows building and ground returns within a 3 m strip. This is a single airborne survey and shows exterior surfaces only.">荷蘭代爾夫特 • 取寬 3 公尺範圍內的建物及地面點繪製剖面。這是單期空載光達資料，僅顯示外部表面。</p><p>AHN3 (CC0) · TU Delft 3dfier · EPSG 7415 · <a href="https://github.com/tudelft3d/3dfier/tree/master/example_data/ahn3" target="_blank" rel="noopener noreferrer" data-en="Source point clouds">原始點雲</a></p><p>Zhoumei • ARDSWC BigGIS, 20210422_UAV正射影像_臺北市北投區洲美里, https://gis.ardswc.gov.tw/api-doc. Overlays added. No independent survey check.</p><p>Bridge TW01 • Taiwan Freeway Bureau, Fig. 3.2-3, https://data.gov.tw/dataset/174913, OGDL 1.0 https://data.gov.tw/license. Cropped with review overlay.</p><p>Wonbak • Chulhee Lee, Donggyou Kim, Dongku Kim &amp; Joonoh Kang (2025), https://doi.org/10.3390/rs17183173 Table 12, item 3. Crops and annotations based on published study, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/.</p><p>Equipment • Oregon Department of Transportation, Oversize excavator loading off-road dump truck, https://www.flickr.com/photos/28364885@N02/49097447131/ CC BY 2.0 https://creativecommons.org/licenses/by/2.0/. Cropped with label overlays.</p></details>
+</section>
+<section id="third" hidden>
+<h1 tabindex="-1" data-en="Does this sound right?">這樣有說到你的想法嗎？</h1>
+<p class="lead" id="replyDesc" data-en="Check your answers and remove any project names or confidential details.">請確認回覆內容，並移除案名和機密資訊。</p>
+<textarea id="message" aria-labelledby="replyDesc" rows="8" readonly></textarea>
+<div id="emailBlock" hidden>
+<label class="block follow" for="email" data-en="Where can we reach you?">希望我們用哪個電子信箱聯絡你？</label>
+<input type="email" id="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="contactNote">
+<p class="note" id="contactNote" data-en="For this follow-up only. To skip email, go back and change your follow-up choice.">信箱只用於這次聯絡。不想留信箱的話，可以回上一步修改聯絡意願。</p>
+</div>
+<input type="text" name="_gotcha" id="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+<p id="privacy" class="note" data-en="When you submit, Formspree sends your reply to PrimeStride AI for service research.">按下送出後，Formspree 會將回覆轉交給 PrimeStride AI，供我們評估工程服務需求。</p>
+<div class="nav">
+<button type="button" id="edit" data-en="Edit answers">回上一步修改</button>
+<button class="go" id="submit" type="button" data-en="Submit feedback">送出回覆</button>
+</div>
+<p id="sendStatus" role="status"></p>
+<p id="badEmail" class="error" role="alert" hidden data-en="Enter a valid email for the follow-up you selected.">你選擇了後續聯絡，請填寫有效的電子信箱。</p>
+<div id="sendError" hidden>
+<p class="error" role="alert" data-en="We couldn’t confirm delivery. Your answers are still here. Retry, or copy your reply for LINE.">目前無法確認是否送達。回覆還在這裡，可以再試一次，或複製到 LINE 傳給我們。</p>
+<button id="copy" type="button" data-en="Copy for LINE">複製回覆到 LINE</button>
+<p role="status" id="copyStatus"></p>
+</div>
+<div id="replyActions"><button type="button" id="clear" data-en="Clear and start over">清除回覆，重新開始</button></div>
+</section>
+<section id="sent" hidden>
+<svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#c8f5e7"/><path d="m13 24 8 8 15-17" fill="none" stroke="#006756" stroke-width="3"/></svg>
+<h1 tabindex="-1" data-en="Thanks for sharing your experience.">謝謝你分享實際經驗！</h1>
+<p class="lead" data-en="Your reply has been submitted. You can close this page and return to LINE.">回覆已送出。現在可以關閉這個頁面，回到 LINE。</p>
+<a id="servicesLink" class="go" href="/zh/services" data-en="Explore the examples">看看其他工程案例</a>
+</section>
+<footer class="base" id="foot" data-en="Only Submit sends your answers to PrimeStride AI via Formspree. Leaving or refreshing this page clears your draft.">按下「送出回覆」後，才會透過 Formspree 寄給 PrimeStride AI。離開或重新整理頁面會清除草稿。</footer>
+</main>
+</body>
+</html>
