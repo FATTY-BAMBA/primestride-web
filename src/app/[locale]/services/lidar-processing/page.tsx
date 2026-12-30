@@ -7,12 +7,12 @@ type Props = { params: { locale: string } };
 
 export function generateMetadata({ params: { locale } }: Props) {
   const zh = locale === "zh";
-  const title = zh ? "光達監測與地形分析｜花蓮邊坡 3D 比對 · 首越人工智慧" : "LiDAR monitoring & terrain analysis · PrimeStride AI";
+  const title = zh ? "光達點雲與 BIM 比對、地形變遷分析 · 首越人工智慧" : "LiDAR scan to BIM comparison & terrain monitoring · PrimeStride AI";
   const description = zh
-    ? "比較花蓮樂樂溪流域兩期光達地形，查看高程差，匯出 CAD 斷面圖與 CSV，協助安排道路邊坡與河岸現勘。"
-    : "Compare two LiDAR terrain models in Hualien, locate elevation changes and export CAD profiles to plan roadside slope and riverbank inspections.";
+    ? "比對室內點雲與 IFC 模型，查看待複核區域。比較花蓮樂樂溪流域兩期光達地形，查看高程差，匯出 CAD 斷面圖與 CSV，協助安排道路邊坡與河岸現勘。"
+    : "Compare a building scan with IFC in 3D or review terrain changes in Hualien. Download DXF sections and review distances.";
   const path = "/services/lidar-processing";
-  const images = ["/construction/lidar/hualien.webp"];
+  const images = ["/construction/cras/crop4.jpg"];
   return {
     title, description,
     alternates: { canonical: `/${locale}${path}`, languages: { en: "/en" + path, "zh-Hant": "/zh" + path } },
@@ -29,3 +29,4 @@ export default function LidarService({ params: { locale } }: Props) {
     </main>
   );
 }
+

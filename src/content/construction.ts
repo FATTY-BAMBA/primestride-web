@@ -47,14 +47,14 @@ export const services: ConstructionService[] = [
   {
     id:'lidar',
     en:{
-      name:'LiDAR processing & survey comparison', title:'Compare two surveys, section by section', meta:'Get an elevation change map and cross-sections at matching stations. Gaps in survey coverage are flagged.',
+      name:'LiDAR · Buildings and terrain', title:'Compare two surveys, section by section', meta:'Get an elevation change map and cross-sections at matching stations. Gaps in survey coverage are flagged.',
       about:'Compare repeat LiDAR surveys along roads, riverbanks and earthworks. We map where ground elevations changed so your team can plan the next site visit.',
       input:'Two surveys of the same area, their dates, coordinate and height references, and any survey control or route lines. We work with LAS, LAZ, E57 and terrain grids.',
       output:'An elevation change map, areas to review and cross-sections in DXF and CSV. We can also supply classified points, GeoTIFF terrain models and volume estimates where survey quality allows.',
       review:'We check coverage, reference systems and alignment against available control points. A surveyor should verify accuracy before design or quantity decisions.',
       example:'For a mountain road, compare profiles at the same stations and give the field crew a shortlist of slopes to inspect.'
     },zh:{
-      name:'光達資料處理與多期比對', title:'兩期測量，逐斷面比對高程變化', meta:'交付高程差異圖、DXF 斷面圖與 CSV 高程表，並列出建議優先現勘的位置。',
+      name:'光達比對｜建物與地形', title:'兩期測量，逐斷面比對高程變化', meta:'交付高程差異圖、DXF 斷面圖與 CSV 高程表，並列出建議優先現勘的位置。',
       about:'比對道路沿線、河岸與工地的多期光達資料，標出地面高程變化，協助工程團隊安排現勘。',
       input:'同一地區兩期的光達資料、測量日期、平面坐標與高程基準。如有控制點或路線圖，也請一併提供。可使用 LAS、LAZ、E57 點雲或網格地形模型。',
       output:'高程差異圖、建議複查位置、DXF 斷面圖與 CSV 高程表。可另提供分類點雲、GeoTIFF 地形模型，並依測量精度評估是否適合估算土方量。',
@@ -135,3 +135,4 @@ export const services: ConstructionService[] = [
     }
   }
 ];
+

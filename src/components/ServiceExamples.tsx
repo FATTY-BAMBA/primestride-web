@@ -8,22 +8,22 @@ import { services } from "@/content/construction";
 import { courts } from "@/content/zhoumei";
 import { inspectionPhotos } from "@/content/inspection";
 import { labels, photos, by } from "@/content/annotation";
-import profile from "@/content/leleProfile.json";
+
 import beams from "@/content/beamReview.json";
 import BeamModel from "./BeamModel";
 import BeamRevision, { type Revision } from "./BeamRevision";
-import Profile from "./TerrainSection";
+
 import StrideIcon from "./StrideIcon";
 import p from "./Portfolio.module.css";
 import s from "./ServiceExamples.module.css";
 
 const tabs = [
   ["structural","Structural drawings","結構圖說"],
+  ["lidar","LiDAR","光達比對"],
+  ["site","Site changes","工地變遷"],
   ["aerial","Aerial CAD","空拍製圖"],
   ["bridge","Bridges","橋梁檢測"],
   ["tunnel","Tunnels","隧道檢測"],
-  ["lidar","LiDAR","光達比對"],
-  ["site","Site changes","工地變遷"],
   ["annotation","AI annotation","AI 標註"]
 ] as const;
 
@@ -62,7 +62,7 @@ function Example({id,href,locale}:{id:Entry;href:string;locale:Locale}){
   const zh=locale==="zh",t=(en:string,tw:string)=>zh?tw:en;
   const [revision,setRevision]=useState<Revision>("R02");
   const service=services.find(item=>item.id===id)![locale];
-  const [i,pick]=useState(({structural:0,aerial:1,bridge:0,tunnel:2,lidar:31,site:52,annotation:0})[id]);
+  const [i,pick]=useState(({structural:0,aerial:1,bridge:0,tunnel:2,lidar:1,site:52,annotation:0})[id]);
   const buttons=(names:string[]) => <div className={s.pick}>
     {names.map((label,k)=><button type="button" key={label} aria-pressed={i===k} onClick={()=>pick(k)}>{label}</button>)}
   </div>;
@@ -75,9 +75,10 @@ function Example({id,href,locale}:{id:Entry;href:string;locale:Locale}){
         return {
           media:<BeamModel locale={locale} index={0} revision={revision}/>,
           question:t("The drawing changed. Did your quote?","圖說改了，報價有跟著調整嗎？"),
-          note:t(`A wider column reduced the clear spans of 2G15 and 2G16 by 150 mm each. Switch revisions to see why the steel estimates differ by ${combined} kg across both beams.`,
-            `C4 柱加寬，兩側的 2G15 和 2G16 梁淨跨各縮短 150 mm。切換版次，看看為什麼兩支梁的鋼筋淨重合計相差 ${combined} 公斤。`),
-          comparison:<BeamRevision value={revision} locale={locale} onChange={setRevision}/>,
+          note:t(`Widening column C4 shortens both beams by 150 mm each. Check the governing revision and unit rate before updating the quote.`,
+            `C4 柱加寬，兩側梁淨跨各縮短 150 mm。更新報價前，請先確認適用版次與單價。`),
+          comparison:<><BeamRevision value={revision} locale={locale} onChange={setRevision}/>
+            <div className={s.delta}><span>{t("2G15 + 2G16 · Net steel change","2G15＋2G16 · 鋼筋淨重增減")} (R02 − R01)</span><strong>−{combined} kg</strong></div></>,
           action:t("Check the estimate","核對鋼筋數量"),link:revision==="R01"?"#r01":"",
           download:"/construction/beams/"+beam.uid+".pdf",label:t("Review sheet · PDF","複核表 · PDF"),
           source:t("RC-01 · Fictional factory. The 3D view shows beam 2G15.","RC-01 · 虛構廠房範例。3D 模型顯示 2G15 梁。")
@@ -131,12 +132,12 @@ function Example({id,href,locale}:{id:Entry;href:string;locale:Locale}){
         };
       }
       case "lidar":return {
-        media:<Profile data={{row:39,col:i,layer:2,north:profile.north,before:profile["2015"],after:profile["2023"]}} zh={zh} select={pick}/>,
-        question:t("Which point would you survey again?","測量團隊應該先複查哪裡？"),
-        note:t("Start 620 m from A on the Lele River section. Check the difference against nearby points, then confirm both surveys use the same elevation reference before interpreting movement.",
-          "先看樂樂溪斷面距 A 點 620 公尺的位置。拖曳比較鄰近測點，並核對兩期高程基準，再判讀地形變化。"),
-        action:t("Inspect the terrain","查看地形與斷面"),link:"#section",
-        source:<>內政部地政司 · <a href="https://data.gov.tw/dataset/167387">2018 DTM</a> / <a href="https://data.gov.tw/dataset/169807">2024 DTM</a> · {license} · {t("Source years shown. Raw grid comparison.","圖例為原始資料生產年份，採原網格比對。")}</>
+        media:<><Image unoptimized width={878} height={470} style={{width:"100%",height:"auto",borderRadius:12}} src={"/construction/cras/crop"+(i?4:1)+".jpg"} alt={t("CRAS indoor scan","CRAS 室內點雲")}/>
+          {buttons([t("Height","高程"),t("Distance to BIM","與 BIM 的距離")])}</>,
+        question:t("Where does the scan differ from BIM?","現場掃描與 BIM 哪裡有出入？"),
+        note:i?t("At the Porto lab, red points are over 40 mm from the nearest model surface. Check the alignment and finishes before interpreting the difference.","葡萄牙波多實驗室的紅色點位距最近的模型表面超過 40 mm。判讀前，先核對套合結果與裝修面。"):t("Blue marks lower points and gold marks higher ones. Switch to distance to compare this scan with the IFC model.","藍色代表低處，金色代表高處。切換至距離圖層，比對點雲與 IFC 模型。"),
+        action:t("Explore the 3D scan","操作 3D 點雲"),
+        source:<>CRAS · <a href="https://doi.org/10.5281/zenodo.7948116">Abreu et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {t("Sampled and aligned by PrimeStride AI","首越抽樣及套合")}</>
       };
       case "site":return {
         media:<><div className={s.picture+" "+s.split}>
@@ -175,8 +176,10 @@ function Example({id,href,locale}:{id:Entry;href:string;locale:Locale}){
       <div className={s.actions}>
         <Link href={href+(item.link||"")} className={p.primary}>{item.action}<StrideIcon name="next"/></Link>
         {item.download&&<a className={p.text} download={item.download.split("/").pop()} href={item.download}><StrideIcon name="down"/>{item.label}</a>}
+        {id==="lidar"&&<Link className={p.text} href={href+"#demo"}>{t("Compare terrain","比對兩期地形")} ↗</Link>}
         {id==="bridge"&&i===0&&<Link href={href+"#joint"} className={p.text}>{t("Check photo TW08","查看 TW08")}<StrideIcon name="next"/></Link>}
       </div>
     </div>
   </div>
 }
+

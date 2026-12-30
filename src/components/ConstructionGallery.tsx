@@ -19,19 +19,19 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
   const detailPages = Object.fromEntries(serviceInquiries.map(({id,slug})=>[id,`/${locale}/services/${slug}`]));
 
   const records = zh ? [
-    ["structural","結構平面圖、梁配筋詳圖","鋼筋數量初估表、3D 配筋示意與尺寸差異清單"],
+    ["structural","新舊平面圖、梁詳圖，可附報價明細","鋼筋數量增減表、3D 配筋示意與報價待核項目"],
     ["aerial","含座標的正射影像與製圖規範","DXF 圖層與逐項面積表，另列遮蔽處"],
     ["bridge","橋檢照片、構件編號與檢測表單","依構件編排的照片、疑似劣化標註與檢測清冊"],
     ["tunnel","各期襯砌影像與里程紀錄","異狀套繪圖、歷次量測值與待複查位置"],
-    ["lidar","點雲或兩期數值地形模型","同里程斷面圖、差異圖及高程表"],
+    ["lidar","建物點雲與 IFC 模型，或兩期地形資料","模型差異清單、DXF 斷面，或兩期高程差異圖"],
     ["site","不同日期的工地、空拍或衛星影像","變遷範圍圖及建議現勘位置"],
     ["annotation","影像、點雲與類別定義","COCO 或 YOLO 標註檔、標註原則與品質摘要"]
   ] : [
-    ["structural","Framing plans and beam details","Preliminary bar schedules, 3D views and dimensions to confirm"],
+    ["structural","Plan revisions, beam details and an optional bill of quantities","Steel quantity changes, 3D views and bill items to recheck"],
     ["aerial","Georeferenced imagery and layer standards","DXF outlines linked to measured areas, with hidden edges flagged"],
     ["bridge","Photos, component IDs and inspection forms","Marked photos and a register of possible defects by component"],
     ["tunnel","Lining images and chainage for each visit","Defect overlays, measurements by date and locations to revisit"],
-    ["lidar","Point clouds or dated terrain models","Matched cross-sections, elevation tables and a map of differences"],
+    ["lidar","A building scan and IFC file, or two terrain surveys","Scan discrepancies and DXF sections, or a terrain change map"],
     ["site","Dated site, drone or satellite images","A change map and a shortlist of locations to check on site"],
     ["annotation","Images or scans and class definitions","COCO or YOLO files, labeling rules and a quality summary"]
   ];
@@ -62,18 +62,18 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
         <div>
           <p className={s.kicker}>{zh ? "工程資料分析與複核" : "Engineering data services"}</p>
           <h1 id="services-title" className={s.heading}>
-            {zh ? <>減少繁瑣作業，<br />讓工程師專注於工程<span>。</span></> :
-              <>Less time processing<span>.</span>{" "}<br />More time engineering<span>.</span></>}
+            {zh ? <>從圖說到現場，<br />看清每一處變化<span>。</span></> :
+              <>See what changed<br />on paper and on site<span>.</span></>}
           </h1>
         </div>
         <div>
           <p className={s.summary}>
-            {zh ? "報價前核對數量，現勘前掌握變化。您提供圖說、照片或點雲，我們列出差異和待確認項目，方便您回查原始資料。"
-              : "Check quantities before you quote. See what changed before your next site visit. We work from your drawings, photos and scans so you can trace each finding back to its source."}
+            {zh ? "圖說改版，報價要重算哪些項目？現場掃描與 BIM 有哪些出入？我們用您現有的資料整理差異清單，讓每一筆都能回查原始檔。"
+              : "Which quote items need updating? Where does a scan differ from BIM? We check your drawings, photos and scans and link each finding to the source your team needs to review."}
           </p>
           <div className={s.ctas}>
-            <a className={p.primary} href="#examples">
-              {zh ? "探索互動案例" : "Explore examples"} <StrideIcon name="down" />
+            <a className={p.primary} href="#outputs">
+              {zh ? "查看七項服務" : "Explore all seven services"} <StrideIcon name="down" />
             </a>
             <Link className={p.text} href={contact}>
               {zh ? "討論您的專案" : "Discuss a project"} <StrideIcon name="next" />
@@ -128,3 +128,4 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
     </section>
   );
 }
+

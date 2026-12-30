@@ -1,4 +1,5 @@
 "use client";
+import CrasReview from "./CrasReview";
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -66,11 +67,12 @@ export default function LidarMonitoring({ locale }: {locale: Locale}) {
   return <div className={s.page}><div className={p.width}>
     <nav className={s.crumbs+" "+m.crumbs} aria-label={t("Breadcrumb","頁面導覽")}>
       <Link href={"/"+locale+"/services"}><StrideIcon name="previous"/>{t("Services","工程服務")}</Link>
-      <span aria-hidden="true">/</span><span aria-current="page">{zh ? service.name : <>LiDAR monitoring<span className={m.wide}> &amp; terrain analysis</span></>}</span>
+      <span aria-hidden="true">/</span><span aria-current="page">{service.name}</span>
     </nav>
-    <section id="demo" className={s.hero+" "+m.hero} aria-labelledby="lidar-title">
+    <CrasReview zh={zh}/>
+    <section id="demo" style={{scrollMarginTop:95}} className={s.hero+" "+m.hero} aria-labelledby="lidar-title">
       <div className={s.intro}>
-        <h1 id="lidar-title">{t("Which slope should you recheck","哪一處邊坡該優先複測")}<span>{t("?","？")}</span></h1>
+        <h2 id="lidar-title" style={{fontSize:"clamp(2rem,3.6vw,4rem)",lineHeight:1.16}}>{t("Which slope should you recheck","哪一處邊坡該優先複測")}<span>{t("?","？")}</span></h2>
         <p>{t("Compare the 2015 and 2023 LiDAR terrain models along the Lele River in Hualien. Select a point on the slope to see both elevations on one cross-section.",
           "比對花蓮樂樂溪流域 2015 年與 2023 年的光達地形模型。點選坡面，在同一張斷面圖上對照兩期高程，安排現勘順序。")}</p>
         <div className={s.actions+" "+m.actions}>
@@ -169,3 +171,4 @@ export default function LidarMonitoring({ locale }: {locale: Locale}) {
     </section>
   </div></div>;
 }
+
