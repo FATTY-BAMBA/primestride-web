@@ -1,4 +1,5 @@
 "use client";
+import ServiceGrid from "./ServiceGrid";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -18,6 +19,7 @@ import p from "./Portfolio.module.css";
 import s from "./ServiceExamples.module.css";
 
 const tabs = [
+  ["all","All services (7)","全部服務（7）"],
   ["structural","Structural drawings","結構圖說"],
   ["lidar","LiDAR","光達比對"],
   ["site","Site changes","工地變遷"],
@@ -27,16 +29,16 @@ const tabs = [
   ["annotation","AI annotation","AI 標註"]
 ] as const;
 
-type Entry = typeof tabs[number][0];
-type Props = {locale:Locale;pages:Record<string,string>};
+type Entry = Exclude<typeof tabs[number][0],"all">;
+type Props = {tab:number;setTab:(n:number)=>void;locale:Locale;pages:Record<string,string>};
 type Case = {
   media:ReactNode; question:string; note:string; action:string;
   comparison?:ReactNode; metrics?:string[][]; source?:ReactNode; link?:string; download?:string; label?:string;
 };
 
-export default function ServiceExamples({locale,pages}: Props){
+export default function ServiceExamples({locale,pages,tab,setTab}: Props){
   const zh=locale==="zh";
-  const [tab,setTab]=useState(0);
+
   const active=tabs[tab][0];
   return <section id="examples" tabIndex={-1} className={s.examples} aria-label={zh?"實際交付範例":"Interactive work samples"}>
     <div className={s.tabs} role="tablist" aria-label={zh?"選擇服務":"Select a service"}>
@@ -53,7 +55,7 @@ export default function ServiceExamples({locale,pages}: Props){
         }}>{zh?tw:en}</button>)}
     </div>
     <div id="work-sample" role="tabpanel" aria-labelledby={"tab-"+active}>
-      <Example key={active} id={active} href={pages[active]} locale={locale}/>
+      {active==="all"?<ServiceGrid locale={locale} pages={pages}/>:<Example key={active} id={active} href={pages[active]} locale={locale}/>}
     </div>
   </section>;
 }

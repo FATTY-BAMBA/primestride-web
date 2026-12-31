@@ -1,0 +1,24 @@
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.45vw,26px);padding:clamp(20px,2.2vw,36px) 0;background:#f7f8fa;box-shadow:0 0 0 100vmax #f7f8fa;clip-path:inset(0 -100vmax)}
+.card{display:flex;flex-direction:column;background:white;overflow:hidden;border-radius:11px;box-shadow:0 2px 4px #141a3010,0 0 0 1px #e1e4ec;transition:box-shadow .2s}
+.card:hover,.card:focus-visible{box-shadow:0 6px 18px #2423451a,0 0 0 2px var(--iris)}
+.media{position:relative;aspect-ratio:2.45;background:#121f31;overflow:hidden}
+.media img{object-fit:cover}
+.viewport{display:block;width:100%;height:100%;position:absolute;inset:0;background:#101e31;font-size:14px;font-weight:500;font-family:StrideSans,sans-serif}
+.viewport text{letter-spacing:0;font-variant-numeric:tabular-nums}
+.media{aspect-ratio:500/205}
+.body{padding:clamp(15px,1.3vw,24px);display:flex;flex-direction:column;flex:1;gap:6px}
+.body b,.body span{color:var(--iris);font-size:clamp(.84rem,.97vw,1.04rem);font-weight:600}
+.body b{text-transform:uppercase;letter-spacing:.04em}
+.body h3{font-size:clamp(1.08rem,1.31vw,1.46rem);line-height:1.3;letter-spacing:-.025em;font-weight:600}
+.body p{color:var(--soft);font-size:clamp(.94rem,1.06vw,1.14rem);line-height:1.48;margin:0 0 6px}
+.body span{margin-top:auto;display:flex;align-items:center;gap:.4em}
+.body:lang(zh) b,.body:lang(zh) span{font-size:1rem}
+.card:last-child{grid-column:1/-1;flex-direction:row-reverse}
+.card:last-child .media{width:18%;aspect-ratio:auto;min-height:86px}
+.card:last-child .body{flex-direction:row;align-items:center;gap:1.4rem}
+.card:last-child h3{display:none}
+.card:last-child p{flex:1;margin:0}
+.card:last-child span{margin:0}
+@media(max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:last-child .body{flex-wrap:wrap;gap:10px}.card:last-child p{flex-basis:100%}}
+@media(max-width:660px){.grid{grid-template-columns:1fr}.card:last-child .body{display:block}.card:last-child .media{width:28%}.card:last-child p{margin:5px 0 10px}}
+.credits{font-size:.9rem;color:var(--soft);margin-top:1.4em}.credits summary{cursor:pointer}.credits p{margin-top:.65em}.credits a{text-decoration:underline}

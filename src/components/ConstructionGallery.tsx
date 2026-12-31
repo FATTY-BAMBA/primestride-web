@@ -13,6 +13,7 @@ import s from "./ConstructionGallery.module.css";
 
 export default function ConstructionGallery({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
+  const [tab,setTab] = useState(0);
   const [film, setFilm] = useState<Film | null>(null);
   const contact = `/${locale}/contact?p=construction`;
   const names = filmTitles(locale);
@@ -72,7 +73,7 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
               : "Which quote items need updating? Where does a scan differ from BIM? We check your drawings, photos and scans and link each finding to the source your team needs to review."}
           </p>
           <div className={s.ctas}>
-            <a className={p.primary} href="#outputs">
+            <a className={p.primary} href="#examples" onClick={()=>setTab(0)}>
               {zh ? "查看七項服務" : "Explore all seven services"} <StrideIcon name="down" />
             </a>
             <Link className={p.text} href={contact}>
@@ -81,7 +82,7 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
-      <ServiceExamples locale={locale} pages={detailPages}/>
+      <ServiceExamples tab={tab} setTab={setTab} locale={locale} pages={detailPages}/>
       <section className={s.directory} aria-labelledby="outputs">
         <h2 id="outputs">{zh ? "您提供的資料與交付成果" : "What you send and what you get"}</h2>
         <div className={s.columns} aria-hidden="true">
