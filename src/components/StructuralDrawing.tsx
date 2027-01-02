@@ -47,6 +47,7 @@ export default function StructuralDrawing({locale}:{locale:Locale}){
   const [row,highlight]=useState(-1);
   const model=useRef<HTMLDivElement>(null);
   const schedule=useRef<HTMLDivElement>(null);
+  const film=useRef<HTMLVideoElement>(null);
   const jump=(target:HTMLDivElement|null)=>{
     target?.focus({preventScroll:true});
     target?.scrollIntoView({block:"center"});
@@ -153,13 +154,14 @@ export default function StructuralDrawing({locale}:{locale:Locale}){
         <h2 id="film-title">{zh?<>同樣 110 支箍筋，<br/>為什麼會差 11 公尺？</>:<>110 stirrups.<br/>Why the 11-metre difference?</>}</h2>
         <p className={v.intro}>{t("The drawing gives the count but leaves the overlap open. Changing the assumed overlap from 100 to 200 mm adds about 10.9 kg across this beam. See why we leave the weight pending before quoting.","圖說標了雙箍的支數，卻沒標重疊尺寸。假設重疊長度從 100 mm 增至 200 mm，這支梁的箍筋就差了約 10.9 公斤。看看為什麼報價前，這筆重量要先列為待確認。")}</p>
         <button type="button" className={p.primary} onClick={()=>{
+          film.current?.pause();
           choose(2);
           highlight(data.cases[2].rows.findIndex(r=>r.mark.endsWith("-H01")));
           requestAnimationFrame(()=>jump(schedule.current));
         }}>{t("Review 4G09 · Row H01","查看 4G09 的 H01 箍筋明細")} <StrideIcon name="next"/></button>
       </div>
       <figure>
-        <video controls playsInline preload="none" poster={files+(zh?"4g09.jpg":"4g09-en.jpg")} src={files+"4g09-"+locale+".mp4"} aria-label={t("4G09 stirrup overlap example","4G09 雙箍重疊試算")}>
+        <video ref={film} controls playsInline preload="none" poster={files+(zh?"4g09.jpg":"4g09-en.jpg")} src={files+"4g09-"+locale+".mp4"} aria-label={t("4G09 stirrup overlap example","4G09 雙箍重疊試算")}>
           {!zh && <track kind="captions" srcLang="en" label="English" src={files+"4g09-en.vtt"}/>}
         </video>
         <figcaption>{t("English · 0:31","國語解說 · 繁體中文 · 0:33")}</figcaption>
