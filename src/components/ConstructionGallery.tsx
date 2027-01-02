@@ -1,5 +1,6 @@
 "use client";
 
+import { brand } from "@/content/brand";
 import ServiceExamples from "./ServiceExamples";
 import Link from "next/link";
 import { useState } from "react";
@@ -66,6 +67,7 @@ export default function ConstructionGallery({ locale }: { locale: Locale }) {
             {zh ? <>從圖說到現場，<br />看清每一處變化<span>。</span></> :
               <>See what changed<br />on paper and on site<span>.</span></>}
           </h1>
+          <p className={s.promise}>{brand[locale].promise}</p>
         </div>
         <div>
           <p className={s.summary}>

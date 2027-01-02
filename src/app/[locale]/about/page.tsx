@@ -1,3 +1,4 @@
+import { brand } from "@/content/brand";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,6 +70,7 @@ export default function AboutPage({ params: { locale } }: Props) {
             <em>{copy.hero[1]}</em>
           </h1>
           <p>{copy.lead}</p>
+          <p>{locale==="zh"?"工程服務":"Engineering services"} · {brand[locale].positioning}</p>
           <div className={styles.heroLinks}>
             <a className={styles.button} href="#our-story">{copy.storyLink} <span aria-hidden="true">↓</span></a>
             <a className={styles.quiet} href="#our-work">{copy.workLink} <span aria-hidden="true">↓</span></a>

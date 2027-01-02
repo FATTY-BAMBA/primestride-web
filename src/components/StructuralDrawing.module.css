@@ -68,3 +68,13 @@
 .switch:hover{text-decoration:underline}
 .check .switch+.equations{margin-top:.25em}
 @media(max-width:580px){.drawing text{font-size:23px}}
+
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,29%);align-items:center;gap:8%;padding:clamp(24px,4vw,68px) 8%;background:linear-gradient(115deg,#f6f6fc,#edeafa);border-radius:20px;scroll-margin-top:88px}
+.film h2{font-size:clamp(2rem,3.65vw,4.4rem);letter-spacing:-.05em;line-height:1.1;text-wrap:balance}
+.film h2:lang(zh){letter-spacing:-.025em;line-height:1.32}
+.film button{margin-top:1.6em}
+.film figure{margin:0;width:100%;max-width:310px;justify-self:center}
+.film video{width:100%;aspect-ratio:9/16;display:block;border-radius:14px;box-shadow:0 12px 34px #23194821;background:#eeede9}
+.film figcaption{margin-top:14px;font-size:.84rem;text-align:center;color:var(--soft)}
+@media(max-width:740px){.film{grid-template-columns:1fr;gap:24px;padding:24px 18px}.film figure{max-width:265px}.film h2{font-size:1.8rem}}
+@media(max-width:460px){.film h2:lang(zh){font-size:6.6vw}}

@@ -1,3 +1,4 @@
+import { brand } from "@/content/brand";
 import Link from "next/link";
 import { catalog } from "@/content/catalog";
 import type { Locale } from "@/i18n";
@@ -12,6 +13,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <div>
             <Link href={base} className="brand"><span className="mark"><i /><i /><i /></span> PrimeStride&nbsp;AI</Link>
             <p className="fdesc">{locale === "zh" ? "我們在台北，為企業與學校開發 AI 產品與客製軟體。" : "AI products and custom software for businesses and schools, built in Taipei."}</p>
+            <Link href={base+"/services"} className="fdesc">{brand[locale].positioning}</Link>
           </div>
           <div className="foot-col">
             <h4>{dict.footer.productsTitle}</h4>

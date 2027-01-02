@@ -156,3 +156,4 @@
 }
 
 @media(max-width:525px){.intro .ctas a:lang(en){font-size:clamp(.77rem,3.35vw,.88rem)}.intro .ctas{gap:0 12px}.ctas:lang(en){margin-top:14px}}
+.promise {margin-top:1em;color:var(--soft);font-size:var(--copy);font-weight:500;text-wrap:balance}

@@ -1,5 +1,6 @@
 "use client";
 
+import { brand } from "@/content/brand";
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import type { Locale } from "@/i18n";
@@ -17,11 +18,11 @@ export default function ConstructionSpotlight({ locale }: { locale: Locale }) {
       <div className={s.copy}>
         <p className={s.kicker}>{zh ? "工程影像與圖資服務" : "Construction data services"}</p>
         <h2 id="construction-title">
-          {zh ? "從一張空拍圖，到可編輯的 CAD 圖檔" : "From an aerial photo to an editable CAD drawing"}<span>{zh ? "。" : "."}</span>
+          {brand[locale].promise}
         </h2>
         <p className={s.description}>
-          {zh ? "拖曳分隔線，比對洲美四座球場的原始影像與鋪面輪廓。還有橋隧檢測、光達點雲處理、施工進度追蹤與 AI 資料標註服務。" :
-            "Slide across the four courts in Zhoumei to see which surfaces we traced. We also process LiDAR scans, map inspection findings, track site changes and label training data."}
+          {zh ? "拖曳分隔線，比對洲美四座球場的原始影像與鋪面輪廓。也可以核對結構圖說、比對光達點雲與 BIM，或追蹤工地變化。" :
+            "Slide across the four courts in Zhoumei to see which surfaces we traced. We also check structural drawings, compare LiDAR scans with BIM and track site changes."}
         </p>
         <div className={p.ctas}>
           <Link className={p.primary} href={href}>{zh ? "探索工程服務" : "Explore services"}</Link>

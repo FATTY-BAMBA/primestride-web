@@ -147,6 +147,24 @@ export default function StructuralDrawing({locale}:{locale:Locale}){
         {unit&&<div className={v.chosen}><span>{unit.mark} · {unit.grade} · {unit.netMm==null?t("Dimensions pending","尺寸待確認"):n(unit.netMm,Number.isInteger(unit.netMm)?0:1)+" mm × "+unit.qty}</span>{unit.netMm!=null&&<button type="button" onClick={()=>jump(model.current)}>{t("View in 3D","在 3D 模型查看")} ↑</button>}<button type="button" onClick={()=>highlight(-1)}>{t("Clear","取消標示")}</button></div>}
       </div>
     </section>
+    <section className={v.film} id="4g09-video" aria-labelledby="film-title">
+      <div>
+        <p className={v.kicker}>{t("RC-01 / 4G09 · Worked example","RC-01 / 4G09 · 模擬案例")}</p>
+        <h2 id="film-title">{zh?<>同樣 110 支箍筋，<br/>為什麼會差 11 公尺？</>:<>110 stirrups.<br/>Why the 11-metre difference?</>}</h2>
+        <p className={v.intro}>{t("The drawing gives the count but leaves the overlap open. Changing the assumed overlap from 100 to 200 mm adds about 10.9 kg across this beam. See why we leave the weight pending before quoting.","圖說標了雙箍的支數，卻沒標重疊尺寸。假設重疊長度從 100 mm 增至 200 mm，這支梁的箍筋就差了約 10.9 公斤。看看為什麼報價前，這筆重量要先列為待確認。")}</p>
+        <button type="button" className={p.primary} onClick={()=>{
+          choose(2);
+          highlight(data.cases[2].rows.findIndex(r=>r.mark.endsWith("-H01")));
+          requestAnimationFrame(()=>jump(schedule.current));
+        }}>{t("Review 4G09 · Row H01","查看 4G09 的 H01 箍筋明細")} <StrideIcon name="next"/></button>
+      </div>
+      <figure>
+        <video controls playsInline preload="none" poster={files+(zh?"4g09.jpg":"4g09-en.jpg")} src={files+"4g09-"+locale+".mp4"} aria-label={t("4G09 stirrup overlap example","4G09 雙箍重疊試算")}>
+          {!zh && <track kind="captions" srcLang="en" label="English" src={files+"4g09-en.vtt"}/>}
+        </video>
+        <figcaption>{t("English · 0:31","國語解說 · 繁體中文 · 0:33")}</figcaption>
+      </figure>
+    </section>
     <section className={v.downloads}>
       <div><h2>{t("Compare the drawings with the takeoff","圖說與數量表，一起核對")}</h2>
         <p>{t("Trace 232 beams across four levels. The workbook and CSV tables use the R02 plan, even when you preview R01. The review sheets show where the drawings differ.","從四層平面圖核對 232 處梁位。Excel 與 CSV 固定依 R02 平面圖初估，切換預覽版次不會改變下載內容。各版圖說的差異可在單梁複核表查閱。")}</p></div>
